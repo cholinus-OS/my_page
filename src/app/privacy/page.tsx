@@ -57,8 +57,8 @@ export default function PrivacyPolicyPage() {
           자동 생성되는 정보는 다음의 목적을 위해 활용됩니다.
         </p>
         <ul>
-          <li>**서비스 개선 및 통계 분석**: 구글 애널리틱스(Google Analytics)를 통해 이용자의 사이트 방문 통계, 머무른 시간, 유입 경로 등을 파악하여 양질의 건강 정보를 기획·보완하는 데 사용합니다.</li>
-          <li>**맞춤형 광고 게재**: 구글 애드센스(Google AdSense)를 통한 타겟팅 광고 송출 및 노출 효율 측정에 활용됩니다.</li>
+          <li><strong>서비스 개선 및 통계 분석</strong>: 구글 애널리틱스(Google Analytics)를 통해 이용자의 사이트 방문 통계, 머무른 시간, 유입 경로 등을 파악하여 양질의 건강 정보를 기획·보완하는 데 사용합니다.</li>
+          <li><strong>맞춤형 광고 게재</strong>: 구글 애드센스(Google AdSense)를 통한 타겟팅 광고 송출 및 노출 효율 측정에 활용됩니다.</li>
         </ul>
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">3. 구글 애드센스(Google AdSense) 및 쿠키 사용 고지</h2>
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
         </p>
         <ul>
           <li>구글을 포함한 제3자 제공업체는 사용자의 이전 웹사이트 방문 정보를 기반으로 광고를 게재하기 위해 쿠키를 사용합니다.</li>
-          <li>구글의 **DART 쿠키** 사용을 통해 사용자가 본 사이트 및 인터넷상의 다른 사이트를 방문한 기록을 바탕으로 맞춤형 광고를 제공할 수 있습니다.</li>
+          <li>구글의 <strong>DART 쿠키</strong> 사용을 통해 사용자가 본 사이트 및 인터넷상의 다른 사이트를 방문한 기록을 바탕으로 맞춤형 광고를 제공할 수 있습니다.</li>
           <li>사용자는 구글의 <a href="https://adssettings.google.com/authenticated" target="_blank" rel="noopener noreferrer" className="text-teal-600 font-semibold hover:underline">광고 설정</a> 페이지를 방문하여 맞춤설정 광고를 게재하지 않도록 차단할 수 있습니다.</li>
           <li>기타 쿠키 비활성화는 사용하는 브라우저 설정(Chrome 설정 - 개인정보 및 보안 - 쿠키 및 기타 사이트 데이터)에서 수집을 직접 거부할 수 있습니다.</li>
         </ul>
@@ -75,7 +75,7 @@ export default function PrivacyPolicyPage() {
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">4. 개인정보의 보유 및 이용 기간</h2>
         <p>
           본 사이트는 이용자가 뉴스레터 구독을 유지하는 기간 동안에 한하여 이메일 주소를 보유 및 이용합니다. 
-          이용자가 **구독 해지를 요청하는 즉시 해당 이메일 정보는 복구 불가능한 방법으로 영구 파기**됩니다. 
+          이용자가 <strong>구독 해지를 요청하는 즉시 해당 이메일 정보는 복구 불가능한 방법으로 영구 파기</strong>됩니다. 
           제3자 서비스(구글 애드센스 및 애널리틱스)를 통해 수집된 비식별 통계 정보는 해당 서비스 운영사의 정책을 따릅니다.
         </p>
 

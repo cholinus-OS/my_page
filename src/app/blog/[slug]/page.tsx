@@ -4,7 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import Link from "next/link";
-import AdSense from "@/components/AdSense";
+// import AdSense from "@/components/AdSense";
 import { ChevronLeft, ChevronRight, Calendar, Tag, UserCheck, BookOpen, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import ShareButtons from "@/components/ShareButtons";
@@ -216,8 +216,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         </ol>
       </nav>
 
-      {/* 💰 구글 애드센스 상단 광고 */}
-      <AdSense slot="5556667770" />
+      {/* 💰 구글 애드센스 상단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
+      {/* <AdSense slot="5556667770" /> */}
 
       {/* 본문 콘텐츠 카드 */}
       <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
@@ -432,8 +432,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         </div>
       )}
 
-      {/* 💰 구글 애드센스 하단 광고 */}
-      <AdSense slot="9998887770" />
+      {/* 💰 구글 애드센스 하단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
+      {/* <AdSense slot="9998887770" /> */}
     </div>
   );
 }

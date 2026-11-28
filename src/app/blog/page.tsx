@@ -1,5 +1,5 @@
 import { getSortedPostsData } from "@/lib/posts";
-import AdSense from "@/components/AdSense";
+// import AdSense from "@/components/AdSense";
 import { BookOpen } from "lucide-react";
 import BlogListWithSearch from "@/components/BlogListWithSearch";
 import type { Metadata } from "next";
@@ -49,8 +49,8 @@ export default function BlogListPage() {
       {/* 검색 기능이 추가된 포스트 리스트 */}
       <BlogListWithSearch initialPosts={posts} />
 
-      {/* 💰 구글 애드센스 하단 광고 */}
-      <AdSense slot="9998887770" />
+      {/* 💰 구글 애드센스 하단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
+      {/* <AdSense slot="9998887770" /> */}
     </div>
   );
 }

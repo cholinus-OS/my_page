@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import diseasesData from "@/content/diseases/data.json";
-import AdSense from "@/components/AdSense";
+// import AdSense from "@/components/AdSense";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { CheckCircle2, 
@@ -498,8 +498,8 @@ export default async function DiseasePage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* 💰 애드센스 상단 광고 */}
-      <AdSense slot="1234567890" />
+      {/* 💰 애드센스 상단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
+      {/* <AdSense slot="1234567890" /> */}
 
       {/* 3. 주요 증상 안내 (가독성을 극대화한 넓은 단일 카드 배치) */}
       <div className="mt-8 rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
@@ -550,8 +550,8 @@ export default async function DiseasePage({ params }: PageProps) {
       </div>
       */}
 
-      {/* 💰 애드센스 하단 광고 */}
-      <AdSense slot="0987654321" />
+      {/* 💰 애드센스 하단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
+      {/* <AdSense slot="0987654321" /> */}
 
       {/* 📚 공신력 있는 의학 학술 참고문헌 및 가이드라인 (E-E-A-T 강화) */}
       <MedicalReferences 
