@@ -306,6 +306,23 @@ async function generateManuals() {
     }
 
     const allExistingTitlesStr = allTitles.map(t => `- ${t}`).join("\n");
+    const internalLinkCandidates = fs.readdirSync(postsDir)
+      .filter(f => f.endsWith(".md"))
+      .sort()
+      .reverse()
+      .slice(0, 30)
+      .map(f => {
+        try {
+          const raw = fs.readFileSync(path.join(postsDir, f), "utf8");
+          const { data } = matter(raw);
+          const slug = f.replace(/\.md$/, "");
+          return data.title ? `- [${data.title}](/blog/${slug}/)` : null;
+        } catch (e) {
+          return null;
+        }
+      })
+      .filter(Boolean)
+      .join("\n");
     const recentPartsList = [...new Set([...recentSiteParts, ...generatedPartsThisBatch])].join(", ");
     const priorityLowFreqList = lowFreqParts
       .filter(p => !generatedPartsThisBatch.includes(p))
@@ -354,7 +371,11 @@ ${thisBatchTitlesStr ? `\n[이번 주차에 이미 선정된 부위/주제 (동�
   1. 프론트매터(Frontmatter): title, date, summary, category: "사용 설명서", tags (태그는 JSON 배열 형식: ["태그1", "태그2", "우리몸사용설명서"]), thumbnail (시스템이 12개 주제 × 7장 공식 3D 풀에서 자동 순환 배정하므로 기본값 "/images/thumbnails/thumb_exercise.jpg" 기입)
   2. 서론: 일상 속 특정 통증/부상 상황 공감 및 주제 선정 이유 (정형외과 전문의 조형준 원장 인사)
   3. 본론: 해부학적 발생 원인 분석 및 실생활에서 즉시 따라 할 수 있는 자가 운동/스트레칭 3가지 이상 상세 설명
-  4. 결론: 요약, 따뜻한 응원 멘트 및 의학적 면책 조항(디스클레이머)
+  4. 결론: 요약, 따뜻한 응원 멘트, 함께 읽으면 좋은 관련 글 내부 링크 1-2개([제목](/blog/슬러그/)) 및 의학적 면책 조항(디스클레이머)
+- 내부 링크 작성 규칙: 아래 [내부 링크용 기존 글 목록]과 [질환 사전](/disease/) 중에서 이번 글과 부위·주제가 가장 잘 맞는 글 1-2개를 골라 본문이나 결론 하단에 마크다운 링크로 자연스럽게 연결하라. 목록에 없는 가짜 URL을 절대 지어내지 마라.
+
+[내부 링크용 기존 글 목록]
+${internalLinkCandidates || "- [질환 사전](/disease/)"}
 - 분량: 공백 제외 1,800자 이상으로 매우 상세하고 알차게 작성할 것.
 
 # [Output Format]

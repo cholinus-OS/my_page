@@ -67,3 +67,9 @@ thumbnail: "/images/meniscus-repair-surgery.jpg"
 
 ### 📋 원본 안내 표
 ![반월상 연골판 봉합술 환자 안내 표 원본](/images/meniscus-repair-original-table.jpg)
+
+---
+
+### 함께 읽으면 좋은 글
+- [무릎 반월상연골판 파열, 꼭 수술해야 할까? 전문의가 알려주는 수술과 재활의 기준](/blog/2026-11-28-chapter4-meniscus-surgery-criteria/)
+- [무릎 재활의 첫걸음! 집에서 쉽게 따라하는 무릎 기초 근력 강화 운동](/blog/2026-06-23-knee-rehab-basics/)
