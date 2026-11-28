@@ -126,7 +126,7 @@ export default function Home() {
               통증 예방부터 삶의 질을 높이는 자세 교정까지, 목적에 맞는 가이드를 확인하세요.
             </p>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {/* 카테고리 1 */}
             <Link href="/manual#chapter-1" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-emerald-200 transition-all duration-300 group">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 mb-6 group-hover:scale-110 transition-transform">
@@ -157,31 +157,47 @@ export default function Home() {
                 성장기 아이부터 관절염이 걱정되는 노년층까지 연령대별 노화 방지 솔루션.
               </p>
             </Link>
+            {/* 카테고리 4 */}
+            <Link href="/manual#chapter-4" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-indigo-200 transition-all duration-300 group">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 mb-6 group-hover:scale-110 transition-transform">
+                <span className="text-3xl">🩺</span>
+              </div>
+              <h3 className="text-xl font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">진단·치료 팩트체크</h3>
+              <p className="mt-3 text-sm text-slate-500 leading-relaxed">
+                병원에서 들은 MRI 소견, 진단명, 주사·수술 기준을 전문의 시선으로 쉽게 풀어드립니다.
+              </p>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 3. 맞춤형 큐레이션 미니 퀴즈 (UI) */}
       <section className="bg-slate-900 py-12 text-white">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 text-center">
           <h2 className="text-2xl font-bold mb-4">나에게 맞는 &apos;사용 설명서&apos; 찾기</h2>
           <p className="text-slate-400 mb-8 text-sm">현재 당신의 고민은 무엇인가요?</p>
-          <div className="flex flex-wrap justify-center gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto">
             <Link 
               href="/manual?search=Chapter 1"
-              className="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 hover:bg-teal-600 hover:border-teal-500 transition-colors text-sm font-medium"
+              className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-teal-600 hover:border-teal-500 transition-colors text-sm font-medium"
             >
               🏃 운동 전후 부상이 걱정돼요
             </Link>
             <Link 
               href="/manual?search=Chapter 2"
-              className="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 hover:bg-teal-600 hover:border-teal-500 transition-colors text-sm font-medium"
+              className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-teal-600 hover:border-teal-500 transition-colors text-sm font-medium"
             >
               💻 굽은 등과 목을 펴고 싶어요
             </Link>
             <Link 
+              href="/manual?search=Chapter 4"
+              className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-indigo-600 hover:border-indigo-500 transition-colors text-sm font-medium"
+            >
+              🩺 병원에서 들은 진단·치료법이 궁금해요
+            </Link>
+            <Link 
               href="/blog?category=니숄더이야기"
-              className="px-6 py-3 rounded-full bg-slate-800 border border-slate-700 hover:bg-rose-600 hover:border-rose-500 transition-colors text-sm font-medium"
+              className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-rose-600 hover:border-rose-500 transition-colors text-sm font-medium"
             >
               🤕 이미 통증이 있고 수술을 했어요
             </Link>

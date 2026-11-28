@@ -22,7 +22,7 @@ export default function ManualListWithSearch({ initialPosts }: ManualListWithSea
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedChapter, setSelectedChapter] = useState("전체");
 
-  const chapters = ["전체", "Chapter 1", "Chapter 2", "Chapter 3"];
+  const chapters = ["전체", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4"];
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -114,6 +114,7 @@ export default function ManualListWithSearch({ initialPosts }: ManualListWithSea
   const chapter1Posts = filteredPosts.filter(p => p.title.includes("Chapter 1"));
   const chapter2Posts = filteredPosts.filter(p => p.title.includes("Chapter 2"));
   const chapter3Posts = filteredPosts.filter(p => p.title.includes("Chapter 3"));
+  const chapter4Posts = filteredPosts.filter(p => p.title.includes("Chapter 4"));
 
   return (
     <div className="space-y-12">
@@ -215,6 +216,21 @@ export default function ManualListWithSearch({ initialPosts }: ManualListWithSea
             </div>
             <div className="space-y-6">
               {chapter3Posts.map(renderPostCard)}
+            </div>
+          </section>
+        )}
+
+        {(selectedChapter === "전체" || selectedChapter === "Chapter 4") && chapter4Posts.length > 0 && (
+          <section id="chapter-4" className="scroll-mt-24">
+            <div className="mb-6 flex items-center gap-3">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-100 text-2xl shadow-sm border border-indigo-200/60">🩺</div>
+              <div>
+                <h2 className="text-2xl font-bold text-slate-900">Chapter 4. 진단·치료 팩트체크</h2>
+                <p className="text-sm text-slate-500 mt-1">병원에서 들은 MRI 소견, 진단명, 주사·수술 기준을 전문의가 쉽게 풀어드립니다</p>
+              </div>
+            </div>
+            <div className="space-y-6">
+              {chapter4Posts.map(renderPostCard)}
             </div>
           </section>
         )}
