@@ -5,11 +5,13 @@ import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import Link from "next/link";
 // import AdSense from "@/components/AdSense";
-import { ChevronLeft, ChevronRight, Calendar, Tag, UserCheck, BookOpen, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar, Tag, BookOpen, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import ShareButtons from "@/components/ShareButtons";
 import NewsletterForm from "@/components/NewsletterForm";
 import MedicalReferences from "@/components/MedicalReferences";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA } from "@/lib/seo";
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -154,25 +156,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         "@type": "MedicalAudience",
         "audienceType": "Patients"
       },
-      "author": {
-        "@type": "Person",
-        "name": "조형준",
-        "jobTitle": "정형외과 전문의",
-        "url": "https://cholinus-exerciseismedicine.com/about/"
-      },
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "조형준",
-        "url": "https://cholinus-exerciseismedicine.com/about/"
-      },
-      "publisher": {
-        "@type": "MedicalOrganization",
-        "name": "바른관절 헬프센터",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://cholinus-exerciseismedicine.com/logo.png"
-        }
-      }
+      "author": DOCTOR_PERSON_SCHEMA,
+      "reviewedBy": DOCTOR_PERSON_SCHEMA,
+      "publisher": ORGANIZATION_PUBLISHER_SCHEMA
     },
     {
       "@context": "https://schema.org",
@@ -247,34 +233,8 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           )}
         </header>
 
-        {/* ✍️ 에디터 프로필 영역 (E-E-A-T 신뢰성 보강) */}
-        <div className="mb-6 rounded-2xl border border-slate-100 bg-slate-50/70 p-5 sm:p-6 flex flex-col sm:flex-row gap-4 items-center sm:items-start">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-600">
-            <UserCheck className="h-6 w-6" />
-          </div>
-          <div className="text-center sm:text-left">
-            <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 justify-center sm:justify-start">
-              <span className="text-sm font-bold text-slate-800">에디터 조형준</span>
-              <span className="inline-flex max-w-max items-center rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-medium text-teal-700">
-                바른관절 헬프센터 대표
-              </span>
-            </div>
-            <p className="mt-2 text-xs sm:text-sm text-slate-500 leading-relaxed">
-              대학병원 정형외과 및 물리치료 임상 레퍼런스를 바탕으로 안전하고 효과적인 자가 재활 정보와 스트레칭 가이드를 제공합니다. 본 콘텐츠는 정형외과 전문 자문 위원단의 감수를 거쳐 작성되었습니다.
-            </p>
-          </div>
-        </div>
-
-        {/* ⚠️ 의학 정보 면책 조항 (E-E-A-T 신뢰성 보강) */}
-        <div className="mb-8 rounded-2xl bg-amber-50/50 border border-amber-100 p-5 text-xs text-amber-800 leading-relaxed text-justify">
-          <h4 className="font-bold flex items-center gap-1 mb-1">
-            ⚠️ 꼭 기억해주세요! (의학 정보 면책 조항)
-          </h4>
-          <p>
-            본 블로그의 재활 운동 및 자가 치료 정보는 일반적인 의학적 참고용으로 제작되었으며, 전문의의 개별 진단이나 진료를 대신할 수 없습니다. 
-            특히 특정 동작 시 날카로운 통증이 있거나 저림이 번지는 증상이 지속된다면 질환의 심화(신경 압박, 연골 파열 등) 단계일 수 있으므로 즉시 운동을 중단하시고 전문 의료기관을 찾아 정밀 검진을 받으시기 바랍니다.
-          </p>
-        </div>
+        {/* 전문의 의학 검수 및 운동 중단 레드플래그 기준 (E-E-A-T 공통 블록) */}
+        <MedicalReviewBadge reviewedDate={post.date} showRedFlags />
 
         {/* 마크다운 렌더링 영역 */}
         <div className="prose max-w-none text-sm sm:text-base leading-relaxed text-slate-700">
