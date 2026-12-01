@@ -4,4 +4,5 @@ compatibility_date = "2026-11-30"
 
 [triggers]
 # 매주 화요일 오전 8시 00분(KST, UTC 월요일 23시 00분) 정시 확인 및 트리거
-crons = ["0 23 * * 1"]
+# Cloudflare Cron 요일 기준: 1=SUN, 2=MON (또는 MON 표기)
+crons = ["0 23 * * 2"]
