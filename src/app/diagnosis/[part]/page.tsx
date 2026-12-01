@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
 import { DIAGNOSIS_PARTS, getDiagnosisPartInfo } from "@/lib/diagnosis";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL } from "@/lib/seo";
 import SelfDiagnosis from "@/components/SelfDiagnosis";
 import MedicalReferences from "@/components/MedicalReferences";
 import {
@@ -36,16 +37,16 @@ export async function generateMetadata({ params }: DiagnosisPartPageProps): Prom
     };
   }
   return {
-    title: `${info.seoTitle} | 바른관절 헬프센터 · 조형준 정형외과 전문의(cholinus)`,
+    title: `${info.seoTitle} | 바른관절 헬프센터 · 조형준 정형외과 전문의`,
     description: info.seoDescription,
     alternates: {
-      canonical: `/diagnosis/${part}/`,
+      canonical: `${SITE_URL}/diagnosis/${part}/`,
     },
     openGraph: {
       title: `${info.seoTitle} | 바른관절 헬프센터`,
       description: info.seoDescription,
       type: "website",
-      url: `https://cholinus-exerciseismedicine.com/diagnosis/${part}/`,
+      url: `${SITE_URL}/diagnosis/${part}/`,
     },
   };
 }
@@ -78,14 +79,10 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
       "description": info.seoDescription,
       "specialty": "Orthopedic",
       "aspect": ["Diagnosis", "Symptoms"],
-      "lastReviewed": "2026-11-24",
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "조형준",
-        "alternateName": "cholinus",
-        "jobTitle": "정형외과 전문의",
-        "url": "https://cholinus-exerciseismedicine.com/about/"
-      },
+      "lastReviewed": LATEST_MEDICAL_REVIEW_DATE,
+      "author": DOCTOR_PERSON_SCHEMA,
+      "reviewedBy": DOCTOR_PERSON_SCHEMA,
+      "publisher": ORGANIZATION_PUBLISHER_SCHEMA,
       "isBasedOn": [
         "https://health.kdca.go.kr",
         "https://pubmed.ncbi.nlm.nih.gov",

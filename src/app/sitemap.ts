@@ -1,12 +1,31 @@
 import { MetadataRoute } from "next";
 import fs from "fs";
 import path from "path";
+import matter from "gray-matter";
 import { DIAGNOSIS_PARTS } from "@/lib/diagnosis";
+import { LATEST_MEDICAL_REVIEW_DATE, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
+function resolvePostDate(filePath: string): Date {
+  try {
+    const raw = fs.readFileSync(filePath, "utf8");
+    const { data } = matter(raw);
+    if (data?.date) {
+      const parsed = new Date(data.date);
+      if (!Number.isNaN(parsed.getTime())) {
+        return parsed;
+      }
+    }
+  } catch {
+    // fallback to file mtime
+  }
+  return fs.statSync(filePath).mtime;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://cholinus-exerciseismedicine.com";
+  const baseUrl = SITE_URL;
+  const defaultReviewDate = new Date(LATEST_MEDICAL_REVIEW_DATE);
 
   // 모든 블로그 글 URL 추가를 위해 content/posts 폴더 스캔
   const postsDir = path.join(process.cwd(), "src/content/posts");
@@ -16,10 +35,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const files = fs.readdirSync(postsDir).filter((file) => file.endsWith(".md"));
     postUrls = files.map((file) => {
       const slug = file.replace(/\.md$/, "");
-      const stats = fs.statSync(path.join(postsDir, file));
+      const filePath = path.join(postsDir, file);
       return {
         url: `${baseUrl}/blog/${slug}/`,
-        lastModified: stats.mtime,
+        lastModified: resolvePostDate(filePath),
         changeFrequency: "weekly",
         priority: 0.7,
       };
@@ -35,7 +54,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       diseaseUrls = diseases.map((d: { id: string }) => {
         return {
           url: `${baseUrl}/disease/${d.id}/`,
-          lastModified: new Date("2026-11-24"),
+          lastModified: defaultReviewDate,
           changeFrequency: "monthly",
           priority: 0.6,
         };
@@ -47,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const diagnosisUrls: MetadataRoute.Sitemap = DIAGNOSIS_PARTS.map((item) => ({
     url: `${baseUrl}/diagnosis/${item.part}/`,
-    lastModified: new Date("2026-11-24"),
+    lastModified: defaultReviewDate,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -55,61 +74,61 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: `${baseUrl}/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "daily",
       priority: 1.0,
     },
     {
       url: `${baseUrl}/diagnosis/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/blog/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "daily",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/disease/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/manual/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "weekly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/knee-story/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/shoulder-story/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "weekly",
       priority: 0.7,
     },
     {
       url: `${baseUrl}/about/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "monthly",
       priority: 0.5,
     },
     {
       url: `${baseUrl}/privacy/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
       url: `${baseUrl}/terms/`,
-      lastModified: new Date("2026-11-24"),
+      lastModified: defaultReviewDate,
       changeFrequency: "monthly",
       priority: 0.3,
     },

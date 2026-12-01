@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronLeft, Info, Stethoscope, HeartPulse, Mail, UserCheck, Award } from "lucide-react";
 import type { Metadata } from "next";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "바른관절 헬프센터 소개 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
@@ -16,18 +17,7 @@ export default function AboutPage() {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
       "url": "https://cholinus-exerciseismedicine.com/about/",
-      "mainEntity": {
-        "@type": "Person",
-        "name": "조형준",
-        "alternateName": "cholinus",
-        "jobTitle": "정형외과 전문의",
-        "description": "경희의료원 정형외과학 석·박사, 슬관절외과 전임의, 경희대학교 의과대학 외래교수, 대한정형외과학회·대한슬관절학회·대한견주관절의학회·대한관절경학회 정회원, 네이버 지식iN 공식 의료 상담 의사",
-        "url": "https://cholinus-exerciseismedicine.com/about/",
-        "sameAs": [
-          "https://www.youtube.com/@cholinus-EIM",
-          "https://blog.naver.com/cholinus"
-        ]
-      }
+      "mainEntity": DOCTOR_PERSON_SCHEMA
     },
     {
       "@context": "https://schema.org",
@@ -35,12 +25,8 @@ export default function AboutPage() {
       "name": "바른관절 헬프센터 소개",
       "description": "정형외과 전문의 조형준 대표가 운영 및 감수하는 안전하고 체계적인 관절 재활 운동 가이드.",
       "url": "https://cholinus-exerciseismedicine.com/about/",
-      "lastReviewed": "2026-11-24",
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "조형준",
-        "url": "https://cholinus-exerciseismedicine.com/about/"
-      },
+      "lastReviewed": LATEST_MEDICAL_REVIEW_DATE,
+      "reviewedBy": DOCTOR_PERSON_SCHEMA,
       "aspect": ["Rehabilitation", "Orthopedics", "Physical Therapy"],
       "audience": {
         "@type": "MedicalAudience",

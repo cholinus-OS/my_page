@@ -82,8 +82,11 @@ thumbnail: "/images/thumbnails/chapter1/chapter1_02.jpg"
 
 <br/>
 
-### **함께 읽으면 좋은 바른관절 헬프센터 글**
+### **함께 읽으면 좋은 바른관절 헬프센터 글 및 자가진단**
 
+*   [부위별 1분 관절 자가진단 테스트 바로가기](/diagnosis/)
+*   [관절·척추 질환 사전 전체 보기](/disease/)
+*   [바른관절 헬프센터 공식 재활 시연 유튜브 채널 (@cholinus-EIM)](https://www.youtube.com/@cholinus-EIM)
 *   [물 찬 무릎인데 운동하라고요? 관절발생 근육억제(AMI)와 0도 펴기의 비밀](/blog/2026-11-19-briefing-knee-ami-effusion/)
 *   [골다공증 약과 발치·임플란트 타이밍, 프롤리아 주사는 끊으면 안 됩니다](/blog/2026-11-19-chapter3-osteoporosis-dental-timing/)
 *   [축구는 운동이지만 '재활'은 아닙니다: 안 아프다고 복귀했다가 재수술하는 이유](/blog/2026-11-21-knee-exercise-vs-sports-rehab/)

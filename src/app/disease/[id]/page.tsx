@@ -11,6 +11,8 @@ import { CheckCircle2,
 } from "lucide-react";
 import type { Metadata } from "next";
 import MedicalReferences from "@/components/MedicalReferences";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -68,7 +70,7 @@ export default async function DiseasePage({ params }: PageProps) {
                 "@type": "MedicalCondition",
                 "name": disease.name
               },
-              "lastReviewed": "2026-11-24",
+              "lastReviewed": LATEST_MEDICAL_REVIEW_DATE,
               "aspect": ["Diagnosis", "Symptoms"],
               "citation": [
                 "https://health.kdca.go.kr",
@@ -79,21 +81,9 @@ export default async function DiseasePage({ params }: PageProps) {
                 "@type": "MedicalAudience",
                 "audienceType": "Patients"
               },
-              "author": {
-                "@type": "Person",
-                "name": "조형준",
-                "jobTitle": "정형외과 전문의",
-                "url": "https://cholinus-exerciseismedicine.com/about/"
-              },
-              "reviewedBy": {
-                "@type": "Person",
-                "name": "조형준",
-                "url": "https://cholinus-exerciseismedicine.com/about/"
-              },
-              "publisher": {
-                "@type": "MedicalOrganization",
-                "name": "바른관절 헬프센터"
-              }
+              "author": DOCTOR_PERSON_SCHEMA,
+              "reviewedBy": DOCTOR_PERSON_SCHEMA,
+              "publisher": ORGANIZATION_PUBLISHER_SCHEMA
             },
             {
               "@context": "https://schema.org",
@@ -116,7 +106,7 @@ export default async function DiseasePage({ params }: PageProps) {
             <ChevronRight className="h-4 w-4 text-slate-400" />
           </li>
           <li>
-            <Link href="/" className="hover:text-teal-600 transition">통증 사전</Link>
+            <Link href="/disease/" className="hover:text-teal-600 transition">질환 사전</Link>
           </li>
           <li>
             <ChevronRight className="h-4 w-4 text-slate-400" />
@@ -141,10 +131,9 @@ export default async function DiseasePage({ params }: PageProps) {
           {disease.name}
         </h1>
         
-        {/* YMYL 최신성(Freshness) 뱃지 */}
-        <div className="mt-4 flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-100 max-w-fit">
-          <CheckCircle2 className="h-4 w-4 text-teal-600" />
-          <span>최종 의학적 감수: 2026. 07. (정형외과 전문의 조형준)</span>
+        {/* 전문의 의학 검수 및 운동 중단 레드플래그 기준 (E-E-A-T 공통 블록) */}
+        <div className="mt-5">
+          <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} showRedFlags />
         </div>
 
         {disease.id === "sarcopenia" && (
