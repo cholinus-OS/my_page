@@ -2,8 +2,8 @@ name: Send Weekly Newsletter
 
 on:
   schedule:
-    # 매주 화요일 오전 8시(UTC 월요일 23시)에 뉴스레터 발송
-    - cron: '0 23 * * 1'
+    # 매주 화요일 오전 7시 17분(UTC 월요일 22시 17분)에 뉴스레터 발송 (정각 혼잡 회피)
+    - cron: '17 22 * * 1'
   workflow_dispatch:
     inputs:
       force_send:
