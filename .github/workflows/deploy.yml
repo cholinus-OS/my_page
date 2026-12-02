@@ -47,6 +47,17 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
 
+      - name: 7. Notify Telegram
+        if: always()
+        run: node scripts/notify-telegram.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFY_TITLE: "웹사이트 배포 (Cloudflare Pages)"
+          NOTIFY_STATUS: ${{ job.status }}
+          NOTIFY_DETAIL: "트리거: ${{ github.event_name }} / 브랜치: ${{ github.ref_name }}"
+          NOTIFY_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       # - name: 7. Commit and Push Generated Post
       #   run: |
       #     git config --local user.email "github-actions[bot]@users.noreply.github.com"

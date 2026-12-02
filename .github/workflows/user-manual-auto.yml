@@ -54,3 +54,14 @@ jobs:
           else
             echo "No changes to commit"
           fi
+
+      - name: 9. Notify Telegram
+        if: always()
+        run: node scripts/notify-telegram.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFY_TITLE: "우리 몸 사용 설명서 3편 자동 생성·배포 (월요일 정기)"
+          NOTIFY_STATUS: ${{ job.status }}
+          NOTIFY_DETAIL: "트리거: ${{ github.event_name }}"
+          NOTIFY_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
