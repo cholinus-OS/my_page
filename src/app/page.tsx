@@ -20,62 +20,13 @@ import {
   Play
 } from "lucide-react";
 
-// 추천 유튜브 채널 정보 정의
-const youtubeChannels = [
-  {
-    name: "정형외과 김진구 교수",
-    description: "대한민국 정형외과 무릎 치료의 명의, 스포츠 의학 및 무릎 관절염 예방·재활의 최고 권위자 공식 채널",
-    url: "https://www.youtube.com/@Dr_KimJinGoo"
-  },
-  {
-    name: "문쌤의 물리치료실",
-    description: "현직 물리치료사가 알려주는 과학적인 관절 스트레칭 및 디스크 재활 전문 채널",
-    url: "https://www.youtube.com/@moonssem/videos"
-  },
-  {
-    name: "힙으뜸",
-    description: "필라테스 기반의 홈트레이닝, 골반 교정 및 코어 강화 운동의 대명사 채널",
-    url: "https://www.youtube.com/@euddeume"
-  },
-  {
-    name: "모멘트핏 록샘",
-    description: "바른 자세 유지와 기초 체력 증진, 부상 없는 데일리 다이어트 운동 가이드",
-    url: "https://www.youtube.com/@momentfit"
-  },
-  {
-    name: "데스런",
-    description: "맨몸 운동의 교본으로 관절에 부담을 주지 않으면서 정교한 바디 정렬을 돕는 트레이닝 채널",
-    url: "https://www.youtube.com/@deslun_yoonhyunyong"
-  },
-  {
-    name: "마선호",
-    description: "바른 자세 웨이트 트레이닝과 유쾌하게 배우는 부위별 근력 강화 요령 채널",
-    url: "https://www.youtube.com/@Masunho"
-  }
-];
-
 export default function Home() {
-  // 실제 마크다운 데이터베이스에서 최신 글 가져오기
+  // 실제 마크다운 데이터베이스에서 최신 정예 글 6편 가져오기
   const allPosts = getSortedPostsData();
-  const latestPosts = allPosts.slice(0, 2);
-  
-  const govServiceJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "GovernmentService",
-    "name": "노인 무릎 인공관절 수술비 지원",
-    "description": "저소득층 어르신의 무릎 관절염 치료 지원을 위한 보건복지부 인공관절 수술비 지원 혜택",
-    "provider": {
-      "@type": "GovernmentOrganization",
-      "name": "보건복지부"
-    }
-  };
+  const latestPosts = allPosts.slice(0, 6);
 
   return (
     <div className="flex flex-col">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(govServiceJsonLd) }}
-      />
       {/* 1. 영웅(Hero) 섹션 */}
       <section 
         className="relative overflow-hidden py-20 text-white sm:py-28 bg-cover bg-center" 
@@ -259,16 +210,16 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. 최근 AI 재활 블로그 목록 섹션 */}
+      {/* 3. 최신 전문의 재활 브리핑 목록 섹션 */}
       <section className="bg-slate-100 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex items-center justify-between border-b border-slate-200 pb-5 mb-8">
             <div>
               <h2 className="text-2xl font-bold tracking-tight text-slate-900">
-                실시간 업데이트 재활 블로그
+                최신 전문의 재활 브리핑
               </h2>
               <p className="mt-1 text-sm text-slate-500">
-                의학 정보를 바탕으로 추천하는 일상 속 바른 관절 스트레칭 및 자가 관리 비법
+                정형외과 전문의가 최신 임상 근거와 진료실 경험을 바탕으로 정리한 관절·척추 재활 가이드
               </p>
             </div>
             <Link
@@ -373,24 +324,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. 공식 미디어 채널 및 추천 유튜브 큐레이션 영역 */}
+      {/* 4. 바른관절 헬프센터 공식 채널 영역 (유튜브 · 네이버 블로그) */}
       <section className="bg-slate-50 border-t border-slate-200 py-16" id="media-channels">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="text-center mb-10">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/10 px-3.5 py-1 text-xs font-semibold text-teal-600 border border-teal-500/20">
               <Sparkles className="h-3 w-3" />
-              Official Channels & Curated Media
+              Official Channels
             </span>
             <h2 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
               영상과 글로 만나는 <span className="text-teal-600">바른관절 공식 채널</span>
             </h2>
             <p className="mt-2 text-sm text-slate-500">
-              전문의가 검수하는 공식 영상과 건강 칼럼을 유튜브와 네이버 블로그에서 생생하게 확인하세요.
+              조형준 정형외과 전문의가 직접 운영하는 공식 유튜브와 네이버 블로그에서 재활 시연 영상과 칼럼을 확인하세요.
             </p>
           </div>
 
-          {/* 상단 2열: 공식 유튜브 채널 & 공식 네이버 블로그 전용 카드 */}
-          <div className="grid gap-8 md:grid-cols-2 mb-10">
+          {/* 2열 대칭: 공식 유튜브 채널 & 공식 네이버 블로그 전용 카드 */}
+          <div className="grid gap-8 md:grid-cols-2">
             {/* 1. 공식 유튜브 채널 전용 카드 */}
             <div className="flex flex-col justify-between rounded-3xl bg-white border border-rose-100 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-red-200 transition-all duration-300 group relative overflow-hidden">
               <div className="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-bl from-red-500/10 via-rose-500/5 to-transparent rounded-full pointer-events-none" />
@@ -484,7 +435,7 @@ export default function Home() {
                   cholinus 공식 블로그
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-500">
-                  웹사이트 운영자가 직접 수집하고 기록하는 깊이 있는 건강 관련 지식과 일상 속 자세 교정 꿀팁을 공유합니다.
+                  정형외과 전문의 조형준 원장이 직접 기록하는 관절·척추 의학 칼럼과 진료실 재활 노하우를 공유합니다.
                 </p>
 
                 <div className="my-5 w-full">
@@ -515,59 +466,6 @@ export default function Home() {
                   공식 네이버 블로그 방문하기
                   <ExternalLink className="h-4 w-4" />
                 </a>
-              </div>
-            </div>
-          </div>
-
-          {/* 하단 큐레이션: 물리치료 & 재활 추천 유튜브 채널 리스트 */}
-          <div className="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
-              <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
-                <Youtube className="h-5 w-5 text-red-600" />
-                물리치료 & 재활 추천 유튜브 채널
-              </h3>
-              <span className="text-[10px] sm:text-xs text-slate-400">※ 무단 복제가 아닌 공식 큐레이션 채널입니다.</span>
-            </div>
-            
-            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {youtubeChannels.map((channel, index) => (
-                <a
-                  key={index}
-                  href={channel.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3.5 rounded-xl hover:bg-slate-50 border border-slate-100 hover:border-slate-200 transition duration-200 group"
-                >
-                  <div className="flex-1 pr-3">
-                    <h4 className="text-sm font-bold text-slate-900 group-hover:text-red-600 transition flex items-center gap-1.5">
-                      {channel.name}
-                    </h4>
-                    <p className="mt-1 text-xs text-slate-500 leading-relaxed line-clamp-1">
-                      {channel.description}
-                    </p>
-                  </div>
-                  <span className="text-slate-400 group-hover:text-red-500 transition">
-                    <ExternalLink className="h-4 w-4 shrink-0" />
-                  </span>
-                </a>
-              ))}
-            </div>
-
-            {/* 🚂 Exercise Is Medicine. 기차 흐름 애니메이션 추가 */}
-            <div className="mt-6 overflow-hidden w-full relative whitespace-nowrap bg-slate-50 py-4 rounded-2xl border border-slate-100/60 select-none">
-              <style>{`
-                @keyframes trainMarquee {
-                  0% { transform: translateX(100%); }
-                  100% { transform: translateX(-100%); }
-                }
-              `}</style>
-              <div 
-                className="inline-block text-2xl sm:text-3xl font-black bg-gradient-to-r from-rose-500 via-purple-600 to-teal-500 bg-clip-text text-transparent tracking-widest"
-                style={{
-                  animation: 'trainMarquee 15s linear infinite',
-                }}
-              >
-                Exercise Is Medicine.
               </div>
             </div>
           </div>

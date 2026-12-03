@@ -52,21 +52,6 @@ body {
   box-shadow: 0 12px 20px -8px rgba(13, 148, 136, 0.2);
 }
 
-/* 쿠팡 파트너스 맥락형 광고 박스 스타일 */
-.coupang-ad-box {
-  background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);
-  border: 2px solid #0d9488;
-  border-radius: 1rem;
-  padding: 1.5rem;
-  margin: 2rem 0;
-  box-shadow: 0 10px 15px -3px rgba(13, 148, 136, 0.05);
-  transition: transform 0.2s ease-in-out;
-}
-
-.coupang-ad-box:hover {
-  transform: scale(1.01);
-}
-
 /* 구글 애드센스 홀더 스타일 (사용자 친화적 가이드 포함) */
 .adsense-placeholder {
   background: #f1f5f9;

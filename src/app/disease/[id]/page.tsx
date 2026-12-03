@@ -532,16 +532,6 @@ export default async function DiseasePage({ params }: PageProps) {
         </Link>
       </div>
 
-      {/* 🛍️ 쿠팡 파트너스 맞춤형 상품 매칭 (애드센스 승인 심사를 위해 일시적 비활성화) */}
-      {/*
-      <div className="mt-8">
-        <CoupangLink keyword={disease.keyword} diseaseId={disease.id} />
-      </div>
-      */}
-
-      {/* 💰 애드센스 하단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
-      {/* <AdSense slot="0987654321" /> */}
-
       {/* 📚 공신력 있는 의학 학술 참고문헌 및 가이드라인 (E-E-A-T 강화) */}
       <MedicalReferences 
         title={disease.name} 
