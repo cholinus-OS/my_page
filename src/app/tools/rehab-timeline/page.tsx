@@ -11,9 +11,9 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "수술 후 재활 주차 계산기 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  title: "무릎·어깨 수술 후 재활 주차 계산기 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
   description:
-    "전방십자인대·후방십자인대·회전근개·인공관절·반월상연골판 수술 날짜를 입력하면 오늘이 수술 후 몇 주차인지 자동 계산하고, 지금 단계의 허용 운동과 금지 동작을 알려드립니다.",
+    "무릎(십자인대·인공관절·연골판)과 어깨(회전근개·관절와순·오십견 유리술·인공관절) 수술 날짜를 입력하면 오늘의 경과 주차와 허용 운동·금지 동작을 자동 계산합니다.",
   alternates: {
     canonical: `${SITE_URL}/tools/rehab-timeline/`,
   },
@@ -88,14 +88,14 @@ export default function RehabTimelinePage() {
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-10 shadow-xs mb-6">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 border border-teal-100">
           <CalendarClock className="h-3.5 w-3.5" aria-hidden="true" />
-          정형외과 전문의 감수 · 무료 재활 일정 도구
+          무릎 5종 · 어깨 4종 전용 · 정형외과 전문의 감수
         </span>
         <h1 className="mt-4 text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-          수술 후 재활 주차 계산기
+          무릎·어깨 수술 후 재활 주차 계산기
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-          관절 수술 후 가장 많이 헷갈리는 질문이 &ldquo;지금 몇 주차이고, 오늘부터 이 운동을 해도 되나요?&rdquo;입니다.
-          수술 종류와 날짜를 입력하면 오늘 기준 경과 주차와 현재 단계의 권장 운동·금지 동작을 바로 확인하실 수 있습니다.
+          무릎과 어깨 관절 수술 후 가장 많이 헷갈리는 질문이 &ldquo;지금 몇 주차이고, 오늘부터 이 운동을 해도 되나요?&rdquo;입니다.
+          무릎 수술(5종) 또는 어깨 수술(4종)을 선택하고 날짜를 입력하면 오늘 기준 경과 주차와 현재 단계의 권장 운동·금지 동작을 바로 확인하실 수 있습니다.
         </p>
       </header>
 

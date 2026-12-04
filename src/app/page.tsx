@@ -160,13 +160,13 @@ export default function Home() {
             >
               <div className="space-y-2">
                 <span className="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
-                  수술 환자 필수
+                  무릎 5종 · 어깨 4종 전용
                 </span>
                 <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">
-                  수술 후 재활 주차 계산기
+                  무릎·어깨 수술 후 재활 주차 계산기
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  전방·후방십자인대, 회전근개, 인공관절, 반월상연골판 수술 날짜를 입력하면 오늘의 경과 주차와 허용 운동·금지 동작을 자동 계산합니다.
+                  무릎(십자인대·인공관절·연골판)과 어깨(회전근개·방카르트·유리술·인공관절) 수술 날짜를 입력하면 오늘의 경과 주차와 허용 운동·금지 동작을 자동 계산합니다.
                 </p>
               </div>
               <span className="inline-flex items-center gap-1 text-sm font-bold text-indigo-700">

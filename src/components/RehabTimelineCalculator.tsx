@@ -139,6 +139,7 @@ interface CalculatedResult {
 }
 
 export default function RehabTimelineCalculator() {
+  const [selectedPart, setSelectedPart] = useState<"무릎" | "어깨">("무릎");
   const [surgeryId, setSurgeryId] = useState<string>(SURGERY_PROTOCOLS[0].id);
   const [surgeryDate, setSurgeryDate] = useState<string>("");
   const [dateError, setDateError] = useState<string>("");
@@ -147,6 +148,20 @@ export default function RehabTimelineCalculator() {
   const [statusMessage, setStatusMessage] = useState<string>("");
   const dateInputRef = useRef<HTMLInputElement>(null);
   const resultSectionRef = useRef<HTMLDivElement>(null);
+
+  const kneeProtocols = SURGERY_PROTOCOLS.filter((p) => p.part === "무릎");
+  const shoulderProtocols = SURGERY_PROTOCOLS.filter((p) => p.part === "어깨");
+  const visibleProtocols = selectedPart === "무릎" ? kneeProtocols : shoulderProtocols;
+
+  const handlePartChange = (part: "무릎" | "어깨") => {
+    setSelectedPart(part);
+    const list = part === "무릎" ? kneeProtocols : shoulderProtocols;
+    const firstId = list[0]?.id || SURGERY_PROTOCOLS[0].id;
+    setSurgeryId(firstId);
+    if (surgeryDate && parseIsoDate(surgeryDate) && result) {
+      runCalculation(firstId, surgeryDate, false);
+    }
+  };
 
   const computeResult = (targetSurgeryId: string, targetDateIso: string): CalculatedResult | null => {
     const protocol = SURGERY_PROTOCOLS.find((p) => p.id === targetSurgeryId);
@@ -209,6 +224,7 @@ export default function RehabTimelineCalculator() {
           if (parsed.surgeryId && parsed.surgeryDate) {
             const calc = computeResult(parsed.surgeryId, parsed.surgeryDate);
             if (calc) {
+              setSelectedPart(calc.protocol.part);
               setSurgeryId(parsed.surgeryId);
               setSurgeryDate(parsed.surgeryDate);
               setResult(calc);
@@ -312,18 +328,77 @@ export default function RehabTimelineCalculator() {
       {/* 입력 폼 카드 */}
       <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
         <h2 id="rehab-calc-heading" className="text-lg sm:text-xl font-bold text-slate-900 mb-1">
-          수술 종류와 날짜를 입력하세요
+          수술 부위(무릎 · 어깨)와 날짜를 입력하세요
         </h2>
-        <p className="text-xs sm:text-sm text-slate-500 mb-6">
+        <p className="text-xs sm:text-sm text-slate-500 mb-4">
           오늘 날짜를 기준으로 수술 후 경과 일수·주차와 현재 단계의 권장·금지 운동을 바로 계산합니다. 입력 정보는 서버로 전송되지 않으며 내 기기에만 저장됩니다.
         </p>
 
+        {/* 무릎·어깨 전용 범위 안내 배지 */}
+        <div className="mb-6 rounded-2xl border border-teal-100 bg-teal-50/60 px-4 py-3 text-xs sm:text-sm text-teal-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span>
+            현재 <span className="font-bold">무릎 수술({kneeProtocols.length}종) · 어깨 수술({shoulderProtocols.length}종) 전용</span> 계산기입니다. 척추·발목 등 타 부위 수술은 진료실 준비 요약표를 이용해 주세요.
+          </span>
+          <Link
+            href="/tools/clinic-prep/"
+            className="shrink-0 font-bold text-teal-700 hover:underline"
+          >
+            진료실 요약표 →
+          </Link>
+        </div>
+
         <form onSubmit={handleSubmit} aria-labelledby="rehab-calc-heading" noValidate className="space-y-6">
+          {/* 0. 무릎 vs 어깨 부위 구분 선택 */}
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-bold text-slate-800">
+              1. 수술 부위 선택 <span aria-hidden="true" className="text-rose-500">*</span>
+            </legend>
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              {(["무릎", "어깨"] as const).map((part) => {
+                const isSelected = selectedPart === part;
+                const count = part === "무릎" ? kneeProtocols.length : shoulderProtocols.length;
+                return (
+                  <label
+                    key={part}
+                    className={`flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-sm sm:text-base font-bold transition ${
+                      isSelected
+                        ? part === "무릎"
+                          ? "border-teal-600 bg-teal-50 text-teal-800 shadow-xs"
+                          : "border-orange-500 bg-orange-50 text-orange-800 shadow-xs"
+                        : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="surgeryPart"
+                      value={part}
+                      checked={isSelected}
+                      onChange={() => handlePartChange(part)}
+                      className="sr-only"
+                    />
+                    <span>{part} 수술</span>
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-xs ${
+                        isSelected
+                          ? part === "무릎"
+                            ? "bg-teal-600 text-white"
+                            : "bg-orange-500 text-white"
+                          : "bg-slate-100 text-slate-500"
+                      }`}
+                    >
+                      {count}종
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
           <div className="grid gap-5 sm:grid-cols-2">
             {/* 수술 종류 선택 */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="surgery-type" className="text-sm font-bold text-slate-800">
-                1. 수술 종류 <span aria-hidden="true" className="text-rose-500">*</span>
+                2. {selectedPart} 수술 종류 <span aria-hidden="true" className="text-rose-500">*</span>
               </label>
               <select
                 id="surgery-type"
@@ -339,21 +414,23 @@ export default function RehabTimelineCalculator() {
                 required
                 className="min-h-[48px] w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-base font-medium text-slate-900 shadow-xs focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
               >
-                {SURGERY_PROTOCOLS.map((protocol) => (
+                {visibleProtocols.map((protocol) => (
                   <option key={protocol.id} value={protocol.id}>
-                    [{protocol.part}] {protocol.name}
+                    {protocol.name}
                   </option>
                 ))}
               </select>
               <span className="text-xs text-slate-500">
-                무릎 5종 · 어깨 1종(정형외과 대표 관절 수술)을 지원합니다.
+                {selectedPart === "무릎"
+                  ? "전방·후방십자인대, 인공관절, 반월상연골판 봉합·절제술 중 선택하세요."
+                  : "회전근개 봉합술, 관절와순(방카르트), 관절막 유리술(오십견), 어깨 인공관절 중 선택하세요."}
               </span>
             </div>
 
             {/* 수술 날짜 입력 */}
             <div className="flex flex-col gap-1.5">
               <label htmlFor="surgery-date" className="text-sm font-bold text-slate-800">
-                2. 수술 날짜 (또는 수술 예정일) <span aria-hidden="true" className="text-rose-500">*</span>
+                3. 수술 날짜 (또는 수술 예정일) <span aria-hidden="true" className="text-rose-500">*</span>
               </label>
               <input
                 ref={dateInputRef}
