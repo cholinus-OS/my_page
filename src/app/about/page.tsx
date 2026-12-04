@@ -75,9 +75,14 @@ export default function AboutPage() {
         </h2>
         
         <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
-          {/* 아바타 영역 */}
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-teal-100 border-2 border-teal-200 text-teal-700">
-            <span className="text-xl font-black">조형준</span>
+          {/* 원장님 공식 프로필 사진 */}
+          <div className="h-28 w-24 sm:h-32 sm:w-28 shrink-0 overflow-hidden rounded-2xl border-2 border-teal-200 bg-white shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/doctor-jo-hyungjun.jpg"
+              alt="조형준 정형외과 전문의 프로필 사진"
+              className="h-full w-full object-cover object-top"
+            />
           </div>
 
           <div className="flex-1 text-center md:text-left">
@@ -106,13 +111,23 @@ export default function AboutPage() {
                   <Award className="h-4 w-4 text-teal-600 shrink-0" /> 주요 소속 및 활동
                 </p>
                 <ul className="list-disc pl-5 text-slate-500 space-y-1 text-left">
+                  <li>
+                    현){" "}
+                    <a
+                      href="https://www.goodssen.kr/#doctors"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-teal-700 hover:underline"
+                    >
+                      굳쎈 정형외과 의원 원장 (의료진 공식 프로필)
+                    </a>
+                  </li>
                   <li>경희의료원 정형외과 레지던트 수료</li>
                   <li>경희의료원 정형외과 슬관절외과 전임의</li>
                   <li>경희대학교 의과대학 외래교수</li>
                   <li><a href="https://www.koa.or.kr" target="_blank" rel="noopener noreferrer" className="hover:text-teal-600 hover:underline">대한정형외과학회(KOA)</a> 정회원</li>
-                  <li><a href="https://www.sportsmed.or.kr" target="_blank" rel="noopener noreferrer" className="hover:text-teal-600 hover:underline">대한스포츠의학회</a> 정회원</li>
-                  <li>대한슬관절학회 & 대한견주관절학회 정회원</li>
-                  <li><a href="https://kin.naver.com" target="_blank" rel="noopener noreferrer" className="hover:text-teal-600 hover:underline">네이버 지식iN</a> 공식 의료 상담 답변 의사</li>
+                  <li><a href="https://www.sportsmed.or.kr" target="_blank" rel="noopener noreferrer" className="hover:text-teal-600 hover:underline">대한정형외과 스포츠의학회</a> 정회원</li>
+                  <li>대한슬관절학회 · 대한견주관절학회 · 대한관절경학회 · 대한고관절학회 정회원</li>
                 </ul>
               </div>
             </div>
