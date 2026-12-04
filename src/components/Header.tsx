@@ -86,8 +86,8 @@ export default function Header() {
 
       {/* 모바일 풀스크린 오버레이 메뉴 */}
       {isMobileMenuOpen && (
-        <div className="absolute top-16 left-0 w-full bg-white border-b border-slate-200 shadow-lg md:hidden animate-in slide-in-from-top-2 duration-200">
-          <nav className="flex flex-col px-4 py-6 space-y-4">
+        <div className="absolute top-16 left-0 w-full max-h-[calc(100dvh-4rem)] overflow-y-auto bg-white border-b border-slate-200 shadow-lg md:hidden animate-in slide-in-from-top-2 duration-200">
+          <nav className="flex flex-col px-4 py-5 space-y-3" aria-label="모바일 주 메뉴">
             <Link 
               href="/diagnosis/" 
               onClick={closeMenu}
@@ -100,7 +100,14 @@ export default function Header() {
               onClick={closeMenu}
               className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition"
             >
-              수술 후 재활 주차 계산기
+              무릎·어깨 재활 주차 계산기
+            </Link>
+            <Link 
+              href="/tools/clinic-prep/" 
+              onClick={closeMenu}
+              className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-teal-800 bg-teal-50/70 border border-teal-200/80 hover:bg-teal-100 transition"
+            >
+              진료실 준비 1장 요약표
             </Link>
             <Link 
               href="/manual/" 

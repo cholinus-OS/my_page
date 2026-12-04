@@ -467,6 +467,15 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   </a>
                 );
               },
+              table: (props) => {
+                const { node: _node, children, ...rest } = props;
+                void _node;
+                return (
+                  <div className="my-6 overflow-x-auto -mx-2 px-2 sm:mx-0 sm:px-0">
+                    <table {...rest}>{children}</table>
+                  </div>
+                );
+              },
               img: (props) => {
                 const { node: _node, alt, ...rest } = props;
                 void _node;

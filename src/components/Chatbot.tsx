@@ -74,9 +74,12 @@ export default function Chatbot() {
         <img src="/chatbot-character.png" alt="안내 도우미 아이콘" className="h-10 w-10 rounded-full object-cover" />
       </button>
 
-      <div
-        className={`fixed inset-0 z-50 flex flex-col bg-slate-100 shadow-2xl transition-all duration-300 md:inset-auto md:bottom-6 md:right-6 md:h-[480px] md:w-[350px] md:rounded-2xl md:border md:border-slate-200 ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0 pointer-events-none'}`}
-      >
+      {isOpen && (
+        <div
+          role="dialog"
+          aria-label="바른관절 안내 도우미"
+          className="fixed inset-0 z-50 flex flex-col bg-slate-100 shadow-2xl md:inset-auto md:bottom-6 md:right-6 md:h-[480px] md:w-[350px] md:rounded-2xl md:border md:border-slate-200"
+        >
         <div className="flex items-center justify-between bg-teal-600 px-4 py-3 text-white md:rounded-t-2xl">
           <div className="flex items-center gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -171,7 +174,8 @@ export default function Chatbot() {
             </button>
           </div>
         </div>
-      </div>
+        </div>
+      )}
     </>
   );
 }

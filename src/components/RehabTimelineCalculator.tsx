@@ -445,7 +445,7 @@ export default function RehabTimelineCalculator() {
                 required
                 aria-invalid={dateError ? "true" : undefined}
                 aria-describedby="surgery-date-help"
-                className={`min-h-[48px] w-full rounded-xl border px-4 py-2.5 text-base font-medium text-slate-900 shadow-xs focus:outline-none focus:ring-2 ${
+                className={`min-h-[48px] w-full min-w-0 max-w-full appearance-none rounded-xl border px-4 py-2.5 text-base font-medium text-slate-900 shadow-xs focus:outline-none focus:ring-2 ${
                   dateError
                     ? "border-rose-500 focus:border-rose-500 focus:ring-rose-500/30"
                     : "border-slate-300 focus:border-teal-600 focus:ring-teal-500/30"
