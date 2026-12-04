@@ -37,6 +37,12 @@ export default function Header() {
             자가진단
           </Link>
           <Link
+            href="/tools/rehab-timeline/"
+            className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs lg:text-sm font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white hover:border-indigo-600 whitespace-nowrap"
+          >
+            재활 계산기
+          </Link>
+          <Link
             href="/manual/"
             className="rounded-full bg-slate-100/80 border border-slate-200/80 px-3 py-1.5 text-xs lg:text-sm font-semibold text-slate-700 transition hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 whitespace-nowrap"
           >
@@ -90,6 +96,13 @@ export default function Header() {
               자가진단
             </Link>
             <Link 
+              href="/tools/rehab-timeline/" 
+              onClick={closeMenu}
+              className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition"
+            >
+              수술 후 재활 주차 계산기
+            </Link>
+            <Link 
               href="/manual/" 
               onClick={closeMenu}
               className="flex items-center h-12 px-4 rounded-xl text-base font-semibold text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-700 transition"
@@ -97,7 +110,7 @@ export default function Header() {
               사용 설명서
             </Link>
             <Link 
-              href="/disease" 
+              href="/disease/" 
               onClick={closeMenu}
               className="flex items-center h-12 px-4 rounded-xl text-base font-semibold text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-700 transition"
             >

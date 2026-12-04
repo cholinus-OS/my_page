@@ -85,6 +85,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/tools/rehab-timeline/`,
+      lastModified: new Date("2026-12-04"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/`,
       lastModified: defaultReviewDate,
       changeFrequency: "daily",

@@ -130,10 +130,10 @@ export default function Home() {
               🩺 병원에서 들은 진단·치료법이 궁금해요
             </Link>
             <Link 
-              href="/blog?category=니숄더이야기"
+              href="/tools/rehab-timeline/"
               className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-rose-600 hover:border-rose-500 transition-colors text-sm font-medium"
             >
-              🤕 이미 통증이 있고 수술을 했어요
+              📅 수술 후 몇 주차 재활인지 궁금해요
             </Link>
           </div>
         </div>
@@ -141,6 +141,32 @@ export default function Home() {
 
       {/* 4. 1분 스마트 자가진단 테스트 (인터랙티브 컴포넌트) */}
       <SelfDiagnosis diseases={diseasesData} />
+
+      {/* 4-2. 수술 후 재활 주차 계산기 배너 */}
+      <section className="bg-slate-50 py-10 border-t border-slate-100">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <Link
+            href="/tools/rehab-timeline/"
+            className="group flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 rounded-3xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50 via-white to-teal-50 p-6 sm:p-8 shadow-sm hover:shadow-md hover:border-indigo-300 transition"
+          >
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">
+                무료 실전 재활 도구
+              </span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">
+                수술 후 재활 주차 계산기
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
+                전방·후방십자인대, 회전근개, 인공관절, 반월상연골판 수술 날짜를 입력하면 오늘이 몇 주차인지와 지금 해도 되는 운동·금지 동작을 바로 계산합니다.
+              </p>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-2xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-xs group-hover:bg-indigo-700 transition">
+              바로 계산하기
+              <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+      </section>
 
       {/* 5. 관절별 질환 사전 바로가기 (Shortcut) */}
       <section className="bg-white py-16 border-t border-slate-100">
