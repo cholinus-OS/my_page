@@ -40,7 +40,7 @@ function getLatestPosts() {
         summary: (data.summary || '').trim(),
         date: data.date,
         category: (data.category || '사용 설명서').trim(),
-        url: `https://cholinus-exerciseismedicine.com/blog/${fileName.replace('.md', '')}`
+        url: `https://cholinus-exerciseismedicine.com/blog/${fileName.replace('.md', '')}/`
       };
     });
 
@@ -263,14 +263,30 @@ html 태그 없이 순수 텍스트로만 작성하세요.
               </table>
               `).join('')}
 
-              <!-- 하단 배너/안내 박스 -->
-              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; margin-top: 10px;">
+              <!-- 하단 배너/안내 박스 (신규 실전 도구 2종 안내) -->
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; margin-top: 10px;">
                 <tr>
-                  <td align="center" style="padding: 18px 16px; text-align: center;">
-                    <p style="margin: 0; font-size: 13px; color: #475569; font-weight: 500; line-height: 1.5;">
-                      💬 관절 통증이나 재활 운동에 대해 궁금한 점이 있으신가요?<br />
-                      <span style="color: #0d9488; font-weight: 700;">홈페이지 우측 하단 챗봇</span>을 통해 원장님과 실시간 1:1 상담이 가능합니다.
+                  <td align="center" style="padding: 20px 16px; text-align: center;">
+                    <p style="margin: 0 0 8px 0; font-size: 14px; color: #0f766e; font-weight: 800; line-height: 1.4;">
+                      🛠️ 진료 전후 바로 쓰는 무료 실전 도구 2종
                     </p>
+                    <p style="margin: 0 0 14px 0; font-size: 13px; color: #475569; line-height: 1.55; word-break: keep-all;">
+                      수술 후 몇 주차 운동인지 헷갈리거나 외래 진료 전 질문을 정리하고 싶을 때 바로 활용해 보세요.
+                    </p>
+                    <table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                      <tr>
+                        <td style="padding: 4px 6px;">
+                          <a href="https://cholinus-exerciseismedicine.com/tools/rehab-timeline/" target="_blank" style="display: inline-block; padding: 9px 14px; font-size: 12px; font-weight: 700; color: #ffffff !important; background-color: #4f46e5; border-radius: 8px; text-decoration: none;">
+                            무릎·어깨 재활 주차 계산기 &rarr;
+                          </a>
+                        </td>
+                        <td style="padding: 4px 6px;">
+                          <a href="https://cholinus-exerciseismedicine.com/tools/clinic-prep/" target="_blank" style="display: inline-block; padding: 9px 14px; font-size: 12px; font-weight: 700; color: #ffffff !important; background-color: #0d9488; border-radius: 8px; text-decoration: none;">
+                            진료실 준비 1장 요약표 &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
                   </td>
                 </tr>
               </table>

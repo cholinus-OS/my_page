@@ -61,8 +61,8 @@ thumbnail: "/images/thumbnails/shoulder/shoulder_02.jpg"
 견갑골 거상을 억제하고 통제하는 것은 환자분 입장에선 당장 팔이 안 올라가 답답하고 짜증 나는 과정일 수 있습니다. 하지만 이 '바른길'을 묵묵히 걸어야만 진짜 회복의 열매를 맺을 수 있습니다. 어깨를 으쓱하는 습관, 오늘부터 거울을 보며 반드시 고쳐나가시길 바랍니다!
 
 > [!TIP] 추가 참고 자료
-> - [어깨 견갑골 안정화 운동 가이드](/blog/2026-06-28-shoulder-scapular-exercise)
-> - [어깨 재활 전체 오버뷰](/blog/2026-06-28-shoulder-rehab-overview)
+> - [어깨 견갑골 안정화 운동 가이드](/blog/2026-06-28-shoulder-scapular-exercise/)
+> - [어깨 재활 전체 오버뷰](/blog/2026-06-28-shoulder-rehab-overview/)
 
 ---
 

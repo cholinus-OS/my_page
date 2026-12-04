@@ -3,7 +3,7 @@ export const SITE_NAME = "바른관절 헬프센터";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@cholinus-EIM";
 export const NAVER_BLOG_URL = "https://blog.naver.com/cholinus";
 export const GOODSSEN_DOCTOR_URL = "https://www.goodssen.kr/#doctors";
-export const LATEST_MEDICAL_REVIEW_DATE = "2026-12-01";
+export const LATEST_MEDICAL_REVIEW_DATE = "2026-12-04";
 
 export const DOCTOR_PERSON_SCHEMA = {
   "@type": "Person",

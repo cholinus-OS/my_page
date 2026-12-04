@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { DIAGNOSIS_PARTS } from "@/lib/diagnosis";
+import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 import { Activity, ChevronRight, Stethoscope, ShieldAlert } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ export default function DiagnosisIndexPage() {
       "url": "https://cholinus-exerciseismedicine.com/diagnosis/",
       "description": "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목, 전신 질환별 1분 자가진단 안내 페이지",
       "specialty": "Orthopedic",
-      "lastReviewed": "2026-11-24",
+      "lastReviewed": LATEST_MEDICAL_REVIEW_DATE,
       "reviewedBy": {
         "@type": "Person",
         "name": "조형준",

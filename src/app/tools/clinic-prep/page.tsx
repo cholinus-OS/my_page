@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ChevronRight, ClipboardCheck } from "lucide-react";
 import ClinicPrepBuilder from "@/components/ClinicPrepBuilder";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import ShareButtons from "@/components/ShareButtons";
+import NewsletterForm from "@/components/NewsletterForm";
 import {
   DOCTOR_PERSON_SCHEMA,
   LATEST_MEDICAL_REVIEW_DATE,
@@ -23,6 +25,21 @@ export const metadata: Metadata = {
       "의사에게 증상을 빠짐없이 전달하고 진단명·자연경과·재활 시점을 놓치지 않도록 돕는 무료 진료실 문진 요약 도구입니다.",
     type: "website",
     url: `${SITE_URL}/tools/clinic-prep/`,
+    images: [
+      {
+        url: `${SITE_URL}/images/thumbnails/systemic/systemic_02.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "진료실 준비 1장 요약표 | 바른관절 헬프센터",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "진료실 준비 1장 요약표 | 바른관절 헬프센터",
+    description:
+      "통증 부위·강도·복용약과 진료실 필수 질문 3가지를 1장으로 정리해 드립니다.",
+    images: [`${SITE_URL}/images/thumbnails/systemic/systemic_02.jpg`],
   },
 };
 
@@ -104,6 +121,20 @@ export default function ClinicPrepPage() {
       </div>
 
       <ClinicPrepBuilder />
+
+      {/* 공유 버튼 및 주간 뉴스레터 구독 전환 (인쇄 시 숨김) */}
+      <div className="print:hidden">
+        <div className="mt-8 flex justify-center border-t border-slate-100 pt-8">
+          <ShareButtons
+            title="진료실 준비 1장 요약표 - 바른관절 헬프센터"
+            text="병원 가기 전 1분만 체크하면 의사에게 바로 보여줄 문진표와 필수 질문 3가지를 정리해 드립니다."
+            url={pageUrl}
+          />
+        </div>
+        <div className="mt-8">
+          <NewsletterForm />
+        </div>
+      </div>
     </div>
   );
 }

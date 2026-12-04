@@ -33,7 +33,21 @@ export const metadata: Metadata = {
     description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동 가이드입니다.",
     type: "website",
     locale: "ko_KR",
-    url: "https://cholinus-exerciseismedicine.com",
+    url: "https://cholinus-exerciseismedicine.com/",
+    images: [
+      {
+        url: "https://cholinus-exerciseismedicine.com/blog-banner.jpg",
+        width: 1200,
+        height: 630,
+        alt: "바른관절 헬프센터 | 정형외과 전문의 척추·관절 재활 가이드",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "바른관절 헬프센터 | 정형외과 전문의 척추·관절 재활 가이드",
+    description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동 가이드입니다.",
+    images: ["https://cholinus-exerciseismedicine.com/blog-banner.jpg"],
   },
   alternates: {
     types: {
@@ -92,14 +106,12 @@ export default function RootLayout({
           title="바른관절 헬프센터 RSS 피드"
           href="https://cholinus-exerciseismedicine.com/rss.xml"
         />
-        {/* 구글 애드센스 스크립트 등록 */}
+        {/* 구글 애드센스 공식 스크립트 등록 (data-nscript 경고 방지용 표준 태그) */}
         {adsenseId && (
-          <Script
-            id="adsense-script"
+          <script
             async
             src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
             crossOrigin="anonymous"
-            strategy="afterInteractive"
           />
         )}
         {/* 구글 애널리틱스 (GA4) 스크립트 등록 */}

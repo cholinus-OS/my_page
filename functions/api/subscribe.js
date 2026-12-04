@@ -57,10 +57,9 @@ export async function onRequestGet(context) {
   const querySecret = url.searchParams.get("secret");
   const headerSecret = request.headers.get("x-newsletter-secret");
 
-  // 환경변수 NEWSLETTER_SECRET_KEY 또는 기본값으로 인증
-  const validSecret = env.NEWSLETTER_SECRET_KEY || "cholinus_newsletter_secret_2026";
-
-  if (querySecret !== validSecret && headerSecret !== validSecret) {
+  // 환경변수 NEWSLETTER_SECRET_KEY 필수 검증 (하드코딩 기본값 미사용)
+  const validSecret = env.NEWSLETTER_SECRET_KEY;
+  if (!validSecret || (querySecret !== validSecret && headerSecret !== validSecret)) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },

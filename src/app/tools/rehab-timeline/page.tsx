@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { ChevronRight, CalendarClock } from "lucide-react";
 import RehabTimelineCalculator from "@/components/RehabTimelineCalculator";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import ShareButtons from "@/components/ShareButtons";
+import NewsletterForm from "@/components/NewsletterForm";
 import {
   DOCTOR_PERSON_SCHEMA,
   LATEST_MEDICAL_REVIEW_DATE,
@@ -18,11 +20,26 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/tools/rehab-timeline/`,
   },
   openGraph: {
-    title: "수술 후 재활 주차 계산기 | 바른관절 헬프센터",
+    title: "무릎·어깨 수술 후 재활 주차 계산기 | 바른관절 헬프센터",
     description:
       "수술 종류와 날짜만 입력하면 오늘의 재활 단계, 권장 운동, 주의·금지 동작, 실밥 제거·외래 일정을 한눈에 확인합니다.",
     type: "website",
     url: `${SITE_URL}/tools/rehab-timeline/`,
+    images: [
+      {
+        url: `${SITE_URL}/images/thumbnails/knee/knee_01.jpg`,
+        width: 1200,
+        height: 630,
+        alt: "무릎·어깨 수술 후 재활 주차 계산기 | 바른관절 헬프센터",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "무릎·어깨 수술 후 재활 주차 계산기 | 바른관절 헬프센터",
+    description:
+      "수술 종류와 날짜만 입력하면 오늘의 재활 단계, 권장 운동, 주의·금지 동작을 한눈에 확인합니다.",
+    images: [`${SITE_URL}/images/thumbnails/knee/knee_01.jpg`],
   },
 };
 
@@ -117,6 +134,18 @@ export default function RehabTimelinePage() {
           진료실 준비 1장 요약표
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+      </div>
+
+      {/* 공유 버튼 및 주간 뉴스레터 구독 전환 */}
+      <div className="mt-8 flex justify-center border-t border-slate-100 pt-8">
+        <ShareButtons
+          title="무릎·어깨 수술 후 재활 주차 계산기 - 바른관절 헬프센터"
+          text="무릎·어깨 수술 날짜만 넣으면 오늘의 재활 주차와 허용·금지 운동을 바로 계산합니다."
+          url={pageUrl}
+        />
+      </div>
+      <div className="mt-8">
+        <NewsletterForm />
       </div>
     </div>
   );

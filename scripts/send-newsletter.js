@@ -60,9 +60,9 @@ async function getSubscribersList() {
     }
   }
 
-  // 2순위: 공식 웹사이트 엔드포인트 조회 (브라우저 User-Agent 및 Secret Header 탑재)
-  const secret = (process.env.NEWSLETTER_SECRET_KEY && process.env.NEWSLETTER_SECRET_KEY.trim()) || "cholinus_newsletter_secret_2026";
-  try {
+  // 2순위: 공식 웹사이트 엔드포인트 조회 (NEWSLETTER_SECRET_KEY 설정 시에만 시도)
+  const secret = process.env.NEWSLETTER_SECRET_KEY && process.env.NEWSLETTER_SECRET_KEY.trim();
+  if (secret) try {
     console.log("🌐 [2순위] 웹사이트 API 엔드포인트를 통해 구독자 조회를 시도합니다...");
     const siteRes = await fetch(
       `https://cholinus-exerciseismedicine.com/api/subscribe?secret=${encodeURIComponent(secret)}`,

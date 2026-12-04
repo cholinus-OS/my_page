@@ -47,6 +47,20 @@ export async function generateMetadata({ params }: DiagnosisPartPageProps): Prom
       description: info.seoDescription,
       type: "website",
       url: `${SITE_URL}/diagnosis/${part}/`,
+      images: [
+        {
+          url: `${SITE_URL}/images/thumbnails/${part}/${part}_01.jpg`,
+          width: 1200,
+          height: 630,
+          alt: `${info.partName} 자가진단 | 바른관절 헬프센터`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${info.seoTitle} | 바른관절 헬프센터`,
+      description: info.seoDescription,
+      images: [`${SITE_URL}/images/thumbnails/${part}/${part}_01.jpg`],
     },
   };
 }

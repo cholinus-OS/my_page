@@ -62,7 +62,7 @@ export default function Home() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {/* 카테고리 1 */}
-            <Link href="/manual#chapter-1" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-emerald-200 transition-all duration-300 group">
+            <Link href="/manual/#chapter-1" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-emerald-200 transition-all duration-300 group">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">🏃</span>
               </div>
@@ -72,7 +72,7 @@ export default function Home() {
               </p>
             </Link>
             {/* 카테고리 2 */}
-            <Link href="/manual#chapter-2" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-teal-200 transition-all duration-300 group">
+            <Link href="/manual/#chapter-2" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-teal-200 transition-all duration-300 group">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-teal-100 mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">🧘</span>
               </div>
@@ -82,7 +82,7 @@ export default function Home() {
               </p>
             </Link>
             {/* 카테고리 3 */}
-            <Link href="/manual#chapter-3" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-rose-200 transition-all duration-300 group">
+            <Link href="/manual/#chapter-3" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-rose-200 transition-all duration-300 group">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-rose-100 mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">👨‍👩‍👧‍👦</span>
               </div>
@@ -92,7 +92,7 @@ export default function Home() {
               </p>
             </Link>
             {/* 카테고리 4 */}
-            <Link href="/manual#chapter-4" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-indigo-200 transition-all duration-300 group">
+            <Link href="/manual/#chapter-4" className="block rounded-2xl bg-slate-50 p-8 text-center border border-slate-100 hover:shadow-lg hover:border-indigo-200 transition-all duration-300 group">
               <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-indigo-100 mb-6 group-hover:scale-110 transition-transform">
                 <span className="text-3xl">🩺</span>
               </div>
@@ -112,19 +112,19 @@ export default function Home() {
           <p className="text-slate-400 mb-8 text-sm">현재 당신의 고민은 무엇인가요?</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto">
             <Link 
-              href="/manual?search=Chapter 1"
+              href="/manual/?search=Chapter 1"
               className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-teal-600 hover:border-teal-500 transition-colors text-sm font-medium"
             >
               🏃 운동 전후 부상이 걱정돼요
             </Link>
             <Link 
-              href="/manual?search=Chapter 2"
+              href="/manual/?search=Chapter 2"
               className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-teal-600 hover:border-teal-500 transition-colors text-sm font-medium"
             >
               💻 굽은 등과 목을 펴고 싶어요
             </Link>
             <Link 
-              href="/manual?search=Chapter 4"
+              href="/manual/?search=Chapter 4"
               className="flex items-center justify-center px-6 py-3.5 rounded-full bg-slate-800 border border-slate-700 hover:bg-indigo-600 hover:border-indigo-500 transition-colors text-sm font-medium"
             >
               🩺 병원에서 들은 진단·치료법이 궁금해요
@@ -213,7 +213,7 @@ export default function Home() {
           
           <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
             {/* 전체보기 */}
-            <Link href="/disease" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
+            <Link href="/disease/" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
               <div className="aspect-square w-full overflow-hidden bg-slate-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/disease_all.png" alt="전체 질환 사전" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
@@ -226,7 +226,7 @@ export default function Home() {
             </Link>
 
             {/* 척추 및 전신질환 */}
-            <Link href="/disease#spine" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
+            <Link href="/disease/#spine" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
               <div className="aspect-square w-full overflow-hidden bg-slate-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/disease_spine.png" alt="척추 및 전신 질환" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
@@ -239,7 +239,7 @@ export default function Home() {
             </Link>
 
             {/* 상지 관절 */}
-            <Link href="/disease#upper" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
+            <Link href="/disease/#upper" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
               <div className="aspect-square w-full overflow-hidden bg-slate-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/disease_upper.png" alt="상지 관절 질환" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
@@ -252,7 +252,7 @@ export default function Home() {
             </Link>
 
             {/* 하지 관절 */}
-            <Link href="/disease#lower" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
+            <Link href="/disease/#lower" className="group relative overflow-hidden rounded-2xl sm:rounded-3xl border border-slate-200 bg-white shadow-sm transition-all hover:shadow-lg hover:border-slate-300">
               <div className="aspect-square w-full overflow-hidden bg-slate-50">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/disease_lower.png" alt="하지 관절 질환" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
