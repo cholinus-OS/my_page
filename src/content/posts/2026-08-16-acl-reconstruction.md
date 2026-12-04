@@ -7,8 +7,6 @@ tags: ["무릎", "십자인대", "재건술", "재활가이드", "센터장브�
 thumbnail: "/images/acl-surgery-2.jpg"
 ---
 
-안녕하십니까, 바른관절 헬프센터 센터장 조형준입니다.
-
 ![전방 십자인대 단일다발 재건술 1례](/images/acl-surgery-1.jpg)
 ![전방 십자인대 선택다발 재건술 2례](/images/acl-surgery-2.jpg)
 

@@ -4,6 +4,7 @@ date: 2026-08-02
 summary: 어깨 재활 시 팔을 올리는 대신 어깨를 으쓱하는 '견갑골 거상' 보상 기전의 위험성과 올바른 재활 방법에 대한 센터장 브리핑입니다.
 category: 브리핑
 tags: ["어깨재활", "견갑골거상", "보상기전", "센터장브리핑", "바른자세"]
+thumbnail: "/images/thumbnails/shoulder/shoulder_02.jpg"
 ---
 
 > **안녕하세요. 바른관절 헬프센터 대표 에디터 조형준 전문의입니다.**
@@ -17,7 +18,7 @@ tags: ["어깨재활", "견갑골거상", "보상기전", "센터장브리핑", 
 
 어깨 수술 후 진료실을 찾는 환자분들께 "팔을 위로 천천히 들어보시겠어요?"라고 부탁드리면, 열에 아홉은 **팔 자체를 올리기보다 목과 어깨를 과도하게 위로 으쓱거리는 동작**을 취하십니다. 본인은 팔을 올렸다고 생각하시지만, 실은 등과 목 근육을 이용한 전형적인 '보상 동작'에 불과합니다.
 
-![이미지](https://postfiles.pstatic.net/MjAyNjA4MDJfMjE0/MDAxNzg1NjU0MzUxMDc0.90Wvhsuxk0H7-40tokj5J7wTqP9gY-8Yl6Egmv7o1mMg.Od6qbwLxLJsAVL6I9Pfc9Lx-OmhZPeoMpNp83XLTNzIg.JPEG/IMG%EF%BC%BF0038.jpg?type=w773)
+![이미지](/images/posts/briefing-2026-08/briefing-2026-08-02.jpg)
 
 ### 💡 센터장의 시크릿 노트: 왜 이 글을 반드시 읽어야 할까요?
 1. **가짜 회복의 위험성 경고**: 단순히 팔의 각도만 높아졌다고 기뻐하다가, 회전근개가 다시 파열되는 최악의 시나리오를 미연에 방지합니다.

@@ -4,6 +4,7 @@ date: 2026-08-04
 summary: 어깨 재활의 핵심인 외회전 훈련 시 범하기 쉬운 오류를 바로잡고, 극하근과 소원근을 가장 안전하고 효과적으로 고립시켜 강화하는 역학적 운동법을 센터장이 짚어드립니다.
 category: 브리핑
 tags: ["어깨재활", "외회전운동", "회전근개", "센터장브리핑", "극하근"]
+thumbnail: "/images/thumbnails/shoulder/shoulder_03.jpg"
 ---
 
 > **안녕하세요. 바른관절 헬프센터 대표 에디터 조형준 전문의입니다.**
@@ -19,7 +20,7 @@ tags: ["어깨재활", "외회전운동", "회전근개", "센터장브리핑", 
 
 외회전 운동은 제대로 하면 약이지만, 틀리게 하면 오히려 어깨를 갉아먹는 독이 됩니다.
 
-![이미지](https://postfiles.pstatic.net/MjAyNjA4MDRfMjg5/MDAxNzg1ODEzODc0MTc4.k1vv9eFJ-ea4vSsDP_TBBuripExScqlP08xOtriyBzog.JwdoCNtJ4CNTzu_kJReB1_nRWrUVmEO7wtAi2FG56PAg.PNG/Gemini_Generated_Image_yaw902yaw902yaw9.png?type=w773)
+![이미지](/images/posts/briefing-2026-08/briefing-2026-08-05.jpg)
 
 ### 💡 센터장의 족집게 레슨: 오늘 반드시 알아야 할 3가지
 1. **서서 아령 들고 돌리기의 배신**: 헬스장에서 흔히 보는 이 동작이 왜 어깨엔 아무런 소용이 없고 팔뚝만 굵어지게 만드는지 물리학적 관점에서 팩트 체크를 해드립니다.
@@ -44,7 +45,7 @@ tags: ["어깨재활", "외회전운동", "회전근개", "센터장브리핑", 
 팔꿈치를 갈비뼈에 완전히 딱 붙인 채로(0도) 돌리면, 어깨뼈 속 혈관이 짓눌려 피가 안 통하고 힘줄이 씹힐 확률이 높아집니다.
 - 팔꿈치 안쪽, 겨드랑이 사이에 두툼한 수건 하나를 꽉 껴서 팔을 몸에서 살짝(15~30도) 떨어뜨리세요. 이렇게 틈을 벌려주는 것만으로도 관절에 숨통이 트이고, 방해꾼인 겉근육(삼각근)의 개입이 뚝 떨어져 우리가 원하는 속근육에만 100% 자극을 꽂아 넣을 수 있습니다.
 
-![이미지](https://postfiles.pstatic.net/MjAyNjA4MDRfOSAg/MDAxNzg1ODEzODQ5MjEy.HeDRTkyNnkKLlrqG7wxwQm3Sqgk_gkYWb3xJhEjJxxMg.25nplyTubHEFm_xWuO7bWu6NAP5Ty6T0jw-qVXrmX9og.PNG/Gemini_Generated_Image_yaw902yaw902yaw9.png?type=w773)
+![이미지](/images/posts/briefing-2026-08/briefing-2026-08-06.jpg)
 
 ### 3️⃣ 무게를 쳐야 한다는 환상 버리기
 외회전 근육은 파워를 내는 엔진이 아니라, 방향을 섬세하게 잡아주는 '핸들'입니다. 처음부터 무거운 밴드나 아령을 들면, 뇌는 핸들 대신 힘센 엔진(승모근, 삼각근)을 동원해 팔을 억지로 돌려버립니다. 1kg 미만의 아주 가벼운 무게로, "근육이 찢어질 것 같다"가 아니라 "어깨 뒤쪽 깊은 곳이 뻐근해진다"는 느낌으로 천천히(수축 2초, 이완 4초) 운동하셔야 합니다.
@@ -57,7 +58,7 @@ tags: ["어깨재활", "외회전운동", "회전근개", "센터장브리핑", 
 
 하지만 센터장으로서 저는 이 스트레칭을 초보자에게 절대 권하지 않습니다. 이 자세는 의사들이 진료실에서 어깨 연골이 찢어졌는지 확인할 때 쓰는 유발 검사(Hawkins-Kennedy Test)와 완전히 똑같은 관절 꺾기 동작입니다. 
 
-![이미지](https://postfiles.pstatic.net/MjAyNjA4MDRfMTE2/MDAxNzg1ODEzNjMzMTg5.6NbMcggsSQKDu-rIIuRjo2i7HfUj4lGigovjBV8acLYg.1pVYdLZN52Ca6bHT8Q_kehjVi-CcanHLFjS6aoa60V8g.PNG/Gemini_Generated_Image_4lkq5b4lkq5b4lkq.png?type=w773)
+![이미지](/images/posts/briefing-2026-08/briefing-2026-08-07.jpg)
 
 스트레칭을 하다가 어깨 앞쪽이 찌릿하거나 찝히는 느낌이 난다면 이미 뼈와 힘줄이 충돌하고 있다는 뜻이므로 당장 멈춰야 합니다. 대신, 서서 팔을 가슴 쪽으로 당겨 십자가 모양을 만드는 **'크로스 바디 스트레칭'**을 하시는 것이 관절 씹힘 없이 뒤쪽 근육을 늘리는 훨씬 안전한 대안입니다.
 

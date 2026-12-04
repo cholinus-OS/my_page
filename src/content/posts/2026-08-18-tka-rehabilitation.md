@@ -7,8 +7,6 @@ tags: ["무릎", "인공관절", "전치환술", "재활가이드", "센터장�
 thumbnail: "/images/tka-surgery-1.jpg"
 ---
 
-안녕하십니까, 바른관절 헬프센터 센터장 조형준입니다.
-
 ![인공관절 전치환술 방사선 촬영 및 수술 사진](/images/tka-surgery-1.jpg)
 
 오늘 브리핑에서는 **슬관절 인공관절 전치환술(Total Knee Arthroplasty, TKA)**을 받으신 환자분들을 위한 맞춤형 재활 안내를 준비했습니다. 

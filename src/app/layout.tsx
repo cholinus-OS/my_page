@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://cholinus-exerciseismedicine.com"),
   title: "바른관절 헬프센터 | 정형외과 전문의가 알려주는 척추·관절 재활 가이드",
-  description: "우리 몸의 최적의 상태를 유지하기 위한 재활 운동에 대한 정보를 매일 업데이트합니다.",
+  description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동 가이드입니다.",
   keywords: ["허리디스크 운동", "거북목 교정", "무릎 관절염 재활", "물리치료 스트레칭", "자세 교정"],
   icons: {
     icon: "/logo.png",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "바른관절 헬프센터 | 정형외과 전문의가 알려주는 척추·관절 재활 가이드",
-    description: "우리 몸의 최적의 상태를 유지하기 위한 재활 운동에 대한 정보를 매일 업데이트합니다.",
+    description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동 가이드입니다.",
     type: "website",
     locale: "ko_KR",
     url: "https://cholinus-exerciseismedicine.com",

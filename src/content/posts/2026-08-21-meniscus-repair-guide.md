@@ -9,7 +9,6 @@ thumbnail: "/images/meniscus-repair-surgery.jpg"
 
 ![관절경하 연골판 봉합술](/images/meniscus-repair-surgery.jpg)
 
-안녕하십니까, 바른관절 헬프센터 센터장 조형준입니다.
 
 성공적인 **반월상 연골판 봉합술**을 마치신 환자분들, 정말 고생 많으셨습니다! 수술 자체도 중요하지만, 수술 후 어떻게 관리하고 재활하느냐에 따라 무릎의 수명과 회복 속도가 크게 달라집니다. 
 

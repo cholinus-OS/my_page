@@ -25,7 +25,7 @@ export default function Header() {
         </Link>
         
         <div className="hidden xl:block text-base font-black tracking-widest bg-gradient-to-r from-rose-500 via-purple-600 to-teal-500 bg-clip-text text-transparent select-none whitespace-nowrap">
-          Exercise Is Medicine..!
+          Exercise Is Medicine
         </div>
         
         {/* 데스크톱 네비게이션 (공간 안배를 고려한 컴팩트 버튼형 메뉴) */}

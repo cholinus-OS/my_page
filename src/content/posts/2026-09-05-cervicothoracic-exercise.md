@@ -7,8 +7,6 @@ tags: ["경추재활", "목디스크", "센터장브리핑", "거북목교정", 
 thumbnail: "/images/cervical-extension-flexion-guide.jpg"
 ---
 
-안녕하십니까, 바른관절 헬프센터 센터장 조형준입니다.
-
 ![[1] 깍지끼고 경추 신전 및 굴곡 운동 가이드](/images/cervical-extension-flexion-guide.jpg)
 
 진료실에서 목 통증이나 일자목, 거북목으로 고생하시는 환자분들과 상담을 나누다 보면 정말 많은 분들께서 다음과 같은 질문을 하십니다.

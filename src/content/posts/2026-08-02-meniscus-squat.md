@@ -4,6 +4,7 @@ date: 2026-08-02
 summary: 반월상 연골판 파열 환자에게 스쿼트가 무릎에 미치는 치명적인 악영향과, 관절을 보호하며 하체를 단련할 수 있는 안전한 대체 운동법을 센터장이 직접 안내합니다.
 category: 브리핑
 tags: ["무릎재활", "반월상연골판", "스쿼트위험성", "센터장브리핑", "대체운동"]
+thumbnail: "/images/thumbnails/knee/knee_03.jpg"
 ---
 
 > **안녕하세요. 바른관절 헬프센터 대표 에디터 조형준 전문의입니다.**
@@ -17,7 +18,7 @@ tags: ["무릎재활", "반월상연골판", "스쿼트위험성", "센터장브
 
 하체 운동의 정석으로 꼽히는 '스쿼트(Squat)'는 코어와 둔근, 대퇴사두근을 동시에 발달시키는 최고의 전신 운동 중 하나입니다. 하지만 **무릎 내부의 핵심 완충 장치인 '반월상 연골판(Meniscus)'이 손상된 상태라면, 스쿼트는 독을 넘어 무릎 관절을 파괴하는 최악의 행동**이 될 수밖에 없습니다.
 
-![이미지](https://postfiles.pstatic.net/MjAyNjA4MDJfNDUg/MDAxNzg1NjU3ODQ0MTI4.EzKAnAxThWM0OUVPZnszhDR2ss-5iT_WQPMH3-aAIqgg.D36NJehLlb09UbYm-wWiyHYa_aFpj13Rx9MuzyTgn_Ig.JPEG/IMG%EF%BC%BF0039.jpg?type=w773)
+![이미지](/images/posts/briefing-2026-08/briefing-2026-08-01.jpg)
 
 ### 💡 센터장이 짚어드리는 핵심 포인트 3가지
 1. **무릎 연골의 2차 손상 방어 메커니즘**: 근력을 기르겠다는 일념 하에 통증을 무시하고 강행하는 스쿼트가 왜 연골판을 산산조각 내는지 생체역학적으로 분석해 드립니다.

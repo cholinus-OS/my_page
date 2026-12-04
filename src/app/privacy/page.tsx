@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
           개인정보처리방침
         </h1>
         <p className="mt-4 text-slate-500 text-sm leading-relaxed">
-          시행일자: 2026년 6월 22일 <br />
+          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 4일) <br />
           바른관절 헬프센터(이하 &apos;본 사이트&apos;)는 이용자의 개인정보를 보호하고 관련 법령을 준수하기 위해 다음과 같은 개인정보처리방침을 수립·공개합니다.
         </p>
       </div>
@@ -54,7 +54,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">2. 개인정보의 수집 및 이용 목적</h2>
         <p>
-          자동 생성되는 정보는 다음의 목적을 위해 활용됩니다.
+          수집된 정보는 다음의 목적을 위해 활용됩니다.
         </p>
         <ul>
           <li><strong>서비스 개선 및 통계 분석</strong>: 구글 애널리틱스(Google Analytics)를 통해 이용자의 사이트 방문 통계, 머무른 시간, 유입 경로 등을 파악하여 양질의 건강 정보를 기획·보완하는 데 사용합니다.</li>
@@ -81,7 +81,7 @@ export default function PrivacyPolicyPage() {
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">5. 의학 정보에 대한 면책 고지 (Medical Disclaimer)</h2>
         <p>
-          본 사이트의 모든 건강 정보 및 블로그 콘텐츠는 정보 제공을 목적으로 자동 생성 및 작성되었습니다. 이는 전문의의 진단이나 처방을 결코 대신할 수 없으며, 본 정보를 기초로 실천한 행동으로 인해 발생할 수 있는 신체적 손해에 대해 본 사이트는 어떠한 법적 책임도 지지 않습니다. 통증이나 신체 이상이 지속될 경우에는 반드시 정형외과 등 전문 의료기관에 내원하시기 바랍니다.
+          본 사이트의 모든 건강 정보와 재활 칼럼은 정형외과 전문의가 최신 임상 근거와 학회 가이드라인을 바탕으로 작성·감수한 일반 교육 자료입니다. 이는 전문의의 대면 진단이나 처방을 대신할 수 없으며, 통증이나 신체 이상이 지속될 경우에는 반드시 정형외과 등 전문 의료기관에 내원하여 진료를 받으시기 바랍니다.
         </p>
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">6. 개인정보 보호 책임자 및 문의</h2>

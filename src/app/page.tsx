@@ -37,14 +37,14 @@ export default function Home() {
         <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/10 px-4 py-1.5 text-xs font-semibold text-teal-400 border border-teal-500/20">
             <Sparkles className="h-3 w-3" />
-            100% 무료 맞춤형 홈 재활 & 바른 자세 가이드
+            정형외과 전문의의 척추·관절 재활 & 바른 자세 가이드
           </span>
           <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-5xl leading-tight">
-            내 몸을 가장 완벽하게 쓰는 법,<br />
+            내 몸을 건강하게 오래 쓰는 법,<br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-300">우리 몸 사용 설명서</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-base text-slate-300 sm:text-lg">
-            스포츠 부상 예방부터 일상 속 바른 자세, 그리고 노화 방지까지. 요람에서 무덤까지 이어지는 생애주기별 자기 관리 가이드입니다.
+            스포츠 부상 예방부터 일상 속 바른 자세, 생애주기별 관절 관리까지 최신 임상 근거에 기반한 재활 가이드입니다.
           </p>
         </div>
       </section>

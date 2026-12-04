@@ -520,7 +520,7 @@ export default async function DiseasePage({ params }: PageProps) {
             &apos;{disease.name}&apos; 통증을 완화하는 하루 한 동작 재활 방법이 있습니다.
           </h3>
           <p className="mt-1.5 text-xs sm:text-sm text-teal-700 leading-relaxed">
-            물리치료사와 정형외과 명의들이 추천하는 집에서 돈 안 들이고 따라 할 수 있는 과학적인 스트레칭과 운동법을 알아보세요.
+            정형외과 전문의가 검수한 관절 보호 중심의 단계별 홈 재활 운동과 스트레칭 가이드를 확인해 보세요.
           </p>
         </div>
         <Link

@@ -4,6 +4,7 @@ date: 2026-08-04
 summary: 무릎 수술 후 근력만큼 중요한 신경 감각 회복 훈련! 왜 내 맘대로 다리가 움직이지 않는지, 그리고 어떻게 균형을 되찾아야 하는지 센터장이 알기 쉽게 설명해 드립니다.
 category: 브리핑
 tags: ["무릎재활", "고유수용성감각", "십자인대수술", "센터장브리핑", "무릎수술"]
+thumbnail: "/images/thumbnails/knee/knee_07.jpg"
 ---
 
 > **안녕하세요. 바른관절 헬프센터 대표 에디터 조형준 전문의입니다.**
@@ -19,7 +20,7 @@ tags: ["무릎재활", "고유수용성감각", "십자인대수술", "센터장
 
 이 현상의 근본적인 원인은 '근육량 부족'이 아니라, 끊어져 버린 **'고유수용성 감각(Proprioception)'** 때문입니다. 오늘은 물리적인 인대를 꿰매는 것을 넘어, 신경의 통신망을 다시 복구하는 진짜 재활에 대해 브리핑해 드리겠습니다.
 
-![이미지](https://postfiles.pstatic.net/MjAyNjA4MDRfMTU1/MDAxNzg1ODEwNjk1MDI3.RCCuUN0GlLdQzdX7TjOC_ctuegZlBvTixuBPcbCPXkcg.e39Dyz0P1BZgqVYSDpTnIVN02dB_YNL3MKabx-24vyIg.PNG/proprioception_in_knee.png?type=w773)
+![이미지](/images/posts/briefing-2026-08/briefing-2026-08-04.jpg)
 
 ### 💡 센터장의 재활 시크릿: 왜 이 글을 반드시 읽어야 할까요?
 1. **신경학적 마비의 원인 규명**: 수술 직후 허벅지에 힘을 주려 해도 허공에 발길질하는 것처럼 힘이 안 들어가는 '관절성 근육 억제' 현상의 비밀을 밝혀드립니다.
