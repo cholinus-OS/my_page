@@ -16,7 +16,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200 bg-white/80 backdrop-blur-md print:hidden">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link href="/" onClick={closeMenu} className="flex items-center gap-1.5 sm:gap-2 text-lg sm:text-xl font-bold text-slate-900 transition hover:opacity-80">
           {/* eslint-disable-next-line @next/next/no-img-element */}

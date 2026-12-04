@@ -102,6 +102,22 @@ export default function RehabTimelinePage() {
       <MedicalReviewBadge reviewedDate="2026-12-04" />
 
       <RehabTimelineCalculator />
+
+      <div className="mt-8 rounded-2xl border border-teal-200 bg-teal-50/50 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-bold text-teal-900">외래 진료나 재진 방문을 앞두고 계신가요?</p>
+          <p className="text-xs text-slate-600 mt-0.5">
+            증상·복용약과 진료실 필수 질문 3가지를 1장으로 정리해 주는 도구를 함께 이용해 보세요.
+          </p>
+        </div>
+        <Link
+          href="/tools/clinic-prep/"
+          className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-teal-600 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-teal-700 transition"
+        >
+          진료실 준비 1장 요약표
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
     </div>
   );
 }
