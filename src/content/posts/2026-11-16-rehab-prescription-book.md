@@ -81,7 +81,7 @@ thumbnail: "/images/thumbnails/book-rehab-prescription-cover-draft.jpg"
 
 ---
 
-### **마치며: 당신의 매일이 기적이 되는 순간**
+### **당신의 매일이 기적이 되는 순간**
 
 책의 에필로그에서 저는 이렇게 적었습니다. **“당신의 매일이 기적이 되는 순간은 매트 위에서 시작합니다.”**
 

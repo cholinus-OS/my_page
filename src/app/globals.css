@@ -18,7 +18,7 @@ html {
   --secondary: #0d9488; /* 활기찬 메디컬 틸 (Teal/Mint) */
   --secondary-foreground: #ffffff;
   
-  --accent: #f59e0b; /* 쿠팡 링크 등의 포인트를 위한 앰버 오렌지 */
+  --accent: #f59e0b; /* 강조 포인트를 위한 앰버 오렌지 */
   --accent-foreground: #ffffff;
   
   --muted: #64748b;
