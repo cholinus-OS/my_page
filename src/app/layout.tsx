@@ -16,8 +16,6 @@ const notoSansKr = Noto_Sans_KR({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata: Metadata = {
@@ -36,6 +34,11 @@ export const metadata: Metadata = {
     type: "website",
     locale: "ko_KR",
     url: "https://cholinus-exerciseismedicine.com",
+  },
+  alternates: {
+    types: {
+      "application/rss+xml": "https://cholinus-exerciseismedicine.com/rss.xml",
+    },
   },
   verification: {
     other: {
@@ -83,6 +86,12 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full">
       <head>
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="바른관절 헬프센터 RSS 피드"
+          href="https://cholinus-exerciseismedicine.com/rss.xml"
+        />
         {/* 구글 애드센스 스크립트 등록 */}
         {adsenseId && (
           <Script

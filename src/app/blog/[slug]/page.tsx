@@ -5,13 +5,101 @@ import remarkGfm from "remark-gfm";
 import rehypeRaw from "rehype-raw";
 import Link from "next/link";
 // import AdSense from "@/components/AdSense";
-import { ChevronLeft, ChevronRight, Calendar, Tag, BookOpen, ArrowRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Calendar, Tag, BookOpen, ArrowRight, Clock, List } from "lucide-react";
 import type { Metadata } from "next";
 import ShareButtons from "@/components/ShareButtons";
 import NewsletterForm from "@/components/NewsletterForm";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import ReadingProgressBar from "@/components/ReadingProgressBar";
 import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA } from "@/lib/seo";
+import React from "react";
+
+interface TocItem {
+  id: string;
+  level: 2 | 3;
+  text: string;
+}
+
+const BODY_PART_GROUPS: string[][] = [
+  ["무릎", "슬개골", "연골판", "십자인대", "인공관절", "러너스니", "장경인대", "SLR", "CPM"],
+  ["어깨", "회전근개", "오십견", "견갑골", "날개뼈", "충돌증후군"],
+  ["허리", "디스크", "요통", "척추", "코어"],
+  ["목", "경추", "거북목", "일자목", "흉추"],
+  ["고관절", "엉덩이", "사타구니", "골반", "둔근", "내전근"],
+  ["발목", "발바닥", "족저근막염", "평발", "낙상"],
+  ["손목", "손가락", "방아쇠수지", "삼각섬유연골", "TFCC"],
+  ["팔꿈치", "테니스엘보", "골퍼스엘보", "건병증"],
+  ["골다공증", "근감소증", "근력", "달리기", "유산소", "다이어트"],
+];
+
+function cleanHeadingText(raw: string): string {
+  return raw
+    .replace(/<[^>]+>/g, "")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[*_`~]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractTocHeadings(markdown: string): TocItem[] {
+  const items: TocItem[] = [];
+  let inCodeBlock = false;
+  let index = 0;
+
+  for (const line of markdown.split(/\r?\n/)) {
+    if (line.trim().startsWith("```")) {
+      inCodeBlock = !inCodeBlock;
+      continue;
+    }
+    if (inCodeBlock) continue;
+
+    const match = line.match(/^(#{2,3})\s+(.+?)\s*#*\s*$/);
+    if (!match) continue;
+    const level = match[1].length as 2 | 3;
+    const text = cleanHeadingText(match[2]);
+    if (!text || text.includes("면책 조항")) continue;
+
+    index += 1;
+    items.push({ id: `section-${index}`, level, text });
+  }
+
+  return items;
+}
+
+function estimateReadingMinutes(markdown: string): number {
+  const plain = markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/<[^>]+>/g, "")
+    .replace(/[#*_>`~|-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return Math.max(2, Math.round(plain.length / 480));
+}
+
+function extractNodeText(children: React.ReactNode): string {
+  if (typeof children === "string" || typeof children === "number") {
+    return String(children);
+  }
+  if (Array.isArray(children)) {
+    return children.map(extractNodeText).join("");
+  }
+  if (React.isValidElement<{ children?: React.ReactNode }>(children)) {
+    return extractNodeText(children.props.children);
+  }
+  return "";
+}
+
+function getBodyPartIndices(text: string): Set<number> {
+  const lower = text.toLowerCase();
+  const matched = new Set<number>();
+  BODY_PART_GROUPS.forEach((keywords, idx) => {
+    if (keywords.some((kw) => lower.includes(kw.toLowerCase()))) {
+      matched.add(idx);
+    }
+  });
+  return matched;
+}
 
 interface BlogDetailPageProps {
   params: Promise<{
@@ -113,21 +201,62 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     notFound();
   }
 
-  // 관련 포스트 추출 (현재 포스트와 같은 카테고리이거나 태그가 겹치는 포스트)
+  // 관련 포스트 추출 (동일 신체 부위·태그 일치 점수 기반 추천)
   const allPosts = getSortedPostsData();
   const currentIndex = allPosts.findIndex((p) => p.slug === slug);
   const prevPost = currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
   const nextPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
   const postCategory = post.category?.replace(/"/g, "") || "";
+  const currentTitleParts = getBodyPartIndices(post.title);
+  const currentBodyParts = getBodyPartIndices(
+    `${post.title} ${(post.tags || []).join(" ")} ${post.slug}`
+  );
+  const currentTagSet = new Set((post.tags || []).map((t) => t.toLowerCase()));
+
   const relatedPosts = allPosts
-    .filter((p) => {
-      if (p.slug === slug) return false;
+    .filter((p) => p.slug !== slug)
+    .map((p) => {
+      let score = 0;
+      const candidateTitleParts = getBodyPartIndices(p.title);
+      candidateTitleParts.forEach((partIdx) => {
+        if (currentTitleParts.has(partIdx)) score += 6;
+      });
+      const candidateParts = getBodyPartIndices(
+        `${p.title} ${(p.tags || []).join(" ")} ${p.slug}`
+      );
+      candidateParts.forEach((partIdx) => {
+        if (currentBodyParts.has(partIdx)) score += 4;
+      });
+      if (p.tags) {
+        for (const tag of p.tags) {
+          if (currentTagSet.has(tag.toLowerCase())) score += 2;
+        }
+      }
       const pCategory = p.category?.replace(/"/g, "");
-      const hasSameCategory = pCategory && pCategory === postCategory;
-      const hasOverlappingTags = p.tags && post.tags && p.tags.some(tag => post.tags.includes(tag));
-      return hasSameCategory || hasOverlappingTags;
+      if (pCategory && pCategory === postCategory) score += 1;
+      return { post: p, score };
     })
-    .slice(0, 3);
+    .filter((item) => item.score > 0)
+    .sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return b.post.date.localeCompare(a.post.date);
+    })
+    .slice(0, 3)
+    .map((item) => item.post);
+
+  const tocItems = extractTocHeadings(post.content);
+  const readingMinutes = estimateReadingMinutes(post.content);
+  const tocQueue = [...tocItems];
+  const resolveHeadingId = (children: React.ReactNode): string | undefined => {
+    const normalized = cleanHeadingText(extractNodeText(children));
+    if (!normalized) return undefined;
+    const matchIdx = tocQueue.findIndex((item) => item.text === normalized);
+    if (matchIdx !== -1) {
+      const [found] = tocQueue.splice(matchIdx, 1);
+      return found.id;
+    }
+    return undefined;
+  };
 
   const postUrl = `https://cholinus-exerciseismedicine.com/blog/${slug}/`;
   const postImage = post.thumbnail
@@ -173,12 +302,13 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <ReadingProgressBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       {/* 🧭 시각적 브레드크럼(Breadcrumb) 내비게이션 (구조적 SEO 강화) */}
-      <nav aria-label="Breadcrumb" className="mb-6">
+      <nav aria-label="현재 위치" className="mb-6">
         <ol className="flex items-center space-x-2 text-xs sm:text-sm font-medium text-slate-500">
           <li>
             <Link href="/" className="hover:text-teal-600 transition">홈</Link>
@@ -214,8 +344,12 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               {post.category}
             </span>
             <span className="flex items-center gap-1 text-slate-400">
-              <Calendar className="h-3.5 w-3.5" />
+              <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
               {post.date}
+            </span>
+            <span className="flex items-center gap-1 text-slate-400">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+              약 {readingMinutes}분 읽기
             </span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 sm:text-3xl leading-tight mb-6">
@@ -236,12 +370,65 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         {/* 전문의 의학 검수 및 운동 중단 레드플래그 기준 (E-E-A-T 공통 블록) */}
         <MedicalReviewBadge reviewedDate={post.date} showRedFlags />
 
+        {/* 긴 글 빠른 탐색용 접이식 목차 (3개 이상 소제목일 때 표시) */}
+        {tocItems.length >= 3 && (
+          <nav
+            aria-label="글 목차"
+            className="mb-8 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 sm:p-5"
+          >
+            <details open>
+              <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-slate-800">
+                <span className="inline-flex items-center gap-2">
+                  <List className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                  이 글의 목차 ({tocItems.length}개 항목)
+                </span>
+                <span className="text-xs font-medium text-slate-400">접기/펼치기</span>
+              </summary>
+              <ol className="mt-3 space-y-1.5 border-t border-slate-200/80 pt-3 text-xs sm:text-sm">
+                {tocItems.map((item) => (
+                  <li
+                    key={item.id}
+                    className={item.level === 3 ? "pl-4 text-slate-600" : "font-medium text-slate-700"}
+                  >
+                    <a
+                      href={`#${item.id}`}
+                      className="inline-block py-0.5 hover:text-teal-700 hover:underline transition"
+                    >
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          </nav>
+        )}
+
         {/* 마크다운 렌더링 영역 */}
         <div className="prose max-w-none text-sm sm:text-base leading-relaxed text-slate-700">
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             rehypePlugins={[rehypeRaw]}
             components={{
+              h2: (props) => {
+                const { node: _node, children, ...rest } = props;
+                void _node;
+                const headingId = resolveHeadingId(children);
+                return (
+                  <h2 id={headingId} className="scroll-mt-24" {...rest}>
+                    {children}
+                  </h2>
+                );
+              },
+              h3: (props) => {
+                const { node: _node, children, ...rest } = props;
+                void _node;
+                const headingId = resolveHeadingId(children);
+                return (
+                  <h3 id={headingId} className="scroll-mt-24" {...rest}>
+                    {children}
+                  </h3>
+                );
+              },
               a: ({ href, children }: { href?: string, children?: React.ReactNode }) => {
                 if (href && (href.includes("youtube.com") || href.includes("youtu.be"))) {
                   let videoId = "";
@@ -280,11 +467,14 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   </a>
                 );
               },
-              img: ({ node, ...props }) => {
+              img: (props) => {
+                const { node: _node, alt, ...rest } = props;
+                void _node;
                 return (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    {...props}
+                    {...rest}
+                    alt={alt || ""}
                     referrerPolicy="no-referrer"
                     className="rounded-xl mx-auto block max-w-full h-auto"
                     loading="lazy"
@@ -334,18 +524,18 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
         </div>
 
         {/* 이전 글 / 다음 글 네비게이션 */}
-        <nav className="mt-12 flex flex-col sm:flex-row justify-between gap-4 border-t border-slate-100 pt-8" aria-label="Pagination">
+        <nav className="mt-12 flex flex-col sm:flex-row justify-between gap-4 border-t border-slate-100 pt-8" aria-label="이전 및 다음 글">
           {prevPost ? (
-            <Link href={`/blog/${prevPost.slug}`} className="group flex flex-1 flex-col items-start rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-500/50 hover:shadow-sm transition">
-              <span className="text-xs font-semibold text-slate-400 mb-1 flex items-center gap-1"><ChevronLeft className="h-3 w-3" /> 이전 글</span>
+            <Link href={`/blog/${prevPost.slug}/`} className="group flex flex-1 flex-col items-start rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-500/50 hover:shadow-sm transition">
+              <span className="text-xs font-semibold text-slate-400 mb-1 flex items-center gap-1"><ChevronLeft className="h-3 w-3" aria-hidden="true" /> 이전 글</span>
               <span className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-teal-700 transition">{prevPost.title}</span>
             </Link>
           ) : (
             <div className="flex-1"></div>
           )}
           {nextPost ? (
-            <Link href={`/blog/${nextPost.slug}`} className="group flex flex-1 flex-col items-end rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-500/50 hover:shadow-sm transition text-right">
-              <span className="text-xs font-semibold text-slate-400 mb-1 flex items-center gap-1">다음 글 <ChevronRight className="h-3 w-3" /></span>
+            <Link href={`/blog/${nextPost.slug}/`} className="group flex flex-1 flex-col items-end rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-500/50 hover:shadow-sm transition text-right">
+              <span className="text-xs font-semibold text-slate-400 mb-1 flex items-center gap-1">다음 글 <ChevronRight className="h-3 w-3" aria-hidden="true" /></span>
               <span className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-teal-700 transition">{nextPost.title}</span>
             </Link>
           ) : (

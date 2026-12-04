@@ -76,7 +76,7 @@ export default function AboutPage() {
         
         <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
           {/* 아바타 영역 */}
-          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-teal-150 border-2 border-teal-200 text-teal-600">
+          <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-teal-100 border-2 border-teal-200 text-teal-700">
             <span className="text-xl font-black">조형준</span>
           </div>
 
@@ -145,13 +145,11 @@ export default function AboutPage() {
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4">
             <Stethoscope className="h-5 w-5 text-teal-600" />
-            E-E-A-T 기반의 전문 콘텐츠 관리
+            의학 감수 및 편집 원칙 (Editorial Policy)
           </h2>
           <p>
-            본 플랫폼의 콘텐츠는 구글의 <strong>E-E-A-T (전문성, 경험, 권위성, 신뢰성)</strong> 평가 가이드라인에 맞추어 제작되었습니다.
-            정형외과 질환 및 재활 물리치료에 특화된 정보를 기획·교정하는 의료 정보 기획 분석팀과 운동 재활 조언을 제공하는 전문가들의 협력을 바탕으로 작성됩니다.
-            또한, 본 정보는 대중 교육을 목적으로 구성되어 있어 전문의 대면 진료를 대신할 수는 없으며, 
-            사용자가 오용하는 것을 예방하기 위해 모든 정보 하단에 <strong>의학적 면책 고지(Disclaimer)</strong>를 투명하게 운영하고 있습니다.
+            바른관절 헬프센터의 모든 글과 재활 안내는 대한정형외과학회(KOA), 대한스포츠의학회, PubMed 등재 임상 논문 및 대학병원 재활 프로토콜을 근거로 정형외과 전문의가 직접 검토·감수합니다.
+            새로운 학회 지침이나 임상 근거가 발표되면 기존 안내도 순차적으로 갱신하며, 자가 운동 중 통증이 악화되거나 신경 증상이 동반될 때 즉시 중단하고 대면 진료를 받도록 모든 본문에 <strong>운동 중단 기준(Red Flags)과 의학적 면책 고지</strong>를 함께 표기하고 있습니다.
           </p>
         </div>
 
