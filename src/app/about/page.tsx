@@ -160,12 +160,55 @@ export default function AboutPage() {
         <div>
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2 mb-4">
             <Stethoscope className="h-5 w-5 text-teal-600" />
-            의학 감수 및 편집 원칙 (Editorial Policy)
+            의학 감수 및 편집 원칙 (Editorial & Verification Policy)
           </h2>
           <p>
-            바른관절 헬프센터의 모든 글과 재활 안내는 대한정형외과학회(KOA), 대한스포츠의학회, PubMed 등재 임상 논문 및 대학병원 재활 프로토콜을 근거로 정형외과 전문의가 직접 검토·감수합니다.
-            새로운 학회 지침이나 임상 근거가 발표되면 기존 안내도 순차적으로 갱신하며, 자가 운동 중 통증이 악화되거나 신경 증상이 동반될 때 즉시 중단하고 대면 진료를 받도록 모든 본문에 <strong>운동 중단 기준(Red Flags)과 의학적 면책 고지</strong>를 함께 표기하고 있습니다.
+            바른관절 헬프센터의 모든 글과 재활 안내는 대한정형외과학회(KOA), 대한스포츠의학회, 미국정형외과학회(AAOS), 미국스포츠의학회(ACSM), PubMed 등재 임상 논문 및 대학병원 재활 프로토콜을 근거로 정형외과 전문의가 직접 검토·감수합니다.
+            자가 운동 중 통증이 악화되거나 신경 증상이 동반될 때 즉시 중단하고 대면 진료를 받도록 모든 본문에 <strong>운동 중단 기준(Red Flags)과 의학적 면책 고지</strong>를 함께 표기하고 있습니다.
           </p>
+
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 not-prose">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+              <p className="text-xs font-bold text-teal-700">STEP 1 · 임상 근거 수집</p>
+              <h3 className="mt-1 text-sm font-bold text-slate-900">1차 학술 문헌 및 학회 지침 우선</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                검증되지 않은 민간요법이나 자극적 체험담을 배제하고, 국내외 정형외과·재활의학 학회 가이드라인과 PubMed 등재 임상 연구를 기준으로 주제를 설계합니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+              <p className="text-xs font-bold text-teal-700">STEP 2 · 전문의 직접 감수</p>
+              <h3 className="mt-1 text-sm font-bold text-slate-900">해부학적 정확성과 안전 기준 검증</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                조형준 정형외과 전문의가 동작의 관절 각도, 횟수, 금지 대상 질환, 응급 내원 신호(레드플래그)에 의학적 오류가 없는지 검토한 뒤 발행합니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+              <p className="text-xs font-bold text-teal-700">STEP 3 · 정기 갱신 및 오류 수정</p>
+              <h3 className="mt-1 text-sm font-bold text-slate-900">최신 가이드라인 반영 및 독자 제보 처리</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                주요 질환 사전과 수술 재활 프로토콜은 정기적으로 검토일을 갱신합니다. 독자가 오탈자나 의학적 이견을 메일로 제보하면 확인 후 본문에 수정 사항을 반영합니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5">
+              <p className="text-xs font-bold text-teal-700">STEP 4 · 광고와 편집의 분리</p>
+              <h3 className="mt-1 text-sm font-bold text-slate-900">편집 독립성 및 비영리 환자 교육 원칙</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                본 사이트는 특정 의료기기·건강기능식품·특정 치료법의 유료 협찬 리뷰를 받지 않으며, 광고 게재 여부가 의학적 정보의 판단이나 권고 내용에 영향을 미치지 않습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-100 pt-6">
+          <h2 className="text-xl font-bold text-slate-900 mb-3">
+            바른관절 헬프센터 주요 무료 서비스
+          </h2>
+          <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600">
+            <li><Link href="/disease/" className="font-semibold text-teal-700 hover:underline">관절별 통증 사전 (30대 주요 근골격계 질환)</Link>: 척추·상지·하지·전신 30개 질환의 해부학 일러스트, 원인, 비수술 재활법 제공</li>
+            <li><Link href="/diagnosis/" className="font-semibold text-teal-700 hover:underline">부위별 1분 스마트 자가진단</Link>: 9개 신체 부위별 증상 체크리스트 및 응급 경고 기준 안내</li>
+            <li><Link href="/tools/rehab-timeline/" className="font-semibold text-teal-700 hover:underline">무릎·어깨 수술 후 재활 주차 계산기</Link>: 수술 9종의 경과 주차별 허용·금지 동작 자동 계산</li>
+            <li><Link href="/tools/clinic-prep/" className="font-semibold text-teal-700 hover:underline">진료실 준비 1장 요약표</Link>: 외래 방문 전 통증·복용약·필수 질문 3가지를 1장으로 정리</li>
+          </ul>
         </div>
 
         <div className="border-t border-slate-100 pt-6">

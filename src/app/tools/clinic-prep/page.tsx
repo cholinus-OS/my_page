@@ -117,13 +117,80 @@ export default function ClinicPrepPage() {
       </header>
 
       <div className="print:hidden">
-        <MedicalReviewBadge reviewedDate="2026-12-04" />
+        <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
       </div>
 
       <ClinicPrepBuilder />
 
-      {/* 공유 버튼 및 주간 뉴스레터 구독 전환 (인쇄 시 숨김) */}
+      {/* 정적 외래 진료 준비 가이드 · 공유 버튼 · 뉴스레터 (인쇄 시 숨김) */}
       <div className="print:hidden">
+        <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+          <div>
+            <h2 className="text-xl font-extrabold text-slate-900">
+              정형외과 5분 외래 진료에서 핵심을 놓치지 않는 3가지 준비
+            </h2>
+            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+              외래 진료실에서는 긴장감 때문에 통증 시작 시점이나 복용 중인 약을 빠뜨리기 쉽습니다.
+              의사가 첫 30초 안에 통증의 위치·지속 기간·야간통 여부·기존 주사 이력을 정확히 파악하면 불필요한 중복 검사를 줄이고 현재 단계에 맞는 치료 옵션과 재활 시점을 충분히 설명받을 수 있습니다.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+              <h3 className="text-sm font-bold text-slate-900">1. 복용약 사진·처방전 챙기기</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                항혈전제(아스피린·와파린 등), 골다공증 주사·약제, 당뇨약 복용 여부는 관절 주사·시술·치과 발치 및 수술 일정을 결정하는 필수 정보입니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+              <h3 className="text-sm font-bold text-slate-900">2. 타 병원 영상(CD·USB) 지참</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                최근 6개월 이내 촬영한 X-ray·초음파·MRI 영상과 판독지를 함께 가져가면 시간 경과에 따른 연골·힘줄 변화 비교가 가능하고 중복 촬영 비용을 줄일 수 있습니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+              <h3 className="text-sm font-bold text-slate-900">3. 진료실 필수 질문 3가지</h3>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                ① 정확한 추정 진단명, ② 비수술 관리 시 예상 회복 기간, ③ 지금 피해야 할 동작과 시작할 재활 운동을 질문하면 퇴실 후 혼란이 크게 줄어듭니다.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-3 border-t border-slate-100 pt-5">
+            <h3 className="text-base font-bold text-slate-900">진료실 준비 요약표 자주 묻는 질문</h3>
+            <div className="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm text-slate-600">
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="font-bold text-slate-900">Q. 입력한 개인 증상과 약 정보가 저장되나요?</p>
+                <p className="mt-1 leading-relaxed">
+                  아니요. 회원가입이나 서버 전송 없이 현재 기기 안에서만 문서가 조합됩니다. 페이지를 닫으면 입력 내용은 남지 않으므로 필요 시 카카오톡 복사나 인쇄 기능을 이용해 주세요.
+                </p>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="font-bold text-slate-900">Q. 부모님 병원 방문을 대신 준비해 드릴 수 있나요?</p>
+                <p className="mt-1 leading-relaxed">
+                  네. 보호자가 미리 증상과 복용약을 체크한 뒤 &lsquo;A4 1장 인쇄&rsquo;로 출력해 드리거나 &lsquo;카카오톡 복사&rsquo;로 보내 두면, 어르신이 진료실에서 종이나 화면만 보여 주셔도 정확히 전달됩니다.
+                </p>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="font-bold text-slate-900">Q. 붉은 경고(레드플래그)가 뜨면 어떻게 해야 하나요?</p>
+                <p className="mt-1 leading-relaxed">
+                  야간 발열, 관절 심한 부종, 외상 후 체중 지지 불가, 팔다리 마비나 대소변 이상은 조기 정밀 평가가 필요한 신호입니다. 자가 스트레칭을 중단하고 즉시 정형외과 진료를 받으세요.
+                </p>
+              </div>
+              <div className="rounded-xl bg-slate-50 p-4">
+                <p className="font-bold text-slate-900">Q. 수술 후 외래 재진에도 쓸 수 있나요?</p>
+                <p className="mt-1 leading-relaxed">
+                  가능합니다. 무릎·어깨 수술 환자라면{" "}
+                  <Link href="/tools/rehab-timeline/" className="font-bold text-teal-700 hover:underline">
+                    수술 후 재활 주차 계산기
+                  </Link>
+                  로 현재 주차를 확인한 뒤 궁금한 동작을 추가 질문에 적어 가시면 좋습니다.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <div className="mt-8 flex justify-center border-t border-slate-100 pt-8">
           <ShareButtons
             title="진료실 준비 1장 요약표 - 바른관절 헬프센터"

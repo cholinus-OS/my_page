@@ -9,7 +9,6 @@ thumbnail: "/images/meniscus-repair-surgery.jpg"
 
 ![관절경하 연골판 봉합술](/images/meniscus-repair-surgery.jpg)
 
-
 성공적인 **반월상 연골판 봉합술**을 마치신 환자분들, 정말 고생 많으셨습니다! 수술 자체도 중요하지만, 수술 후 어떻게 관리하고 재활하느냐에 따라 무릎의 수명과 회복 속도가 크게 달라집니다. 
 
 퇴원 후 헷갈리기 쉬운 일상생활 수칙부터 시기별 재활 운동법까지, 환자분들이 가장 궁금해하시는 내용을 알기 쉽고 명확하게 정리해 드립니다.
@@ -64,7 +63,7 @@ thumbnail: "/images/meniscus-repair-surgery.jpg"
 
 ---
 
-### 📋 원본 안내 표
+### 원본 안내 표
 ![반월상 연골판 봉합술 환자 안내 표 원본](/images/meniscus-repair-original-table.jpg)
 
 ---

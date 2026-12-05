@@ -21,7 +21,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 🪤 1. 매일 똑같이 힘들게 달리는 습관의 함정
+### 1. 매일 똑같이 힘들게 달리는 습관의 함정
 
 달리기를 시작하면 흔히 "어제보다 오늘 더 힘들게 뛰어야 운동이 된다"는 강박에 빠지기 쉽습니다. 그래서 운동화 끈을 묶고 나갈 때마다 온 힘을 다해 헐떡거리며 달립니다.
 
@@ -36,7 +36,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 🌫️ 2. 가장 피해야 할 치명적인 '애매한 강도 (회색지대)'
+### 2. 가장 피해야 할 치명적인 '애매한 강도 (회색지대)'
 
 많은 러너분들이 가장 흔하게 범하는 실수가 바로 **"적당히 힘든 페이스"**로 매번 달리는 것입니다.
 
@@ -53,7 +53,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### ⚖️ 3. 달리기의 황금 비율: 쉬움 80 대 고강도 20
+### 3. 달리기의 황금 비율: 쉬움 80 대 고강도 20
 
 세계적인 스포츠 과학자 스티븐 세일러(Stephen Seiler) 박사와 엘리트 육상 코치들이 수십 년간 연구하여 밝혀낸 마라톤 훈련의 절대 법칙이 바로 **'80:20 법칙(The 80/20 Rule)'**입니다.
 
@@ -70,7 +70,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 🩺 4. 센터장이 권고하는 '달리기 습관 3대 교정 추천 이유'
+### 4. 센터장이 권고하는 '달리기 습관 3대 교정 추천 이유'
 
 진료실에서 만나는 러너분들께 제가 가장 강조하며 교정해 드리는 **3가지 의학적 수정 추천 이유**를 정리해 드립니다.
 
@@ -88,7 +88,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 📊 5. 한눈에 보는 러닝 3대 강도 비교표 (모바일 최적화)
+### 5. 한눈에 보는 러닝 3대 강도 비교표 (모바일 최적화)
 
 | 강도 분류 | 주간 권장 비중 | 자각도 & 호흡 상태 | 신체 내부 생리학적 효과 <br/>(표적 시스템) |
 | :--- | :--- | :--- | :--- |
@@ -98,7 +98,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 🔍 6. '쉬운 강도'를 확인하는 3가지 자가 진단법
+### 6. '쉬운 강도'를 확인하는 3가지 자가 진단법
 
 내가 오늘 뛰는 속도가 정말 몸에 약이 되는 '쉬운 강도(80%)'인지 궁금하시다면, 달리는 도중 다음 3가지를 스스로 점검해 보세요.
 
@@ -116,7 +116,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 📅 7. 관절을 보호하는 실천 주 4회 달리기 황금 스케줄
+### 7. 관절을 보호하는 실천 주 4회 달리기 황금 스케줄
 
 바쁜 직장인과 일상 러너분들이 무릎이나 발목 부상 없이 실력을 2배로 키울 수 있는 **주 4회 권장 러닝 시퀀스**입니다.
 
@@ -142,7 +142,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 🩺 센터장 조형준의 맺음말
+### 센터장 조형준의 맺음말
 
 사랑하는 바른관절 헬프센터 가족 여러분,
 
@@ -156,7 +156,7 @@ thumbnail: "/images/running-intensity-1-trap.png"
 
 ---
 
-### 📚 전문 의학 학술 참고 문헌 (References)
+### 전문 의학 학술 참고 문헌 (References)
 1. **Sports Medicine (Auckland, N.Z.)**: Seiler S. *What is best practice for training characteristics and programming of endurance athletes?* [PubMed: 20863122](https://pubmed.ncbi.nlm.nih.gov/20863122/)
 2. **International Journal of Sports Physiology and Performance (IJSPP)**: Stöggl T, Sperlich B. *Polarized training has greater impact on key endurance variables than threshold, high intensity, or high volume training.* [PubMed: 24550186](https://pubmed.ncbi.nlm.nih.gov/24550186/)
 3. **American College of Sports Medicine (ACSM)**: *Guidelines for Exercise Testing and Prescription (11th Edition) - Aerobic Intensity Prescription and Cardiorespiratory Fitness.* [ACSM Guidelines](https://www.acsm.org)

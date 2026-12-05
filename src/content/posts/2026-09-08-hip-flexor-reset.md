@@ -19,7 +19,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 
 ---
 
-### 🚨 고관절 앞쪽 긴장의 진실: 근육이 짧은 게 아니라 '방어적 긴장'입니다
+### 고관절 앞쪽 긴장의 진실: 근육이 짧은 게 아니라 '방어적 긴장'입니다
 
 오랜 시간 의자에 엉덩이를 붙이고 앉아 있으면 대퇴골(허벅지 뼈)과 골반을 연결하는 고관절 굴곡근(장요근, 대퇴직근 등)이 접힌 상태로 굳어집니다. 
 
@@ -33,7 +33,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 
 ---
 
-### 💡 센터장이 기존 스트레칭을 '안정화 재교육'으로 수정 추천하는 3가지 이유
+### 센터장이 기존 스트레칭을 '안정화 재교육'으로 수정 추천하는 3가지 이유
 
 저는 진료실을 찾는 환자분들께 기존의 위험천만한 단순 런지 스트레칭을 즉시 멈추고, 골반과 체간을 고정하는 **'기능적 안정화 재교육(Stability Motor Control)'**으로 운동 방식을 완전히 수정할 것을 강력히 권장합니다. 그 3대 이유는 다음과 같습니다.
 
@@ -48,7 +48,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 
 ---
 
-### 📊 기존 단순 신장 vs 기능적 안정화 재교육 운동학적 특성 비교
+### 기존 단순 신장 vs 기능적 안정화 재교육 운동학적 특성 비교
 
 골반 정렬과 근육 동원 패턴의 차이에 따라 운동의 결과는 정반대로 나타납니다. 아래의 비교 표를 통해 내 운동 습관을 점검해 보세요.
 
@@ -63,7 +63,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 
 ---
 
-### 🧘‍♂️ 초보자를 위한 3단계 90/90 하프 닐링(Half-Kneeling) 재교육 프로토콜
+### ‍♂️ 초보자를 위한 3단계 90/90 하프 닐링(Half-Kneeling) 재교육 프로토콜
 
 이제 진료실에서 환자분들께 직접 지도해 드리는 가장 안전하고 정밀한 3단계 고관절 안정화 재교육 운동을 알려드립니다. 푹신한 매트 위에서 하루 5분만 집중해 보세요.
 
@@ -96,7 +96,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 
 ---
 
-### 🩺 센터장 조형준의 마치는 당부
+### 센터장 조형준의 마치는 당부
 
 사랑하는 환자 여러분, 우리 몸의 관절은 **'무조건 많이 늘어나는 유연성'보다 '올바른 위치에서 버텨주는 안정성'이 선행될 때 비로소 진정한 자유**를 얻습니다.
 
@@ -108,7 +108,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 
 ---
 
-### 📚 전문 의학 학술 참고 문헌 (References)
+### 전문 의학 학술 참고 문헌 (References)
 1. **Journal of Orthopaedic & Sports Physical Therapy (JOSPT)**: Mills M, et al. *Kinesiological analysis of hip flexor stiffness and core stabilization in half-kneeling motor control retraining.* [JOSPT / PubMed: 26033629](https://pubmed.ncbi.nlm.nih.gov/26033629/)
 2. **American Academy of Orthopaedic Surgeons (AAOS OrthoInfo)**: *Hip Impingement (Femoroacetabular Impingement) & Pelvic Alignment Guidelines.* [AAOS OrthoInfo](https://orthoinfo.aaos.org/en/diseases--conditions/femoroacetabular-impingement/)
 3. **대한정형외과학회 (KOA)**: *골반 전방경사와 요추 전만증에 동반된 고관절 기능부전의 보존적 재활 치료 지침.* [대한정형외과학회](https://www.koa.or.kr)

@@ -4,10 +4,8 @@ date: "2026-11-23"
 summary: "평균 90세 요양시설 어르신의 근력을 8주 만에 174% 끌어올린 JAMA 1990 연구와 80대 할머니의 작은 핑크 아령 일화를 통해, 나이와 상관없이 안전하게 근육을 저축하는 3대 원칙을 바른관절 헬프센터 조형준 센터장이 브리핑합니다."
 category: "브리핑"
 tags: ["고령자근력운동", "근감소증예방", "Fiatarone1990", "100세근육저축", "어르신재활", "센터장브리핑", "우리몸사용설명서"]
-thumbnail: "/images/thumbnails/thumb_senior.jpg"
+thumbnail: "/images/thumbnails/chapter3/chapter3_01.jpg"
 ---
-
-오늘은 **우리 몸 사용 설명서 Chapter 3. 생애주기별 관리** 공식 브리핑으로, 어르신 환자분이나 보호자분들이 가장 많이 궁금해하시는 ‘나이와 근력 운동’에 대한 이야기를 전해드리려 합니다.
 
 외래에서 어르신 환자분이나 보호자분께 근력 운동을 권하면 열에 아홉은 이렇게 말씀하십니다.
 
@@ -21,7 +19,7 @@ thumbnail: "/images/thumbnails/thumb_senior.jpg"
 
 어르신의 근육도 정말 자랄 수 있다는 사실은 의학계에서도 이미 오래전부터 증명된 바 있습니다.
 
-1990년 세계적 의학 학술지 《JAMA》에 실린 피아타로네(Fiatarone) 박사팀의 연구에서는 요양시설에 거주하는 **평균 연령 90세(최고 96세)**의 허약한 어르신들에게 8주간 저항성 근력 훈련을 진행했습니다(최종 9명 완료). 결과는 놀라웠습니다.
+1990년 의학 학술지 《JAMA》에 실린 피아타로네(Fiatarone) 박사팀의 연구에서는 요양시설에 거주하는 **평균 연령 90세(최고 96세)**의 허약한 어르신들에게 8주간 저항성 근력 훈련을 진행했습니다(최종 9명 완료). 그 결과는 뚜렷했습니다.
 
 <div style="overflow-x: auto; margin: 1.5rem 0; border: 1px solid #e2e8f0; border-radius: 0.875rem; background: #ffffff;">
 <table style="width: 100%; min-width: 520px; table-layout: fixed; margin: 0; border-collapse: collapse; text-align: left; word-break: keep-all; font-size: 0.875rem; line-height: 1.55;">
@@ -71,20 +69,67 @@ thumbnail: "/images/thumbnails/thumb_senior.jpg"
 
 <br/>
 
-### **3. 주의사항: 이런 경우에는 운동 전 진료를 먼저 보세요**
+### **3. 집에서 안전하게 시작하는 4주 어르신 근력 루틴**
 
-*   계단을 오르거나 일어설 때 다리에 힘이 푹 빠지고 휘청거림이 심할 때
-*   운동 중 흉통, 심한 어지럼증, 관절의 날카로운 통증이 느껴질 때
-*   최근 낙상이나 심한 골다공증 진단 이력이 있어 안전한 동작 지도가 필요할 때
+처음부터 복잡한 동작을 여러 개 할 필요는 없습니다. 낙상 예방에 직결되는 허벅지·엉덩이·어깨 안정근 3가지만 주 2-3회 꾸준히 실천해도 보행 안정성이 뚜렷하게 좋아집니다.
+
+<div style="overflow-x: auto; margin: 1.5rem 0; border: 1px solid #e2e8f0; border-radius: 0.875rem; background: #ffffff;">
+<table style="width: 100%; min-width: 520px; table-layout: fixed; margin: 0; border-collapse: collapse; text-align: left; word-break: keep-all; font-size: 0.875rem; line-height: 1.55;">
+<colgroup>
+  <col style="width: 24%;" />
+  <col style="width: 38%;" />
+  <col style="width: 38%;" />
+</colgroup>
+<thead>
+<tr style="background-color: #f8fafc; border-bottom: 1px solid #cbd5e1; color: #0f172a;">
+  <th style="padding: 0.75rem 0.85rem; font-weight: 700;">단계</th>
+  <th style="padding: 0.75rem 0.85rem; font-weight: 700;">권장 동작 및 도구</th>
+  <th style="padding: 0.75rem 0.85rem; font-weight: 700;">횟수 · 안전 수칙</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #e2e8f0;">
+  <td style="padding: 0.85rem;"><strong>1-2주차</strong><br/><span style="color:#64748b; font-size:0.8125rem;">적응기</span></td>
+  <td style="padding: 0.85rem;">팔걸이 의자 앉았다 일어서기, 500ml 생수병 어깨 올리기, 벽 짚고 까치발 들기</td>
+  <td style="padding: 0.85rem;">동작별 8-10회 × 2세트, 숨을 참지 않고 힘줄 때 "후" 내쉬기</td>
+</tr>
+<tr>
+  <td style="padding: 0.85rem;"><strong>3-4주차</strong><br/><span style="color:#64748b; font-size:0.8125rem;">강화기</span></td>
+  <td style="padding: 0.85rem;">의자 손 안 짚고 일어서기, 얇은 탄력밴드 당기기, 식탁 짚고 한 발 서기 10초</td>
+  <td style="padding: 0.85rem;">10-12회 × 2-3세트(2-3회 여유 남기기), 다음 날 관절 붓기 여부 확인</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+근력 운동 직후 1-2시간 안에 달걀, 두부, 생선, 살코기, 유제품처럼 소화가 잘되는 양질의 단백질을 매 끼니 고르게 챙겨 드시면 근합성 효율이 더욱 높아집니다.
 
 <br/>
 
-### **함께 읽으면 좋은 바른관절 헬프센터 글**
+### **4. 진료실에서 자주 묻는 질문**
 
+*   **Q. 무릎 관절염이 있는데 의자 앉았다 일어나기를 해도 괜찮을까요?**
+    의자 높이가 너무 낮으면 무릎이 90도 이상 꺾여 앞무릎이 시큰할 수 있습니다. 의자에 단단한 방석을 1-2장 올려 엉덩이 높이를 살짝 높인 상태에서 무릎이 발끝보다 안쪽으로 모이지 않게 천천히 일어나면 관절 부담을 크게 줄일 수 있습니다.
+*   **Q. 매일 걷기 1시간을 하는데 근력 운동을 따로 해야 하나요?**
+    평지 걷기는 심폐 지구력에 좋지만, 넘어질 때 몸을 버텨 주는 속근(빠른 근섬유) 자극은 부족합니다. 걷기를 유지하되 주 2회 15분만 의자 일어서기와 밴드 운동을 더해야 [근감소증](/disease/sarcopenia/)과 고관절 골절을 실질적으로 막을 수 있습니다.
+
+<br/>
+
+### **5. 주의사항: 이런 경우에는 운동 전 진료를 먼저 보세요**
+
+*   계단을 오르거나 일어설 때 다리에 힘이 푹 빠지고 휘청거림이 심할 때
+*   운동 중 흉통, 심한 어지럼증, 관절의 날카로운 통증이 느껴질 때
+*   최근 낙상이나 심한 [골다공증](/disease/osteoporosis/) 진단 이력이 있어 안전한 동작 지도가 필요할 때 (외래 방문 전 [진료실 준비 1장 요약표](/tools/clinic-prep/)에 복용약을 미리 정리해 가시면 정확합니다.)
+
+<br/>
+
+### **참고 문헌 및 함께 읽으면 좋은 글**
+
+*   Fiatarone MA et al. *High-intensity strength training in nonagenarians. Effects on skeletal muscle.* JAMA. 1990;263(22):3029-3034. ([PubMed: 2342214](https://pubmed.ncbi.nlm.nih.gov/2342214/))
+*   [근감소증(Sarcopenia) 질환 정보 및 관리 가이드](/disease/sarcopenia/)
 *   [물 찬 무릎인데 운동하라고요? 관절발생 근육억제(AMI)와 0도 펴기의 비밀](/blog/2026-11-19-briefing-knee-ami-effusion/)
 *   [골다공증 약과 발치·임플란트 타이밍, 프롤리아 주사는 끊으면 안 됩니다](/blog/2026-11-19-chapter3-osteoporosis-dental-timing/)
 *   [축구는 운동이지만 '재활'은 아닙니다: 안 아프다고 복귀했다가 재수술하는 이유](/blog/2026-11-21-knee-exercise-vs-sports-rehab/)
-*   [테니스 엘보, 주사 맞고 나은 줄 알았는데 왜 또 아플까요? (건초염 vs 건병증)](/blog/2026-11-21-tennis-elbow-eccentric-rehab/)
 
 ---
 

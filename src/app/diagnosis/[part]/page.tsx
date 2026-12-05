@@ -182,7 +182,7 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
           <div className="flex items-center gap-2">
             <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
             <span>
-              의학적 감수: 2026. 11. ·{" "}
+              의학적 감수: {LATEST_MEDICAL_REVIEW_DATE.slice(0, 7).replace("-", ". ")}. ·{" "}
               <Link href="/about/" className="text-teal-700 font-bold hover:underline">
                 조형준 정형외과 전문의 (cholinus)
               </Link>
@@ -237,6 +237,44 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* 부위별 전문의 감별 해설 및 진료실 FAQ (고유 의학 콘텐츠) */}
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs mb-8 space-y-6">
+        <div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            {info.clinicalGuide.heading}
+          </h2>
+          <div className="mt-3 space-y-3 text-sm text-slate-600 leading-relaxed">
+            {info.clinicalGuide.paragraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+          <div className="mt-4 rounded-2xl bg-teal-50/50 border border-teal-100 p-4">
+            <p className="text-xs font-bold text-teal-800 mb-2">
+              {info.partName} 통증 관리 핵심 체크포인트
+            </p>
+            <ul className="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5">
+              {info.clinicalGuide.checkPoints.map((pt, idx) => (
+                <li key={idx}>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-100 pt-5">
+          <h3 className="text-base font-bold text-slate-900 mb-3">
+            {info.partName} 통증 진료실 자주 묻는 질문 (FAQ)
+          </h3>
+          <div className="space-y-3">
+            {info.faqs.map((faq, idx) => (
+              <div key={idx} className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                <p className="text-xs sm:text-sm font-bold text-slate-900">Q. {faq.q}</p>
+                <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

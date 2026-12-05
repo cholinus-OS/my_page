@@ -120,7 +120,102 @@ export default function DiagnosisIndexPage() {
         })}
       </div>
 
-      <div className="mt-10 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+      {/* 정적 전문의 자가진단 활용 가이드 (방문자 및 검색 엔진용 핵심 해설) */}
+      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+        <div>
+          <h2 className="text-xl font-extrabold text-slate-900">
+            관절 통증 자가진단, 병원 가기 전 이렇게 활용하세요
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            근골격계 통증은 아픈 위치가 비슷해도 원인 조직(근육·힘줄·인대·연골·신경)에 따라 대처가 완전히 달라집니다.
+            예를 들어 어깨가 아플 때 오십견(관절막 구축)은 통증을 조절하며 스트레칭을 늘려야 하지만, 회전근개 파열은 무리한 당김이 손상을 키울 수 있습니다.
+            부위별 체크리스트를 통해 내 증상이 어느 질환군에 가까운지 미리 파악해 두면, 외래 진료에서 의사에게 핵심 증상을 정확히 전달하는 데 도움이 됩니다.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="text-base font-bold text-slate-900 mb-3">
+            급성 통증과 만성 통증의 초기 대처 비교
+          </h3>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full min-w-[520px] text-left text-xs sm:text-sm border-collapse">
+              <thead className="bg-slate-50 text-slate-700">
+                <tr>
+                  <th className="p-3.5 font-bold border-b border-slate-200">구분</th>
+                  <th className="p-3.5 font-bold border-b border-slate-200">주요 양상</th>
+                  <th className="p-3.5 font-bold border-b border-slate-200">초기 권장 관리</th>
+                  <th className="p-3.5 font-bold border-b border-slate-200">주의할 행동</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td className="p-3.5 font-bold text-slate-900 whitespace-nowrap">급성 손상<br />(48-72시간 이내)</td>
+                  <td className="p-3.5">접질림·낙상·갑작스러운 붓기와 열감, 찌르는 통증</td>
+                  <td className="p-3.5">안정·얼음찜질(15분)·압박·거상, 필요 시 조기 X-ray 확인</td>
+                  <td className="p-3.5">온찜질·사우나·강한 마사지·통증 참고 스트레칭</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold text-slate-900 whitespace-nowrap">만성 과사용<br />(4주 이상 지속)</td>
+                  <td className="p-3.5">아침 뻣뻣함, 특정 자세·반복 작업 후 뻐근함 누적</td>
+                  <td className="p-3.5">가벼운 온찜질, 관절 가동성 회복, 단계적 근력 강화</td>
+                  <td className="p-3.5">장기간 완전 고정(근위축 유발), 진통제만으로 방치</td>
+                </tr>
+                <tr>
+                  <td className="p-3.5 font-bold text-slate-900 whitespace-nowrap">신경 압박 의심<br />(목·허리·손목)</td>
+                  <td className="p-3.5">팔·다리·손가락 저림, 전기 통하는 느낌, 근력 저하</td>
+                  <td className="p-3.5">신경 자극 자세 회피 및 정형외과 전문의 이학적 진찰</td>
+                  <td className="p-3.5">목·허리 과도한 꺾기, 무리한 도수·견인 자가 시도</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 className="text-sm font-bold text-slate-900">1. 통증 유발 동작 기록</h3>
+            <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              &ldquo;그냥 아파요&rdquo;보다 &ldquo;계단 내려갈 때 무릎 앞쪽이 시큰하다&rdquo;, &ldquo;밤에 팔을 뒤로 돌릴 때 깬다&rdquo;처럼 구체적 동작을 체크하면 감별 정확도가 높아집니다.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 className="text-sm font-bold text-slate-900">2. 레드플래그(응급 신호) 우선 확인</h3>
+            <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              발열·관절 심한 부종·외상 후 체중 지지 불가·대소변 장애·갑작스러운 힘 빠짐이 있다면 자가 운동을 멈추고 즉시 의료기관을 방문해야 합니다.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 className="text-sm font-bold text-slate-900">3. 진료실 요약표로 연계</h3>
+            <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+              자가진단 후 내원이 필요하다면{" "}
+              <Link href="/tools/clinic-prep/" className="font-bold text-teal-700 hover:underline">
+                진료실 준비 1장 요약표
+              </Link>
+              에 복용약과 기간을 정리해 가면 짧은 외래 시간에도 정확한 상담을 받을 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div className="border-t border-slate-100 pt-5 space-y-3">
+          <h3 className="text-base font-bold text-slate-900">자가진단 관련 자주 묻는 질문</h3>
+          <div className="space-y-3 text-xs sm:text-sm text-slate-600">
+            <div className="rounded-xl bg-slate-50 p-4">
+              <p className="font-bold text-slate-900">Q. 체크 결과가 여러 질환으로 나오면 어떤 병원을 가야 하나요?</p>
+              <p className="mt-1 leading-relaxed">
+                목디스크와 회전근개 질환, 혹은 허리 협착증과 고관절염처럼 인접 관절 질환은 증상이 겹치는 경우가 많습니다. 먼저 정형외과 전문의에게 기본 X-ray와 이학적 검사를 받아 주원인 부위를 감별한 뒤 필요한 경우 초음파·MRI를 진행하는 순서가 안전합니다.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <p className="font-bold text-slate-900">Q. 입력한 증상 정보가 서버에 저장되나요?</p>
+              <p className="mt-1 leading-relaxed">
+                아니요. 모든 자가진단 체크는 사용자의 휴대폰이나 PC 브라우저 안에서만 즉시 계산되며, 개인 건강 정보는 외부 서버로 전송되거나 저장되지 않습니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mt-8 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
         <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
         <div>
           <p className="font-bold mb-1">의학적 면책 고지</p>

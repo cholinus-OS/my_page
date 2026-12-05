@@ -17,7 +17,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 💡 센터장이 이 글을 강력히 추천하는 3가지 이유
+### 센터장이 이 글을 강력히 추천하는 3가지 이유
 
 1. <u>'숫자(걸음 수)'의 함정에서 벗어나 '진짜 심폐 생리학적 자극'을 제공</u>  
    기록용 앱에 찍히는 단순한 걸음 수에 안주하지 않고, <mark>심장 박출량과 혈관 탄성도를 실제로 개선하는 운동생리학적 자극 역치</mark>를 알기 쉽게 이해할 수 있습니다.
@@ -30,7 +30,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 🚶‍♂️ 1. 단순 산책(Stroll) vs 유산소 걷기(Aerobic Walking): 무엇이 다를까요?
+### ‍♂️ 1. 단순 산책(Stroll) vs 유산소 걷기(Aerobic Walking): 무엇이 다를까요?
 
 우리가 일상에서 걷는 행위는 에너지를 소비하고 심장을 자극하는 정도에 따라 완전히 다른 두 가지 영역으로 나뉩니다.
 
@@ -48,7 +48,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 📊 단순 산책과 유산소 걷기 운동 비교 한눈에 보기
+### 단순 산책과 유산소 걷기 운동 비교 한눈에 보기
 
 모바일 화면에서도 쉽게 확인하실 수 있도록 핵심 차이점을 표로 정리해 드립니다.
 
@@ -63,7 +63,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 🛑 충격적인 진실: '하루 1만 보'는 의학적 기준이 아닙니다!
+### 충격적인 진실: '하루 1만 보'는 의학적 기준이 아닙니다!
 
 우리가 철석같이 믿고 있는 '하루 1만 보'의 기원을 아시나요? 놀랍게도 이는 의학 논문이나 임상 실험에서 나온 결과가 아닙니다. 
 
@@ -75,7 +75,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### ⏱️ 센터장이 처방하는 유산소 걷기 3대 핵심 공식
+### 센터장이 처방하는 유산소 걷기 3대 핵심 공식
 
 내일부터 신발 끈을 묶고 나설 때는 딱 3가지만 기억하세요.
 
@@ -90,7 +90,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 🦴 관절을 살리고 속도를 높이는 '3단계 롤오버(Roll-over)' 보행법
+### 관절을 살리고 속도를 높이는 '3단계 롤오버(Roll-over)' 보행법
 
 무작정 빠르게만 걸으려다 무릎이나 허리가 아파서 포기하는 분들이 많습니다. 관절 손상을 원천 차단하고 보행 추진력을 15% 이상 높이는 의학적 보행 역학을 소개합니다.
 
@@ -109,7 +109,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### ⚡ 3배의 효과! 하루 30분 '인터벌 속보(Interval Walking)' 루틴
+### 3배의 효과! 하루 30분 '인터벌 속보(Interval Walking)' 루틴
 
 일본 신슈대학교 의과대학 연구팀에서 입증하여 전 세계적으로 주목받은 **'인터벌 속보'**는 관절이 약한 분들에게도 최적의 운동법입니다.
 
@@ -125,7 +125,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 🏥 센터장 조형준의 따뜻한 마무리
+### 센터장 조형준의 따뜻한 마무리
 
 사랑하는 환자 여러분, 걸음은 우리 몸의 모든 관절과 근육, 뇌와 심장이 하나로 어우러져 만들어내는 가장 숭고한 생명 활동입니다.
 
@@ -135,7 +135,7 @@ thumbnail: "/images/proper-walking-posture-guide.jpg"
 
 ---
 
-### 📚 전문 의학 학술 참고 문헌 (References)
+### 전문 의학 학술 참고 문헌 (References)
 1. **The Lancet Public Health**: Paluch AE, et al. *Daily steps and all-cause mortality: a meta-analysis of 15 international cohorts.* [PubMed: 35247352](https://pubmed.ncbi.nlm.nih.gov/35247352/)
 2. **JAMA Internal Medicine**: Saint-Maurice PF, et al. *Association of Daily Step Count and Step Intensity With Mortality Among US Adults.* [JAMA Network](https://jamanetwork.com/journals/jamainternalmedicine/fullarticle/2763292)
 3. **American College of Sports Medicine (ACSM)**: *ACSM's Guidelines for Exercise Testing and Prescription (11th Edition).* [ACSM Physical Activity Guidelines](https://www.acsm.org/education-resources/trending-topics-resources/physical-activity-guidelines)

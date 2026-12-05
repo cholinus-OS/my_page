@@ -19,7 +19,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ---
 
-### 🧠 1. 5가지 운동 분류 기준 (어떻게 나눈 것인가?)
+### 1. 5가지 운동 분류 기준 (어떻게 나눈 것인가?)
 
 미국스포츠의학회(ACSM)와 현대 스포츠 과학계가 제시하는 분류 체계는 단순한 운동의 겉모습이 아니라, **우리 신체가 반응하고 적응하는 생리학적·신경학적 메커니즘**을 기준으로 구분됩니다.
 
@@ -32,7 +32,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ---
 
-### 🏋️‍♂️ 2. 세부 분류별 명확한 종류와 의미 (초심자 가이드)
+### ‍♂️ 2. 세부 분류별 명확한 종류와 의미 (초심자 가이드)
 
 #### (1) 스트레칭 (Flexibility / 관절 가동성)
 * **초심자용 한 줄 정의:** *"관절을 부드럽게 열고, 굳은 근육을 달래 부상을 막아주는 몸의 윤활유"*
@@ -77,7 +77,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ---
 
-### 💡 3. 센터장이 강조하는 '초보자 3대 운동 오류 교정 이유' (수정 추천 3가지)
+### 3. 센터장이 강조하는 '초보자 3대 운동 오류 교정 이유' (수정 추천 3가지)
 
 정형외과 진료실에서 환자분들을 상담하며 발견하는 가장 위험한 잘못된 상식 3가지를 명확히 바로잡아 드립니다.
 
@@ -97,7 +97,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ![초심자를 위한 운동 가이드: ACSM 기준 5가지 분류 및 추천 루틴 인포그래픽](/images/beginner-acsm-exercise-guide.png)
 
-### 📊 4. 운동 종류 한눈에 보기 (모바일 최적화 요약표)
+### 4. 운동 종류 한눈에 보기 (모바일 최적화 요약표)
 
 | 운동 분류 | 주요 자극 시스템 | 핵심 목적 | 대표적인 운동 예시 <br/>(초심자용) |
 | :--- | :--- | :--- | :--- |
@@ -109,7 +109,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ---
 
-### ⏱️ 5. 초심자를 위한 1회 운동 추천 조합 황금 순서
+### 5. 초심자를 위한 1회 운동 추천 조합 황금 순서
 
 한 번 운동할 때 무엇부터 해야 할지 막막하셨다면, 부상 방지와 신경계 피로 관리에 최적화된 **'5단계 원스톱 황금 시퀀스'**를 그대로 따라 해 보세요.
 
@@ -137,7 +137,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ---
 
-### 🩺 센터장 조형준의 맺음말
+### 센터장 조형준의 맺음말
 
 사랑하는 구독자 여러분, 운동은 무작정 오래 하거나 무거운 무게를 들어 올리는 것이 능사가 아닙니다.
 
@@ -149,7 +149,7 @@ thumbnail: "/images/beginner-acsm-exercise-guide.png"
 
 ---
 
-### 📚 전문 의학 학술 참고 문헌 (References)
+### 전문 의학 학술 참고 문헌 (References)
 1. **American College of Sports Medicine (ACSM)**: *ACSM's Guidelines for Exercise Testing and Prescription (11th Edition).* [ACSM Guidelines](https://www.acsm.org/education-resources/trending-topics-resources/physical-activity-guidelines)
 2. **British Journal of Sports Medicine (BJSM)**: Behm DG, et al. *Acute effects of muscle stretching on physical performance, range of motion, and injury incidence in healthy active individuals: a systematic review.* [PubMed: 26642915](https://pubmed.ncbi.nlm.nih.gov/26642915/)
 3. **대한정형외과학회 (KOA) & 대한스포츠의학회**: *근골격계 손상 예방을 위한 단계별 신체활동 프로토콜.* [대한정형외과학회](https://www.koa.or.kr)

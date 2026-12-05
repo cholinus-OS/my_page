@@ -7,8 +7,6 @@ tags: ["근력운동", "ACSM지침", "RIR", "중장년재활", "탄력밴드운�
 thumbnail: "/images/thumbnails/chapter1/chapter1_02.jpg"
 ---
 
-오늘은 **우리 몸 사용 설명서 Chapter 1. 스포츠 부상 예방** 공식 브리핑으로, 헬스장이나 홈트레이닝을 시작할 때 많은 분들이 갖고 계신 가장 큰 오해를 풀어드리려 합니다.
-
 진료실에서 환자분들께 근력 운동을 권하면 가장 먼저 돌아오는 걱정이 있습니다.
 
 > *"원장님, 헬스장 가서 땀 뻘뻘 흘리며 힘 빠질 때까지 들어야 근육이 붙는 거 아닌가요? 무릎이나 허리가 다칠까 봐 엄두가 안 나요."*
@@ -69,27 +67,74 @@ thumbnail: "/images/thumbnails/chapter1/chapter1_02.jpg"
 
 1.  **<u>주 2회 이상, 큰 근육 위주로 <span style="white-space: nowrap;">2-3세트</span>:</u>** 상체·하체 밀기와 당기기 동작을 중심으로 주 2회만 꾸준히 해도 보행 속도, 균형감, 의자에서 일어나는 힘이 눈에 띄게 좋아집니다.
 2.  **<u>한쪽이 다쳤다면 반대쪽이라도 움직이기:</u>** 수술이나 깁스로 한쪽 팔다리를 못 쓰는 시기에는 건강한 반대쪽을 운동하는 것(교차 교육 효과)만으로도 회복에 큰 도움이 됩니다.
-3.  **<u>‘체계적인 루틴’보다 ‘오늘 할 수 있는 밴드·맨몸 운동’:</u>** 주 <span style="white-space: nowrap;">1-2회</span> 탄력밴드나 가벼운 홈트레이닝이라도 아예 안 하는 것보다 압도적으로 유리합니다.
+3.  **<u>‘거창한 루틴’보다 ‘오늘 할 수 있는 밴드·맨몸 운동’:</u>** 주 <span style="white-space: nowrap;">1-2회</span> 탄력밴드나 가벼운 홈트레이닝이라도 아예 안 하는 것보다 훨씬 유리합니다.
 
 <br/>
 
-### **4. 주의사항: 이런 경우에는 강도를 낮추고 진료를 보세요**
+### **4. 초보자도 바로 따라 하는 RIR 2-3 체감 기준과 주 2회 홈트 구성**
+
+RIR(Reps In Reserve, 여유 반복 횟수) 2-3을 따로 계산할 필요는 없습니다. 10-12회째에 동작 속도가 눈에 띄게 느려지고 근육이 뻐근해지지만, 자세가 흐트러지지 않은 채 2-3번은 더 해낼 수 있을 때 세트를 마치는 것이 정확한 지점입니다.
+
+<div style="overflow-x: auto; margin: 1.5rem 0; border: 1px solid #e2e8f0; border-radius: 0.875rem; background: #ffffff;">
+<table style="width: 100%; min-width: 520px; table-layout: fixed; margin: 0; border-collapse: collapse; text-align: left; word-break: keep-all; font-size: 0.875rem; line-height: 1.55;">
+<colgroup>
+  <col style="width: 24%;" />
+  <col style="width: 38%;" />
+  <col style="width: 38%;" />
+</colgroup>
+<thead>
+<tr style="background-color: #f8fafc; border-bottom: 1px solid #cbd5e1; color: #0f172a;">
+  <th style="padding: 0.75rem 0.85rem; font-weight: 700;">부위</th>
+  <th style="padding: 0.75rem 0.85rem; font-weight: 700;">관절 안전 추천 동작</th>
+  <th style="padding: 0.75rem 0.85rem; font-weight: 700;">권장 세트 · 휴식</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #e2e8f0;">
+  <td style="padding: 0.85rem;"><strong>하체·둔근</strong></td>
+  <td style="padding: 0.85rem;">벽 기대 45도 미니 월스쿼트 또는 의자 앉았다 일어서기, 브릿지</td>
+  <td style="padding: 0.85rem;">10-12회 × 2-3세트 (세트 간 60-90초 휴식)</td>
+</tr>
+<tr style="border-bottom: 1px solid #e2e8f0;">
+  <td style="padding: 0.85rem;"><strong>상체 당기기</strong></td>
+  <td style="padding: 0.85rem;">문고리·발바닥에 탄력밴드 걸고 날개뼈 모으며 당기기(로우)</td>
+  <td style="padding: 0.85rem;">12회 × 2-3세트 (어깨 으쓱 금지)</td>
+</tr>
+<tr>
+  <td style="padding: 0.85rem;"><strong>상체 밀기·코어</strong></td>
+  <td style="padding: 0.85rem;">벽 짚고 푸시업, 네발기기 버드독(반대 팔·다리 5초 버티기)</td>
+  <td style="padding: 0.85rem;">좌우 8-10회 × 2세트 (허리 꺾임 방지)</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<br/>
+
+### **5. 진료실 자주 묻는 질문**
+
+*   **Q. 가벼운 탄력밴드로도 정말 근육량이 늘어나나요?**
+    네. 무게 자체가 무거운지보다 근육 섬유에 충분한 긴장이 전달되는지가 핵심입니다. 밴드 저항을 조절해 12-15회쯤 뻐근함이 올라오도록 맞추면 헬스장 머신과 동등한 근력·기능 향상 효과를 얻을 수 있습니다.
+*   **Q. 운동 다음 날 근육이 뻐근한데 계속해도 되나요?**
+    근육 부위가 기분 좋게 뻐근한 지연성 근육통(DOMS)은 48시간 휴식 후 반복해도 괜찮습니다. 반면 관절 마디 자체가 붓거나 열감이 나고, 계단을 내디딜 때 콕 찌르는 통증이 생기면 강도를 낮추고 [부위별 1분 자가진단](/diagnosis/)으로 원인 부위를 점검해야 합니다.
+
+<br/>
+
+### **6. 주의사항: 이런 경우에는 강도를 낮추고 진료를 보세요**
 
 *   운동 중 관절 안에서 날카로운 통증이나 찌릿한 신경 저림이 나타날 때
 *   기존 관절염 부위가 운동 다음 날 붓거나 열감이 오르고 <span style="white-space: nowrap;">24시간</span> 이상 가라앉지 않을 때
 
 <br/>
 
-### **함께 읽으면 좋은 바른관절 헬프센터 글 및 자가진단**
+### **참고 문헌 및 함께 읽으면 좋은 글**
 
+*   Currier BS et al. *Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis.* Br J Sports Med. 2023;57(18):1211-1220. ([PubMed: 37414459](https://pubmed.ncbi.nlm.nih.gov/37414459/))
+*   American College of Sports Medicine (ACSM). *Physical Activity & Resistance Training Guidelines.*
 *   [부위별 1분 관절 자가진단 테스트 바로가기](/diagnosis/)
 *   [관절·척추 질환 사전 전체 보기](/disease/)
-*   [바른관절 헬프센터 공식 재활 시연 유튜브 채널 (@cholinus-EIM)](https://www.youtube.com/@cholinus-EIM)
-*   [물 찬 무릎인데 운동하라고요? 관절발생 근육억제(AMI)와 0도 펴기의 비밀](/blog/2026-11-19-briefing-knee-ami-effusion/)
-*   [골다공증 약과 발치·임플란트 타이밍, 프롤리아 주사는 끊으면 안 됩니다](/blog/2026-11-19-chapter3-osteoporosis-dental-timing/)
-*   [축구는 운동이지만 '재활'은 아닙니다: 안 아프다고 복귀했다가 재수술하는 이유](/blog/2026-11-21-knee-exercise-vs-sports-rehab/)
-*   [테니스 엘보, 주사 맞고 나은 줄 알았는데 왜 또 아플까요? (건초염 vs 건병증)](/blog/2026-11-21-tennis-elbow-eccentric-rehab/)
 *   [90세에도 근육이 174% 자랍니다! 80대 할머니의 핑크 아령이 증명한 100세 근육 저축법](/blog/2026-11-23-senior-muscle-briefing/)
+*   [축구는 운동이지만 '재활'은 아닙니다: 안 아프다고 복귀했다가 재수술하는 이유](/blog/2026-11-21-knee-exercise-vs-sports-rehab/)
 
 ---
 

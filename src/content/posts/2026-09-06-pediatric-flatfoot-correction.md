@@ -24,7 +24,7 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 
 ---
 
-### 💡 센터장이 이 가이드를 강력 추천하는 3가지 이유
+### 핵심 요약 3가지
 
 1. <u>수동적인 깔창 의존에서 벗어나는 '발 코어(Foot Core)' 자생력 확립</u>  
    외부 장치에 발을 가두는 방식에서 탈피하여, 발바닥 내재근과 후경골근을 자극함으로써 <mark>발 스스로 아치(Arch)를 능동적으로 세우는 정통 신경근 재교육</mark>을 제공합니다.
@@ -37,7 +37,7 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 
 ---
 
-### 🔬 생체역학적 분석: 성장기 아이들의 아치가 무너지는 진짜 원인
+### 생체역학적 분석: 성장기 아이들의 아치가 무너지는 진짜 원인
 
 발바닥의 아치는 체중의 충격을 흡수하고 스프링처럼 몸을 앞으로 튕겨주는 천연 서스펜션입니다. 이 아치가 무너지는 데에는 단순한 유전뿐만 아니라 **성장기의 역학적 불균형**이 크게 작용합니다.
 
@@ -52,7 +52,7 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 
 ---
 
-### 📊 기능성 평발 3대 핵심 교정 운동 프로토콜 비교표
+### 기능성 평발 3대 핵심 교정 운동 프로토콜 비교표
 
 모바일에서도 한눈에 쏙 들어오도록 핵심 처방을 표로 정리해 드립니다.
 
@@ -64,7 +64,7 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 
 ---
 
-### 🏋️‍♂️ 센터장 맞춤형 3대 발 코어 운동 실천법
+### ‍♂️ 센터장 맞춤형 3대 발 코어 운동 실천법
 
 #### 1단계: 발바닥 코어를 깨우는 '쇼트 풋 운동 (Short Foot)'
 * 의자에 바르게 앉아 맨발을 바닥에 놓습니다.
@@ -93,7 +93,7 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 
 ---
 
-### 🚨 의사가 경고하는 '당장 병원에 가야 할' 3대 적신호 (Red Flags)
+### 의사가 경고하는 '당장 병원에 가야 할' 3대 적신호 (Red Flags)
 
 단순한 유연성 평발은 운동으로 얼마든지 좋아지지만, 아래의 증상이 보인다면 관절의 기형이나 염증성 질환일 수 있으므로 즉시 정형외과 족부 전문의의 방사선(X-ray) 검사를 받아야 합니다.
 
@@ -108,19 +108,15 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 
 ---
 
-### 🩺 센터장의 맺음말
+### 센터장의 맺음말
 
 소아청소년의 발은 만 10-12세 전후까지 뼈와 인대가 왕성하게 자라나며 자연스럽게 아치가 형성되는 놀라운 자생력을 가지고 있습니다.
 
 걸을 때 통증이 없는 유연성 평발이라면, 아이에게 교정기를 억지로 채워 스트레스를 주기보다 **흙길이나 잔디밭을 맨발로 뛰어놀게 하고, 오늘 알려드린 발 코어 운동을 놀이처럼 함께 실천**해 주는 것이 평생 관절 건강을 지키는 가장 좋은 방법입니다.
 
-우리 아이들이 힘차게 대지를 딛고 꿈을 향해 달릴 수 있도록, '우리 몸 사용 설명서'가 늘 올바른 의학적 나침반이 되어 드리겠습니다.
-
-감사합니다.
-
 ---
 
-### 📚 전문 의학 학술 참고 문헌 (References)
+### 전문 의학 학술 참고 문헌 (References)
 1. **Journal of Foot and Ankle Research / Cochrane**: Evans AM, Rome K. *A Cochrane review of the evidence for children's flat feet.* [PubMed: 21251330](https://pubmed.ncbi.nlm.nih.gov/21251330/)
 2. **American Academy of Orthopaedic Surgeons (AAOS OrthoInfo)**: *Pediatric Flatfoot (Flexible Flatfoot in Children).* [AAOS OrthoInfo](https://orthoinfo.aaos.org/en/diseases--conditions/flexible-flatfoot-in-children/)
 3. **대한소아정형외과학회 / 대한족부족관절학회**: *소아 편평족의 평가 및 비수술적 운동 치료 지침.* [대한정형외과학회](https://www.koa.or.kr)
