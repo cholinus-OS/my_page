@@ -174,7 +174,11 @@ function loadAllPosts() {
         fileName,
         slug,
         title: rawTitle,
-        cleanTitle: rawTitle.replace(/^\[센터장 브리핑\]\s*/, '').trim(),
+        cleanTitle: rawTitle
+          .replace(/^\[센터장 브리핑\]\s*/i, '')
+          .replace(/^\[우리 몸 사용 설명서\]\s*/i, '')
+          .replace(/^Chapter\s*[1-4]\s*[.:·-]\s*/i, '')
+          .trim(),
         summary: (data.summary || '').trim(),
         date: data.date ? String(data.date).trim() : '',
         dateMs,
@@ -354,8 +358,8 @@ async function generateNewsletter() {
 
 이번 주 뉴스레터 구성(총 3편):
 - 메인 브리핑: ${mainPost.cleanTitle} (요약: ${mainPost.summary})
-- 사용 설명서 1 (${manualPosts[0]?.chapter || ''}): ${manualPosts[0]?.cleanTitle || ''}
-- 사용 설명서 2 (${manualPosts[1]?.chapter || ''}): ${manualPosts[1]?.cleanTitle || ''}
+- 사용 설명서 1 (${manualPosts[0]?.chapter || ''}): ${manualPosts[0]?.cleanTitle || ''} (요약: ${manualPosts[0]?.summary || ''})
+- 사용 설명서 2 (${manualPosts[1]?.chapter || ''}): ${manualPosts[1]?.cleanTitle || ''} (요약: ${manualPosts[1]?.summary || ''})
 
 작성 규칙 (반드시 준수):
 1. 어조: 진료실에서 환자에게 차분하고 담백하게 설명하는 정중한 합니다체(~합니다, ~입니다).
