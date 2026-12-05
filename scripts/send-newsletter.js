@@ -3,6 +3,50 @@ const fs = require("fs");
 const path = require("path");
 
 const NEWSLETTER_FILE = path.join(__dirname, "../newsletter-output.html");
+const PENDING_FILE = path.join(__dirname, "../newsletter-pending.json");
+const HISTORY_FILE = path.join(__dirname, "../src/content/newsletter-sent-history.json");
+
+function loadPendingMeta() {
+  if (!fs.existsSync(PENDING_FILE)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(PENDING_FILE, "utf8"));
+  } catch (e) {
+    console.warn("⚠️ newsletter-pending.json 파싱 실패:", e.message);
+    return null;
+  }
+}
+
+function recordSentHistory(pendingMeta) {
+  if (!pendingMeta || !Array.isArray(pendingMeta.sentSlugsToAdd)) return;
+  let history = { sentSlugs: [], lastManualChapters: [], history: [] };
+  if (fs.existsSync(HISTORY_FILE)) {
+    try {
+      const raw = JSON.parse(fs.readFileSync(HISTORY_FILE, "utf8"));
+      history = {
+        sentSlugs: Array.isArray(raw.sentSlugs) ? raw.sentSlugs : [],
+        lastManualChapters: Array.isArray(raw.lastManualChapters) ? raw.lastManualChapters : [],
+        history: Array.isArray(raw.history) ? raw.history : [],
+      };
+    } catch (e) {
+      console.warn("⚠️ 기존 발송 이력 파싱 실패, 새로 초기화합니다:", e.message);
+    }
+  }
+
+  const mergedSlugs = Array.from(new Set([...history.sentSlugs, ...pendingMeta.sentSlugsToAdd]));
+  history.sentSlugs = mergedSlugs;
+  history.lastManualChapters = Array.isArray(pendingMeta.manualChapters)
+    ? pendingMeta.manualChapters
+    : history.lastManualChapters;
+  history.history.push({
+    sentAt: pendingMeta.generatedAt || new Date().toISOString().slice(0, 10),
+    main: pendingMeta.main || "",
+    manuals: Array.isArray(pendingMeta.manuals) ? pendingMeta.manuals : [],
+    manualChapters: Array.isArray(pendingMeta.manualChapters) ? pendingMeta.manualChapters : [],
+  });
+
+  fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2) + "\n", "utf8");
+  console.log(`📝 발송 이력 저장 완료: ${HISTORY_FILE} (누적 ${mergedSlugs.length}편)`);
+}
 
 // .env.local 로컬 환경변수 자동 로드
 const envPath = path.join(__dirname, '../.env.local');
@@ -142,6 +186,11 @@ async function sendNewsletter() {
     process.exit(1);
   }
   const htmlContent = fs.readFileSync(NEWSLETTER_FILE, "utf8");
+  const pendingMeta = loadPendingMeta();
+  const mailSubject =
+    pendingMeta && pendingMeta.subject
+      ? pendingMeta.subject
+      : "바른관절 헬프센터 주간 브리핑";
 
   // 3. 구독자 목록 가져오기
   const subscribers = await getSubscribersList();
@@ -169,7 +218,7 @@ async function sendNewsletter() {
       await transporter.sendMail({
         from: `"바른관절 헬프센터" <${userEmail}>`,
         to: subscriber.email,
-        subject: "바른관절 헬프센터 주간 뉴스레터 💌",
+        subject: mailSubject,
         html: htmlContent,
       });
       console.log(`✅ [성공] ${subscriber.email} 전송 완료`);
@@ -185,6 +234,11 @@ async function sendNewsletter() {
   if (successCount === 0 && subscribers.length > 0) {
     console.error("❌ 모든 이메일 발송이 실패했습니다.");
     process.exit(1);
+  }
+
+  // 발송 성공 시 이력 파일에 기록 (중복 발송 방지)
+  if (successCount > 0 && pendingMeta) {
+    recordSentHistory(pendingMeta);
   }
 }
 
