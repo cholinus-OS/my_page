@@ -267,6 +267,44 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 🎯 니 숄더 이야기 홍보 배너 (관절별 통증 사전 바로 아래) */}
+      <section className="bg-slate-50 py-12 border-t border-slate-100">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div id="knee-shoulder-banner" className="scroll-mt-28 relative mx-auto w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/knee-shoulder-banner.png" alt="니 숄더 이야기 배너" className="w-full h-auto object-cover" />
+            
+            {/* 무릎 이야기 버튼 */}
+            <Link 
+              href="/knee-story/" 
+              className="absolute left-[6.5%] top-[13%] w-[32%] h-[75%] rounded-full cursor-pointer transition-all duration-300 border border-dashed border-teal-400/40 bg-teal-500/5 hover:scale-[1.03] hover:border-solid hover:border-teal-400 hover:bg-teal-500/20 hover:shadow-[0_0_30px_10px_rgba(20,184,166,0.6)] focus:outline-none flex items-center justify-center group"
+              aria-label="무릎 이야기 페이지로 이동"
+            >
+              <span className="relative flex h-8 w-8 transition-transform duration-300 group-hover:scale-110">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-8 w-8 bg-teal-600 border border-white items-center justify-center shadow-md">
+                  <span className="text-[9px] font-extrabold text-white tracking-tighter">GO</span>
+                </span>
+              </span>
+            </Link>
+
+            {/* 어깨 이야기 버튼 */}
+            <Link 
+              href="/shoulder-story/" 
+              className="absolute right-[6.5%] top-[13%] w-[32%] h-[75%] rounded-full cursor-pointer transition-all duration-300 border border-dashed border-orange-400/40 bg-orange-500/5 hover:scale-[1.03] hover:border-solid hover:border-orange-400 hover:bg-orange-500/20 hover:shadow-[0_0_30px_10px_rgba(249,115,22,0.6)] focus:outline-none flex items-center justify-center group"
+              aria-label="어깨 이야기 페이지로 이동"
+            >
+              <span className="relative flex h-8 w-8 transition-transform duration-300 group-hover:scale-110">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-8 w-8 bg-orange-600 border border-white items-center justify-center shadow-md">
+                  <span className="text-[9px] font-extrabold text-white tracking-tighter">GO</span>
+                </span>
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* 3. 최신 전문의 재활 브리핑 목록 섹션 */}
       <section className="bg-slate-100 py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -343,41 +381,6 @@ export default function Home() {
               </div>
             )}
           </div>
-
-          {/* 🎯 니 숄더 이야기 홍보 배너 */}
-          <div id="knee-shoulder-banner" className="scroll-mt-28 relative mx-auto mt-12 w-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-md">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/knee-shoulder-banner.png" alt="니 숄더 이야기 배너" className="w-full h-auto object-cover" />
-            
-            {/* 무릎 이야기 버튼 */}
-            <Link 
-              href="/knee-story/" 
-              className="absolute left-[6.5%] top-[13%] w-[32%] h-[75%] rounded-full cursor-pointer transition-all duration-300 border border-dashed border-teal-400/40 bg-teal-500/5 hover:scale-[1.03] hover:border-solid hover:border-teal-400 hover:bg-teal-500/20 hover:shadow-[0_0_30px_10px_rgba(20,184,166,0.6)] focus:outline-none flex items-center justify-center group"
-              aria-label="무릎 이야기 페이지로 이동"
-            >
-              <span className="relative flex h-8 w-8 transition-transform duration-300 group-hover:scale-110">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-8 w-8 bg-teal-600 border border-white items-center justify-center shadow-md">
-                  <span className="text-[9px] font-extrabold text-white tracking-tighter">GO</span>
-                </span>
-              </span>
-            </Link>
-
-            {/* 어깨 이야기 버튼 */}
-            <Link 
-              href="/shoulder-story/" 
-              className="absolute right-[6.5%] top-[13%] w-[32%] h-[75%] rounded-full cursor-pointer transition-all duration-300 border border-dashed border-orange-400/40 bg-orange-500/5 hover:scale-[1.03] hover:border-solid hover:border-orange-400 hover:bg-orange-500/20 hover:shadow-[0_0_30px_10px_rgba(249,115,22,0.6)] focus:outline-none flex items-center justify-center group"
-              aria-label="어깨 이야기 페이지로 이동"
-            >
-              <span className="relative flex h-8 w-8 transition-transform duration-300 group-hover:scale-110">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-8 w-8 bg-orange-600 border border-white items-center justify-center shadow-md">
-                  <span className="text-[9px] font-extrabold text-white tracking-tighter">GO</span>
-                </span>
-              </span>
-            </Link>
-          </div>
-
         </div>
       </section>
 
