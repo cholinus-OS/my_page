@@ -33,6 +33,35 @@ const BODY_PART_GROUPS: string[][] = [
   ["골다공증", "근감소증", "근력", "달리기", "유산소", "다이어트"],
 ];
 
+function normalizeBoldMarkdown(markdown: string): string {
+  const lines = markdown.split(/\r?\n/);
+  let inCodeBlock = false;
+
+  return lines
+    .map((line) => {
+      if (line.trim().startsWith("```")) {
+        inCodeBlock = !inCodeBlock;
+        return line;
+      }
+      if (inCodeBlock) return line;
+      // 수평선(*** 등)은 그대로 유지
+      if (/^\s*\*{3,}\s*$/.test(line)) return line;
+
+      // 인라인 코드(`...`)는 건드리지 않고, 일반 텍스트 구간의 **...** 를 <strong>...</strong> 로 변환
+      return line
+        .split(/(`[^`]*`)/g)
+        .map((segment, idx) => {
+          if (idx % 2 === 1) return segment;
+          return segment.replace(
+            /(?<!\*)\*\*([^\s*](?:[^\n]*?[^\s*])?)\*\*(?!\*)/g,
+            "<strong>$1</strong>"
+          );
+        })
+        .join("");
+    })
+    .join("\n");
+}
+
 function cleanHeadingText(raw: string): string {
   return raw
     .replace(/<[^>]+>/g, "")
@@ -493,7 +522,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               }
             }}
           >
-            {post.content}
+            {normalizeBoldMarkdown(post.content)}
           </ReactMarkdown>
         </div>
 
