@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { getSortedPostsData } from "@/lib/posts";
-// import AdSense from "@/components/AdSense";
-import { BookOpen } from "lucide-react";
+import { BookOpen, ShieldAlert } from "lucide-react";
 import BlogListWithSearch from "@/components/BlogListWithSearch";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -49,8 +51,54 @@ export default function BlogListPage() {
       {/* 검색 기능이 추가된 포스트 리스트 */}
       <BlogListWithSearch initialPosts={posts} />
 
-      {/* 💰 구글 애드센스 하단 광고 (승인 후 실제 슬롯 ID로 활성화) */}
-      {/* <AdSense slot="9998887770" /> */}
+      {/* 전문의 의학 감수 및 재활 블로그 활용 가이드 (고유 해설 600자+) */}
+      <section className="mt-12 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+        <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
+        <div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            자가 재활 블로그 읽는 순서와 안전한 홈트레이닝 3원칙
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            바른관절 헬프센터 자가 재활 블로그는 정형외과 전문의가 외래 진료와 수술 후 재활 과정에서 환자들이 가장 자주 혼동하는 주제를 선별해 정리하는 전문 의학 칼럼 아카이브입니다.
+            단순히 동작 이름만 나열하지 않고, 해부학적 원인·수술 방식별 허용 시점·흔한 보상 동작·중단 기준을 근거 논문과 함께 제시합니다.
+            특히 통증이 있다고 무작정 쉬거나 반대로 아픈 관절을 억지로 꺾는 극단적인 관리로 인해 회복이 지연되는 사례를 줄이기 위해, 모든 칼럼을 급성기·회복기·일상 복귀기 단계로 구분해 실질적인 자가 관리 기준을 안내합니다.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-3 text-xs sm:text-sm text-slate-600">
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">1. 센터장 브리핑</h3>
+            <p className="mt-1 leading-relaxed">
+              무릎·어깨 수술 단계별 재활, 최신 정형외과 임상 논문 해설, 진료실에서 자주 묻는 주사·검사 쟁점을 깊이 있게 다룹니다.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">2. 우리 몸 사용 설명서</h3>
+            <p className="mt-1 leading-relaxed">
+              스포츠 부상 예방, 직장인·학생 바른 자세, 성장기·노년기 생애주기별 관절 관리법을 매주 체계적으로 정리합니다.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">3. 실전 도구 연계</h3>
+            <p className="mt-1 leading-relaxed">
+              수술 날짜별 회복 단계는{" "}
+              <Link href="/tools/rehab-timeline/" className="font-bold text-teal-700 hover:underline">
+                재활 주차 계산기
+              </Link>
+              에서, 외래 방문 전 질문 정리는{" "}
+              <Link href="/tools/clinic-prep/" className="font-bold text-teal-700 hover:underline">
+                진료실 준비 1장 요약표
+              </Link>
+              에서 함께 활용하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-4 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+          <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+          <p>
+            <strong>의학적 면책 고지:</strong> 본 블로그의 모든 칼럼은 일반 건강 교육 및 재활 참고 자료이며, 정형외과 전문의의 대면 진찰·영상 검사·처방을 대신할 수 없습니다. 운동 중 날카로운 통증·부종·신경 저림이 발생하면 즉시 중단하고 의료기관을 방문하세요.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

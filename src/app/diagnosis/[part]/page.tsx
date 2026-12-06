@@ -7,12 +7,13 @@ import { DIAGNOSIS_PARTS, getDiagnosisPartInfo } from "@/lib/diagnosis";
 import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL } from "@/lib/seo";
 import SelfDiagnosis from "@/components/SelfDiagnosis";
 import MedicalReferences from "@/components/MedicalReferences";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import {
   Activity,
   AlertTriangle,
   BookOpen,
-  CheckCircle2,
   ChevronRight,
+  ShieldAlert,
   Stethoscope,
 } from "lucide-react";
 
@@ -178,19 +179,8 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
           {info.seoDescription}
         </p>
 
-        <div className="mt-4 flex flex-col gap-1 text-xs font-medium text-slate-600 bg-slate-50 p-3 rounded-xl border border-slate-100">
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="h-4 w-4 text-teal-600 shrink-0" />
-            <span>
-              의학적 감수: {LATEST_MEDICAL_REVIEW_DATE.slice(0, 7).replace("-", ". ")}. ·{" "}
-              <Link href="/about/" className="text-teal-700 font-bold hover:underline">
-                조형준 정형외과 전문의 (cholinus)
-              </Link>
-            </span>
-          </div>
-          <p className="pl-6 text-[11px] text-slate-500">
-            경희의료원 정형외과학 석·박사 · 슬관절외과 전임의 · 경희대 의대 외래교수 · 대한정형외과학회 등 4대 학회 정회원
-          </p>
+        <div className="mt-5">
+          <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
         </div>
       </header>
 
@@ -335,6 +325,17 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
       </section>
 
       <MedicalReferences partName={info.partName} title={info.seoTitle} />
+
+      {/* 의학적 면책 고지 (YMYL 자가진단 필수 명시) */}
+      <div className="mt-6 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+        <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+        <div>
+          <p className="font-bold mb-1">의학적 면책 고지 (진단 대체 불가)</p>
+          <p>
+            본 {info.partName} 자가진단 체크리스트와 감별 해설은 정형외과 전문의가 일반 의학 정보 제공을 위해 작성·감수한 참고 자료이며, 의사의 대면 진찰 및 영상 검사(X-ray·초음파·MRI)를 대체할 수 없습니다. 증상이 2주 이상 지속되거나 위 경고 신호가 나타나면 즉시 정형외과 등 전문 의료기관을 방문하시기 바랍니다.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }

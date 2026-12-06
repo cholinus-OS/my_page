@@ -1,7 +1,9 @@
 import Link from "next/link";
 import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
-import { ChevronRight, ArrowLeft, BookOpen, Activity, HeartPulse, Award } from "lucide-react";
+import { ChevronRight, ArrowLeft, BookOpen, Activity, HeartPulse, Award, ShieldAlert } from "lucide-react";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -191,6 +193,48 @@ export default function KneeStoryPage() {
           </div>
         )}
       </div>
+
+      {/* 무릎 관절 전문의 임상 해설 및 면책 고지 (고유 해설 600자+) */}
+      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+        <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
+        <div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            무릎 통증, 연령대와 손상 구조에 따라 관리 방향이 완전히 다릅니다
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            무릎은 체중을 지탱하며 굽힘과 폄을 반복하는 복합 관절로, 뼈 끝의 관절 연골, 완충판 역할을 하는 반월상연골판, 앞뒤 흔들림을 막는 전·후방 십자인대, 그리고 앞무릎을 보호하는 슬개대퇴관절이 맞물려 작동합니다.
+            20-30대 활동기에는 스포츠 중 급성 십자인대·연골판 파열과 슬개건염이 흔하고, 40-50대에는 퇴행성 반월상연골판 파열과 연골 결손이, 60대 이후에는 퇴행성 관절염과 보행 근력 저하가 주된 원인이 됩니다.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 text-xs sm:text-sm text-slate-600">
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">비수술 재활의 핵심: 대퇴사두근과 0도 신전</h3>
+            <p className="mt-1 leading-relaxed">
+              무릎에 물이 차거나 통증이 오래되면 허벅지 앞쪽 근육이 빠르게 위축됩니다. 깊은 스쿼트보다 누워서 무릎을 완전히 펴고 허벅지에 힘을 주는 운동(SLR·Q-setting)과 체중 부담이 적은 평지 보행·실내 자전거가 안전합니다. 증상 감별은{" "}
+              <Link href="/diagnosis/knee/" className="font-bold text-teal-700 hover:underline">
+                무릎 1분 자가진단
+              </Link>
+              에서 시작해 보세요.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">무릎 수술 후 단계별 재활 관리</h3>
+            <p className="mt-1 leading-relaxed">
+              전방·후방 십자인대 재건술, 반월상연골판 봉합술·절제술, 무릎 인공관절 수술은 시기별 체중 부하와 보조기 고정 기준이 서로 다릅니다. 수술 날짜에 맞춘 단계별 허용·금지 동작은{" "}
+              <Link href="/tools/rehab-timeline/" className="font-bold text-teal-700 hover:underline">
+                무릎·어깨 수술 후 재활 주차 계산기
+              </Link>
+              에서 바로 확인하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-4 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+          <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+          <p>
+            <strong>의학적 면책 고지:</strong> 무릎 이야기의 모든 질환 정보와 재활 칼럼은 일반 교육 목적이며 대면 진찰과 영상 검사를 대신할 수 없습니다. 무릎이 심하게 붓고 열이 나거나, 관절이 걸려 펴지지 않거나, 외상 후 디딜 수 없다면 즉시 정형외과 진료를 받으시기 바랍니다.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

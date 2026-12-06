@@ -1,7 +1,9 @@
 import Link from "next/link";
 import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
-import { ChevronRight, ArrowLeft, BookOpen, Activity, HeartPulse, Award } from "lucide-react";
+import { ChevronRight, ArrowLeft, BookOpen, Activity, HeartPulse, Award, ShieldAlert } from "lucide-react";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -191,6 +193,48 @@ export default function ShoulderStoryPage() {
           </div>
         )}
       </div>
+
+      {/* 어깨 관절 전문의 임상 해설 및 면책 고지 (고유 해설 600자+) */}
+      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+        <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
+        <div>
+          <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+            어깨 통증, 굳어서 아픈 &lsquo;오십견&rsquo;과 찢어져 아픈 &lsquo;회전근개&rsquo; 구분이 먼저입니다
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            어깨는 인체에서 가장 넓은 움직임을 만들어 내는 대신 뼈의 맞물림이 얕아, 관절낭(관절 주머니)과 회전근개(4개의 심부 힘줄), 견갑골(날개뼈) 근육의 정교한 협응으로 안정성을 유지합니다.
+            따라서 통증 원인에 따라 재활 전략이 정반대로 갈립니다. 관절막이 굳은 오십견(유착성 관절낭염)은 통증을 조절하며 수동 스트레칭을 꾸준히 늘려야 회복되지만, 힘줄이 찢어진 회전근개 파열에 무리한 철봉 매달리기나 강제 꺾기를 하면 손상이 더 커질 수 있습니다.
+          </p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 text-xs sm:text-sm text-slate-600">
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">어깨 재활의 기본: 보상 동작 억제와 외회전 강화</h3>
+            <p className="mt-1 leading-relaxed">
+              팔을 올릴 때 어깨가 귀 쪽으로 으쓱 올라가는 견갑골 거상 습관은 어깨 충돌증후군과 목 통증을 악화시킵니다. 거울을 보며 날개뼈를 안정화하고 가벼운 탄력밴드로 외회전 속근육을 깨우는 것이 안전합니다. 먼저{" "}
+              <Link href="/diagnosis/shoulder/" className="font-bold text-orange-600 hover:underline">
+                어깨 1분 자가진단
+              </Link>
+              으로 의심 질환을 점검해 보세요.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+            <h3 className="font-bold text-slate-900">어깨 수술 후 주차별 수동·능동 전환</h3>
+            <p className="mt-1 leading-relaxed">
+              회전근개 봉합술과 관절와순(방카르트) 봉합술은 초기 6주간 힘줄 보호를 위해 수동 운동만 허용하는 반면, 오십견 관절막 유리술은 수술 직후부터 적극적인 스트레칭이 필수입니다. 수술별 회복 일정은{" "}
+              <Link href="/tools/rehab-timeline/" className="font-bold text-orange-600 hover:underline">
+                무릎·어깨 수술 후 재활 주차 계산기
+              </Link>
+              에서 확인하실 수 있습니다.
+            </p>
+          </div>
+        </div>
+        <div className="rounded-2xl border border-amber-200/70 bg-amber-50/50 p-4 text-xs text-amber-900 leading-relaxed flex items-start gap-2.5">
+          <ShieldAlert className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+          <p>
+            <strong>의학적 면책 고지:</strong> 어깨 이야기의 모든 정보는 일반 환자 교육 자료이며, 정형외과 전문의의 대면 진찰과 초음파·MRI 검사를 대신할 수 없습니다. 야간통으로 수면이 어렵거나, 팔에 힘이 빠져 스스로 들 수 없거나, 외상 후 변형이 보이면 즉시 의료기관을 방문하세요.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }

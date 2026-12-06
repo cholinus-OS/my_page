@@ -67,11 +67,11 @@ export default function Chatbot() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-white shadow-lg ring-2 ring-teal-500/40 transition-all duration-300 hover:scale-105 active:scale-95 ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+        className={`fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-white shadow-lg ring-2 ring-teal-500/40 transition-all duration-300 hover:scale-105 active:scale-95 print:hidden ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
         aria-label="사이트 안내 도우미 열기"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/chatbot-character.png" alt="안내 도우미 아이콘" className="h-10 w-10 rounded-full object-cover" />
+        <img src="/chatbot-character.png" alt="안내 도우미 아이콘" className="h-8 w-8 sm:h-10 sm:w-10 rounded-full object-cover" />
       </button>
 
       {isOpen && (

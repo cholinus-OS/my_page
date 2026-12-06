@@ -28,44 +28,54 @@ export default function CookieBanner() {
     setIsVisible(false);
   };
 
+  const handleReject = () => {
+    localStorage.setItem("cookieConsent", "essential_only");
+    setIsVisible(false);
+  };
+
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 p-4 sm:p-6 pb-20 sm:pb-6 pointer-events-none">
-      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white/95 p-4 sm:p-6 shadow-2xl backdrop-blur-md pointer-events-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="flex items-start gap-4">
-          <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-600">
-            <Cookie className="h-5 w-5" />
+    <div className="fixed bottom-0 left-0 right-0 z-50 p-3 sm:p-5 pb-20 sm:pb-5 pointer-events-none print:hidden">
+      <div className="mx-auto max-w-5xl rounded-2xl border border-slate-200 bg-white/95 p-3.5 sm:p-5 shadow-2xl backdrop-blur-md pointer-events-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div className="flex items-start gap-3">
+          <div className="hidden sm:flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal-100 text-teal-600">
+            <Cookie className="h-4 w-4" />
           </div>
           <div>
-            <h4 className="font-bold text-slate-800 text-sm flex items-center gap-2">
-              <Cookie className="h-4 w-4 text-teal-600 sm:hidden" />
+            <h4 className="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1.5">
+              <Cookie className="h-3.5 w-3.5 text-teal-600 sm:hidden" />
               쿠키 수집 및 개인정보 보호 안내
             </h4>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500">
-              본 웹사이트는 사용자 경험을 향상시키고 트래픽을 분석하며 개인화된 콘텐츠 및 광고를 제공하기 위해 쿠키를 사용합니다. 
-              사이트를 계속 이용하시면 쿠키 사용에 동의하시는 것으로 간주됩니다. 자세한 내용은{" "}
+            <p className="mt-1 text-[11px] sm:text-xs leading-relaxed text-slate-500">
+              본 사이트는 방문 통계 분석과 맞춤형 광고 제공을 위해 쿠키를 사용합니다. 원하지 않으시면 필수 쿠키만 허용할 수 있으며, 자세한 거부 방법은{" "}
               <Link href="/privacy/" className="text-teal-600 underline hover:text-teal-800">
                 개인정보처리방침
               </Link>
-              을 확인해 주세요.
+              에서 확인하실 수 있습니다.
             </p>
           </div>
         </div>
         
-        <div className="flex shrink-0 items-center gap-3 w-full sm:w-auto">
+        <div className="flex shrink-0 items-center gap-2 w-full sm:w-auto">
+          <button
+            onClick={handleReject}
+            className="flex-1 sm:flex-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-600 transition-all hover:bg-slate-100"
+          >
+            필수 쿠키만 허용
+          </button>
           <button
             onClick={handleAccept}
-            className="flex-1 sm:flex-none rounded-xl bg-teal-600 px-5 py-2.5 text-xs font-bold text-white transition-all hover:bg-teal-700 shadow-md shadow-teal-600/20"
+            className="flex-1 sm:flex-none rounded-xl bg-teal-600 px-4 py-2 text-xs font-bold text-white transition-all hover:bg-teal-700 shadow-sm shadow-teal-600/20"
           >
-            동의합니다
+            모두 동의
           </button>
           <button
             onClick={handleDismiss}
-            className="rounded-full p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
+            className="rounded-full p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition"
             aria-label="닫기"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
       </div>
