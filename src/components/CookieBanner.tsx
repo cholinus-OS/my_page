@@ -4,32 +4,52 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Cookie, X } from "lucide-react";
 
+interface WindowWithGtag extends Window {
+  gtag?: (...args: unknown[]) => void;
+}
+
+function updateGoogleConsent(granted: boolean) {
+  if (typeof window === "undefined") return;
+  const status = granted ? "granted" : "denied";
+  const win = window as WindowWithGtag;
+  if (typeof win.gtag === "function") {
+    win.gtag("consent", "update", {
+      ad_storage: status,
+      ad_user_data: status,
+      ad_personalization: status,
+      analytics_storage: status,
+    });
+  }
+}
+
 export default function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     // Check if the user has already consented
-    const hasConsented = localStorage.getItem("cookieConsent");
-    if (!hasConsented) {
+    const saved = localStorage.getItem("cookieConsent");
+    if (!saved) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsVisible(true);
+    } else if (saved === "essential_only") {
+      updateGoogleConsent(false);
     }
   }, []);
 
   const handleAccept = () => {
     localStorage.setItem("cookieConsent", "true");
+    updateGoogleConsent(true);
     setIsVisible(false);
   };
 
   const handleDismiss = () => {
-    // If they just dismiss without accepting, we can also hide it temporarily or permanently.
-    // Let's store a dismissed state so it doesn't annoy them constantly.
     localStorage.setItem("cookieConsent", "dismissed");
     setIsVisible(false);
   };
 
   const handleReject = () => {
     localStorage.setItem("cookieConsent", "essential_only");
+    updateGoogleConsent(false);
     setIsVisible(false);
   };
 

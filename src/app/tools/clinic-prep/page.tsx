@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronRight, ClipboardCheck } from "lucide-react";
+import { ChevronRight, ClipboardCheck, ShieldAlert } from "lucide-react";
 import ClinicPrepBuilder from "@/components/ClinicPrepBuilder";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ShareButtons from "@/components/ShareButtons";
@@ -190,6 +190,16 @@ export default function ClinicPrepPage() {
             </div>
           </div>
         </section>
+
+        <div className="mt-8 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+          <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+          <div>
+            <p className="font-bold mb-1">의학적 면책 고지 (대면 진료 대체 불가)</p>
+            <p>
+              본 진료실 준비 1장 요약표는 외래 상담 시 증상과 복용약을 빠짐없이 정리하도록 돕는 보조 도구이며, 정형외과 전문의의 대면 진찰·영상 검사·의학적 진단을 대신할 수 없습니다. 입력된 정보는 서버에 저장되지 않으며, 붉은 경고 신호(발열·극심한 부종·신경 마비·외상 후 보행 불가)가 있을 경우 즉시 의료기관을 방문하시기 바랍니다.
+            </p>
+          </div>
+        </div>
 
         <div className="mt-8 flex justify-center border-t border-slate-100 pt-8">
           <ShareButtons

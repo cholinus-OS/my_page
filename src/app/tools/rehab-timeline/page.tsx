@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ChevronRight, CalendarClock } from "lucide-react";
+import { ChevronRight, CalendarClock, ShieldAlert } from "lucide-react";
 import RehabTimelineCalculator from "@/components/RehabTimelineCalculator";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ShareButtons from "@/components/ShareButtons";
@@ -247,6 +247,16 @@ export default function RehabTimelinePage() {
           진료실 준비 1장 요약표
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+      </div>
+
+      <div className="mt-8 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
+        <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />
+        <div>
+          <p className="font-bold mb-1">의학적 면책 고지 (주치의 처방 우선)</p>
+          <p>
+            본 재활 주차 계산기와 수술별 회복 기준표는 일반적인 정형외과 재활 프로토콜을 바탕으로 작성된 교육·참고 자료이며, 수술 집도의의 대면 진찰과 개별 재활 처방을 대신할 수 없습니다. 동반 손상이나 개인 회복 속도에 따라 보조기 기간·체중 부하 시점이 달라지므로 반드시 담당 주치의 지침을 최우선으로 따르시기 바랍니다.
+          </p>
+        </div>
       </div>
 
       {/* 공유 버튼 및 주간 뉴스레터 구독 전환 */}
