@@ -34,6 +34,8 @@ export interface BookItem {
   exerciseSteps: string[];
   recommendedFor: string[];
   disclaimer: string;
+  storyPostSlug?: string;
+  storyPostTitle?: string;
   stores: BookStoreLink[];
   keywords: string[];
 }

@@ -368,6 +368,33 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           </div>
         </section>
 
+        {/* 저자의 집필 이야기 브리핑 연결 (있는 경우) */}
+        {book.storyPostSlug && (
+          <section className="rounded-3xl border border-amber-200/80 bg-gradient-to-r from-amber-50/70 via-white to-white p-6 sm:p-8 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span className="inline-flex items-center rounded-full bg-amber-100 border border-amber-200 px-2.5 py-0.5 text-xs font-bold text-amber-900">
+                  센터장 브리핑 · 집필 이야기
+                </span>
+                <h2 className="mt-2 text-lg font-extrabold text-slate-900">
+                  이 책을 쓰게 된 20년 전 헬스장의 기억
+                </h2>
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {book.storyPostTitle ??
+                    "진료실 밖 재활 50%의 의미와 이 책의 집필 계기를 브리핑으로 먼저 읽어보세요."}
+                </p>
+              </div>
+              <Link
+                href={`/blog/${book.storyPostSlug}/`}
+                className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 px-5 py-3 text-sm font-bold text-white transition"
+              >
+                <span>집필 브리핑 읽기</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+        )}
+
         {/* 함께 쓰면 좋은 바른관절 무료 도구 */}
         <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900 mb-4">
