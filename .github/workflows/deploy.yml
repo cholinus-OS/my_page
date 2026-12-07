@@ -41,6 +41,9 @@ jobs:
         env:
           NEXT_PUBLIC_PEXELS_API_KEY: ${{ secrets.NEXT_PUBLIC_PEXELS_API_KEY }}
 
+      - name: 5.5. AdSense & Content Quality Gate (Fail-Closed)
+        run: npm run gate:out
+
       - name: 6. Deploy to Cloudflare Pages
         run: npx wrangler pages deploy out --project-name=cholinus-exerciseismedicine
         env:

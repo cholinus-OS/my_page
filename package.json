@@ -7,7 +7,9 @@
     "prebuild": "node scripts/build-search-index.js && node scripts/build-rss.js",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "gate": "node scripts/adsense-gate.js",
+    "gate:out": "node scripts/adsense-gate.js --with-out"
   },
   "dependencies": {
     "@google/generative-ai": "^0.21.0",

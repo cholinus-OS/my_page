@@ -102,12 +102,40 @@ function matchBodyPartText(text) {
   if (/무릎|십자인대|연골판|슬개|반월상|러너스|오스굿|슬관절|knee/.test(text)) return "무릎";
   if (/발목|아킬레스|족저|발바닥|뒤꿈치|평발|무지외반|종아리|ankle|foot/.test(text)) return "발목";
   if (/어깨|회전근개|오십견|라운드숄더|견갑|익상|충돌증후군|견관절|shoulder/.test(text)) return "어깨";
+  if (/손목|수근관|방아쇠|tfcc|손가락|건초염|터널증후군|wrist|finger/.test(text)) return "손목";
   if (/목|경추|거북목|일자목|텍스트\s*넥|두통|neck|cervical/.test(text)) return "목";
   if (/팔꿈치|엘보|상과염|elbow/.test(text)) return "팔꿈치";
-  if (/손목|수근관|방아쇠|tfcc|손가락|건초염|터널증후군|wrist|finger/.test(text)) return "손목";
   if (/고관절|서혜부|둔근|엉덩이|사타구니|이상근|내전근|햄스트링|허벅지|hip/.test(text)) return "고관절";
   if (/허리|요추|골반|척추|허리디스크|협착|측만증|코어|요통|spine|lumbar/.test(text)) return "허리";
   return null;
+}
+
+function sanitizeAndMeasureDraft(rawContent, todayStr) {
+  let content = rawContent;
+  // 날짜는 항상 실행일(todayStr)로 강제 고정 (미래 날짜 방지)
+  content = content.replace(/^date:\s*.*$/m, `date: "${todayStr}"`);
+  // 물결표(~) 및 과장/AI 상투어 자동 정제
+  content = content
+    .replace(/(\d+)\s*~\s*(\d+)/g, "$1-$2")
+    .replace(/사랑하는\s*(환자|독자)\s*여러분,?\s*/g, "")
+    .replace(/부작용\s*없는/g, "부담이 적은")
+    .replace(/부작용\s*없이/g, "무리 없이")
+    .replace(/완벽하게/g, "충분히")
+    .replace(/완벽한/g, "안정적인")
+    .replace(/완벽히/g, "충분히");
+  // ** 바로 안쪽 따옴표/태그 + 바깥 조사 노출 위험 패턴을 <strong>으로 안전 변환
+  content = content.replace(/\*\*(['"<][^*\n]+)\*\*(?=[가-힣])/g, "<strong>$1</strong>");
+
+  const parsed = matter(content);
+  const body = parsed.content || "";
+  const plain = body
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#*>|`_\-:]/g, " ");
+  const nonSpaceChars = plain.replace(/\s+/g, "").length;
+  const totalChars = body.trim().length;
+  return { content, nonSpaceChars, totalChars };
 }
 
 function detectBodyPart(title, summary, tags) {
@@ -402,11 +430,16 @@ thumbnail: "/images/thumbnails/thumb_exercise.jpg"
 `;
 
     let success = false;
-    for (let pass = 1; pass <= 2 && !success; pass++) {
+    let lengthFeedback = "";
+    for (let pass = 1; pass <= 3 && !success; pass++) {
       if (pass > 1) {
-        console.log(`\n🔄 Chapter ${chapter.number} 재시도 (2차 패스)... 8초 대기 중`);
+        console.log(`\n🔄 Chapter ${chapter.number} 재시도 (${pass}차 패스)... 8초 대기 중`);
         await new Promise(r => setTimeout(r, 8000));
       }
+
+      const activePrompt = lengthFeedback
+        ? `${prompt}\n\n# [⚠️ 직전 응답 보강 지시 (필수)]\n${lengthFeedback}`
+        : prompt;
 
       for (const modelName of candidateModels) {
         console.log(`- API 호출 시도 (${modelName})...`);
@@ -417,7 +450,7 @@ thumbnail: "/images/thumbnails/thumb_exercise.jpg"
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
+              contents: [{ parts: [{ text: activePrompt }] }]
             })
           });
 
@@ -508,9 +541,18 @@ thumbnail: "/images/thumbnails/thumb_exercise.jpg"
                 }
               }
 
+              // 9. 자동 정제 + 최소 글자 수(공백 제외 1,800자) 검증 게이트
+              const checked = sanitizeAndMeasureDraft(content, todayStr);
+              content = checked.content;
+              if (checked.nonSpaceChars < 1800) {
+                console.warn(`⚠️ 분량 미달 감지 (${modelName}): 공백 제외 ${checked.nonSpaceChars}자 (최소 1,800자 필요). 보강 재요청을 준비합니다.`);
+                lengthFeedback = `직전 원고의 본문 분량이 공백 제외 ${checked.nonSpaceChars}자로 기준(공백 포함 2,800-3,500자, 공백 제외 1,800자 이상)에 미달했습니다. 해부학적 원인, 3단계 운동(준비·동작·횟수·흔한 실수·중단 기준), 비교표, 진료실 질문과 면책 조항을 빠짐없이 채워 공백 포함 약 3,000자 분량으로 다시 작성하십시오.`;
+                continue;
+              }
+
               const filePath = path.join(postsDir, filename);
               fs.writeFileSync(filePath, content, "utf8");
-              console.log(`✅ 작성 완료: ${filename}`);
+              console.log(`✅ 작성 완료: ${filename} (공백 제외 ${checked.nonSpaceChars}자 / 전체 ${checked.totalChars}자)`);
 
               const savedTitleMatch = content.match(/^title:\s*"?(.*?)"?$/m);
               if (savedTitleMatch) {
