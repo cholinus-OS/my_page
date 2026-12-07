@@ -1,0 +1,354 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import {
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  Sparkles,
+  AlertCircle,
+  Bookmark,
+} from "lucide-react";
+import { getAllBooks, getPrimaryStore } from "@/lib/books";
+import BookStoreButton from "@/components/BookStoreButton";
+import { DOCTOR_PERSON_SCHEMA, SITE_URL } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "센터장 저서 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  description:
+    "정형외과 전문의 조형준 센터장이 직접 집필한 관절·척추 재활 도서와 전자책(eBook)을 한곳에서 확인하고 교보문고에서 바로 만나보세요.",
+  alternates: {
+    canonical: `${SITE_URL}/books/`,
+  },
+  openGraph: {
+    title: "센터장 저서 | 바른관절 헬프센터",
+    description:
+      "정형외과 전문의 조형준 센터장이 직접 쓴 재활 처방전과 출간 도서 서재입니다.",
+    url: `${SITE_URL}/books/`,
+    type: "website",
+    locale: "ko_KR",
+    images: [
+      {
+        url: `${SITE_URL}/images/books/real-rehab-prescription.jpg`,
+        alt: "정형외과 의사의 진짜 재활 처방전 전자책 목업 표지",
+      },
+    ],
+  },
+};
+
+export default function BooksPage() {
+  const books = getAllBooks();
+  const featuredBook = books[0];
+  const otherBooks = books.slice(1);
+  const featuredPrimaryStore = featuredBook
+    ? getPrimaryStore(featuredBook)
+    : undefined;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "센터장 저서 | 바른관절 헬프센터",
+    url: `${SITE_URL}/books/`,
+    description:
+      "정형외과 전문의 조형준 센터장이 직접 집필한 재활 의학 도서 목록입니다.",
+    author: DOCTOR_PERSON_SCHEMA,
+    mainEntity: {
+      "@type": "ItemList",
+      itemListElement: books.map((book, index) => {
+        const primaryStore = getPrimaryStore(book);
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Book",
+            name: book.title,
+            alternateName: book.subtitle,
+            author: DOCTOR_PERSON_SCHEMA,
+            bookFormat: "https://schema.org/EBook",
+            inLanguage: "ko",
+            image: `${SITE_URL}${book.coverImage}`,
+            url: `${SITE_URL}/books/${book.slug}/`,
+            ...(primaryStore
+              ? {
+                  offers: {
+                    "@type": "Offer",
+                    url: primaryStore.url,
+                    availability: "https://schema.org/InStock",
+                  },
+                }
+              : {}),
+          },
+        };
+      }),
+    },
+  };
+
+  return (
+    <div className="bg-slate-50 min-h-screen pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* 상단 히어로 헤더 */}
+      <section className="border-b border-slate-200 bg-gradient-to-b from-amber-50/70 via-white to-white py-14 sm:py-16">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-200 px-3.5 py-1 text-xs font-bold text-amber-800">
+            <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+            조형준 센터장 공식 저서 서재
+          </span>
+          <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+            진료실 밖에서 내 관절을 지키는{" "}
+            <span className="text-teal-600">센터장 저서</span>
+          </h1>
+          <p className="mx-auto mt-4 max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
+            바른관절 헬프센터 조형준 정형외과 전문의가 직접 집필한 출간 도서를 한곳에 모았습니다.
+            자체 판매 없이 공식 서점(교보문고) 링크로 안전하게 연결됩니다.
+          </p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 mt-10 space-y-12">
+        {/* 대표 최신 출간작 스포트라이트 */}
+        {featuredBook && (
+          <section aria-labelledby="featured-book-heading">
+            <div className="mb-4 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-amber-500 px-3 py-1 text-xs font-extrabold text-slate-950">
+                  <Sparkles className="h-3 w-3" aria-hidden="true" />
+                  최신 출간 · 제{featuredBook.seriesNumber}권
+                </span>
+                <span className="text-xs font-semibold text-slate-500">
+                  {featuredBook.format}
+                </span>
+              </div>
+              <span className="text-xs text-slate-400">
+                출간일 {featuredBook.publishedDate.replace(/-/g, ".")}
+              </span>
+            </div>
+
+            <article className="overflow-hidden rounded-3xl border border-amber-200/80 bg-white shadow-md">
+              <div className="grid md:grid-cols-12 items-stretch">
+                {/* 왼쪽 목업 이미지 */}
+                <div className="md:col-span-5 bg-slate-100 relative overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={featuredBook.coverImage}
+                    alt={featuredBook.coverAlt}
+                    className="h-full w-full object-cover min-h-[300px] sm:min-h-[380px]"
+                  />
+                  <div className="absolute top-4 left-4">
+                    <span className="inline-flex items-center rounded-full bg-slate-900/80 backdrop-blur-sm px-3 py-1 text-xs font-bold text-amber-300">
+                      {featuredBook.tagline}
+                    </span>
+                  </div>
+                </div>
+
+                {/* 오른쪽 상세 안내 */}
+                <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between">
+                  <div>
+                    <p className="text-sm font-bold text-teal-700">
+                      &ldquo;{featuredBook.hookQuestion}&rdquo;
+                    </p>
+                    <h2
+                      id="featured-book-heading"
+                      className="mt-2 text-2xl sm:text-3xl font-black tracking-tight text-slate-900 leading-snug"
+                    >
+                      <Link
+                        href={`/books/${featuredBook.slug}/`}
+                        className="hover:text-teal-700 transition"
+                      >
+                        {featuredBook.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-1.5 text-base font-bold text-slate-600">
+                      {featuredBook.subtitle}
+                    </p>
+                    <p className="mt-1 text-xs text-slate-500">
+                      {featuredBook.author} 지음 ({featuredBook.authorRole})
+                    </p>
+
+                    <p className="mt-5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                      {featuredBook.shortSummary}
+                    </p>
+
+                    {/* 부위별 운동 사전 태그 */}
+                    <div className="mt-5">
+                      <p className="text-xs font-bold text-slate-700 mb-2">
+                        7장 부위별 셀프 재활 운동 사전 수록 부위
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {featuredBook.bodyParts.map((part) => (
+                          <span
+                            key={part}
+                            className="rounded-full bg-teal-50 border border-teal-200/70 px-2.5 py-0.5 text-xs font-semibold text-teal-700"
+                          >
+                            {part}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* 추천 독자 */}
+                    <div className="mt-6 rounded-2xl bg-slate-50 border border-slate-100 p-4 sm:p-5">
+                      <p className="text-xs font-bold text-slate-800 mb-2.5">
+                        이런 분들께 권합니다
+                      </p>
+                      <ul className="space-y-1.5">
+                        {featuredBook.recommendedFor.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-xs sm:text-sm text-slate-600"
+                          >
+                            <CheckCircle2
+                              className="h-4 w-4 text-teal-600 shrink-0 mt-0.5"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* 하단 액션 버튼 */}
+                  <div className="mt-7 pt-5 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+                    {featuredPrimaryStore && (
+                      <BookStoreButton
+                        url={featuredPrimaryStore.url}
+                        storeName={featuredPrimaryStore.name}
+                        formatLabel={featuredPrimaryStore.formatLabel}
+                        bookSlug={featuredBook.slug}
+                        bookTitle={featuredBook.title}
+                        placement="books_list"
+                        variant="primary"
+                        className="flex-1"
+                      />
+                    )}
+                    <Link
+                      href={`/books/${featuredBook.slug}/`}
+                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 px-5 py-3 text-sm font-bold text-slate-700 transition"
+                    >
+                      <span>책 구성 자세히 보기</span>
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </section>
+        )}
+
+        {/* 2권 이상 출간 시 자동으로 채워지는 서재 목록 */}
+        {otherBooks.length > 0 && (
+          <section aria-labelledby="all-books-heading">
+            <h2
+              id="all-books-heading"
+              className="text-xl font-bold text-slate-900 mb-5"
+            >
+              전체 출간 도서
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {otherBooks.map((book) => {
+                const primaryStore = getPrimaryStore(book);
+                return (
+                  <article
+                    key={book.slug}
+                    className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-md transition"
+                  >
+                    <Link
+                      href={`/books/${book.slug}/`}
+                      className="aspect-[4/3] w-full overflow-hidden bg-slate-100 block"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={book.coverImage}
+                        alt={book.coverAlt}
+                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                        loading="lazy"
+                      />
+                    </Link>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <span className="inline-flex items-center rounded-full bg-amber-50 border border-amber-200 px-2.5 py-0.5 text-[11px] font-bold text-amber-800">
+                          제{book.seriesNumber}권 · {book.format}
+                        </span>
+                        <h3 className="mt-2.5 text-lg font-extrabold text-slate-900">
+                          <Link
+                            href={`/books/${book.slug}/`}
+                            className="hover:text-teal-700 transition"
+                          >
+                            {book.title}
+                          </Link>
+                        </h3>
+                        <p className="mt-1 text-xs font-semibold text-slate-500">
+                          {book.subtitle}
+                        </p>
+                        <p className="mt-2.5 text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                          {book.shortSummary}
+                        </p>
+                      </div>
+                      <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <Link
+                          href={`/books/${book.slug}/`}
+                          className="text-xs font-bold text-teal-700 hover:underline inline-flex items-center gap-0.5"
+                        >
+                          자세히 보기
+                          <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </Link>
+                        {primaryStore && (
+                          <BookStoreButton
+                            url={primaryStore.url}
+                            storeName={primaryStore.name}
+                            bookSlug={book.slug}
+                            bookTitle={book.title}
+                            placement="books_list"
+                            variant="outline"
+                            label={`${primaryStore.name} 이동`}
+                            className="text-xs px-3 py-1.5"
+                          />
+                        )}
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
+        )}
+
+        {/* 향후 저서 시리즈 예고 카드 */}
+        <section className="rounded-3xl border border-dashed border-slate-300 bg-white/80 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="flex items-start gap-4">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-50 border border-teal-200 text-teal-700">
+              <Bookmark className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div>
+              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
+                센터장의 다음 저서 시리즈가 계속 이어집니다
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                진료실에서 환자분들이 가장 자주 묻는 관절·척추 재활 주제를 책으로 한 권씩 정리해 이 서재에 업데이트할 예정입니다.
+              </p>
+            </div>
+          </div>
+          <Link
+            href="/about/"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
+          >
+            저자 프로필 보기
+            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </section>
+
+        {/* 의료 면책 안내 */}
+        <div className="flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-slate-100/80 px-4 py-3.5 text-xs text-slate-600">
+          <AlertCircle className="h-4 w-4 text-slate-500 shrink-0 mt-0.5" aria-hidden="true" />
+          <p>
+            {featuredBook?.disclaimer ??
+              "본 서재에 소개된 도서는 전문 의료인의 진료를 대신하지 않습니다. 증상이 지속되면 먼저 진단을 받으세요."}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

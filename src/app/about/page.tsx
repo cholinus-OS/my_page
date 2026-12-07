@@ -128,6 +128,12 @@ export default function AboutPage() {
                   <li><a href="https://www.koa.or.kr" target="_blank" rel="noopener noreferrer" className="hover:text-teal-600 hover:underline">대한정형외과학회(KOA)</a> 정회원</li>
                   <li><a href="https://www.sportsmed.or.kr" target="_blank" rel="noopener noreferrer" className="hover:text-teal-600 hover:underline">대한정형외과 스포츠의학회</a> 정회원</li>
                   <li>대한슬관절학회 · 대한견주관절학회 · 대한관절경학회 · 대한고관절학회 정회원</li>
+                  <li>
+                    저서:{" "}
+                    <Link href="/books/real-rehab-prescription/" className="font-semibold text-teal-700 hover:underline">
+                      정형외과 의사의 진짜 재활 처방전 (교보문고 eBook)
+                    </Link>
+                  </li>
                 </ul>
               </div>
             </div>
@@ -208,6 +214,7 @@ export default function AboutPage() {
             <li><Link href="/diagnosis/" className="font-semibold text-teal-700 hover:underline">부위별 1분 스마트 자가진단</Link>: 9개 신체 부위별 증상 체크리스트 및 응급 경고 기준 안내</li>
             <li><Link href="/tools/rehab-timeline/" className="font-semibold text-teal-700 hover:underline">무릎·어깨 수술 후 재활 주차 계산기</Link>: 수술 9종의 경과 주차별 허용·금지 동작 자동 계산</li>
             <li><Link href="/tools/clinic-prep/" className="font-semibold text-teal-700 hover:underline">진료실 준비 1장 요약표</Link>: 외래 방문 전 통증·복용약·필수 질문 3가지를 1장으로 정리</li>
+            <li><Link href="/books/" className="font-semibold text-teal-700 hover:underline">센터장 저서 서재</Link>: 조형준 정형외과 전문의가 직접 집필한 출간 도서 및 교보문고 eBook 안내</li>
           </ul>
         </div>
 

@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { DIAGNOSIS_PARTS } from "@/lib/diagnosis";
+import { getAllBooks } from "@/lib/books";
 import { LATEST_MEDICAL_REVIEW_DATE, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -71,6 +72,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const bookUrls: MetadataRoute.Sitemap = getAllBooks().map((book) => ({
+    url: `${baseUrl}/books/${book.slug}/`,
+    lastModified: new Date(book.publishedDate),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
   return [
     {
       url: `${baseUrl}/`,
@@ -115,6 +123,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/books/`,
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/knee-story/`,
       lastModified: defaultReviewDate,
       changeFrequency: "weekly",
@@ -145,6 +159,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.3,
     },
     ...diagnosisUrls,
+    ...bookUrls,
     ...diseaseUrls,
     ...postUrls,
   ];

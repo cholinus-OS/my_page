@@ -49,10 +49,10 @@ export default function Header() {
             사용 설명서
           </Link>
           <Link
-            href="/disease/"
-            className="rounded-full bg-slate-100/80 border border-slate-200/80 px-3 py-1.5 text-xs lg:text-sm font-semibold text-slate-700 transition hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 whitespace-nowrap"
+            href="/books/"
+            className="rounded-full bg-amber-50 border border-amber-300 px-3 py-1.5 text-xs lg:text-sm font-bold text-amber-800 transition hover:bg-amber-500 hover:text-slate-950 hover:border-amber-500 whitespace-nowrap"
           >
-            질환 사전
+            센터장 저서
           </Link>
           <Link
             href="/blog/"
@@ -117,11 +117,11 @@ export default function Header() {
               사용 설명서
             </Link>
             <Link 
-              href="/disease/" 
+              href="/books/" 
               onClick={closeMenu}
-              className="flex items-center h-12 px-4 rounded-xl text-base font-semibold text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-700 transition"
+              className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-amber-900 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition"
             >
-              질환 사전
+              센터장 저서
             </Link>
             <Link 
               href="/blog/" 
