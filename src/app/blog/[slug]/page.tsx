@@ -541,6 +541,17 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           </div>
         )}
 
+        {/* 🩺 공통 의학적 면책 고지 (모든 게시글 YMYL 안전 기준 충족) */}
+        <aside
+          aria-label="의학적 면책 고지"
+          className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5 text-xs leading-relaxed text-slate-600"
+        >
+          <p className="font-bold text-slate-800 mb-1">의학적 면책 고지 (Medical Disclaimer)</p>
+          <p>
+            본 글은 정형외과 전문의가 최신 임상 근거와 학회 가이드라인을 바탕으로 정리한 일반 교육 정보이며, 의사의 대면 진단과 처방을 대신할 수 없습니다. 통증이나 저림, 관절 붓기가 지속되거나 악화되면 운동을 중단하고 가까운 정형외과 전문 의료기관에 내원하여 정확한 진단을 받으시기 바랍니다.
+          </p>
+        </aside>
+
         {/* 📚 공신력 있는 의학 학술 참고문헌 및 기관 출처 (E-E-A-T 강화) */}
         <MedicalReferences 
           title={post.title} 

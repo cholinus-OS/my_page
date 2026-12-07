@@ -43,7 +43,8 @@ export default function CookieBanner() {
   };
 
   const handleDismiss = () => {
-    localStorage.setItem("cookieConsent", "dismissed");
+    localStorage.setItem("cookieConsent", "essential_only");
+    updateGoogleConsent(false);
     setIsVisible(false);
   };
 

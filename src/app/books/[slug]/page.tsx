@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import { getAllBooks, getBookBySlug, getPrimaryStore } from "@/lib/books";
 import BookStoreButton from "@/components/BookStoreButton";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import MedicalReferences from "@/components/MedicalReferences";
 import { DOCTOR_PERSON_SCHEMA, SITE_URL } from "@/lib/seo";
 
 interface BookDetailPageProps {
@@ -311,6 +313,42 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           </div>
         </section>
 
+        {/* 핵심 의학 원리 미리보기 (통증 신호등 & 재활 3원칙 해설 보강) */}
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5">
+          <h2 className="text-xl font-bold text-slate-900">
+            책에서 강조하는 진료실 밖 재활 핵심 원리
+          </h2>
+          <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+            <p>
+              많은 환자가 수술이나 주사 치료를 마친 뒤 통증이 조금 줄어들면 곧바로 예전 스포츠 활동으로 돌아가거나, 반대로 아플까 봐 관절을 전혀 움직이지 않는 양극단에 놓입니다. 이 책은 회복 단계에 맞지 않는 조기 과부하와 과도한 장기 휴식 모두가 근력 저하와 만성 통증을 부르는 원인임을 임상 사례로 설명합니다.
+            </p>
+            <p>
+              특히 3장과 4장에서는 관절의 여력을 소비하는 경쟁적 스포츠(축구, 테니스, 장거리 산행)와 손상된 기능을 되살리는 의학적 재활 운동을 분명히 구분합니다. 운동 강도를 조절할 때는 주관적인 기분이 아니라 동작 중 통증 양상과 다음 날 아침의 붓기·뻣뻣함을 기준으로 삼는 통증 신호등 자가진단을 적용하도록 안내합니다.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-4">
+              <p className="text-xs font-extrabold text-emerald-800">초록 신호 · 유지 및 점진 진행</p>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                운동 중 가벼운 당김이나 뻐근함 정도이며, 휴식 후 수 시간 내 가라앉고 다음 날 아침 통증이 악화되지 않는 상태입니다. 현재 강도를 유지하며 천천히 횟수를 늘립니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4">
+              <p className="text-xs font-extrabold text-amber-900">노랑 신호 · 강도·범위 조절</p>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                동작 후 뻐근함이 다음 날까지 남거나 관절이 약간 묵직하게 느껴지는 상태입니다. 가동 범위와 저항을 한 단계 낮추고 휴식 간격을 늘려 관절의 적응 속도에 맞춥니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-rose-200/80 bg-rose-50/50 p-4">
+              <p className="text-xs font-extrabold text-rose-800">빨강 신호 · 즉시 중단 및 진료</p>
+              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                관절 안쪽의 날카로운 찌름, 잠김·꺾임, 눈에 띄는 붓기와 열감, 팔·다리로 뻗치는 신경 저림이 동반되면 자가 운동을 즉시 멈추고 정형외과 진료를 받아야 합니다.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* 이런 분들께 권합니다 */}
         <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
           <h2 className="text-xl font-bold text-slate-900 mb-4">
@@ -425,6 +463,14 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
             </Link>
           </div>
         </section>
+
+        {/* 전문의 검수 배지 및 학술 참고 기관 */}
+        <MedicalReviewBadge reviewedDate={book.publishedDate} showRedFlags />
+        <MedicalReferences
+          title={book.title}
+          category="센터장 저서"
+          tags={book.keywords}
+        />
 
         {/* 하단 구매 안내 및 면책 문구 */}
         {primaryStore && (

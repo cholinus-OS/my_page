@@ -34,7 +34,7 @@ export default function TermsOfServicePage() {
           이용약관
         </h1>
         <p className="mt-4 text-slate-500 text-sm leading-relaxed">
-          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 4일) <br />
+          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 7일) <br />
           바른관절 헬프센터(이하 &apos;본 사이트&apos;)를 이용해 주셔서 감사합니다. 본 약관은 본 사이트가 제공하는 모든 정보 및 서비스의 이용 조건과 규칙을 규정합니다.
         </p>
       </div>
@@ -78,8 +78,13 @@ export default function TermsOfServicePage() {
           본 약관의 해석 및 이용자와의 분쟁 발생 시에는 대한민국 법령을 준거법으로 하며, 소송이 제기될 경우 민사소송법상의 관할법원을 전속적 합의 관할 법원으로 합니다.
         </p>
 
+        <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">제 7 조 (약관의 변경 및 고지)</h2>
+        <p>
+          본 사이트는 관련 법령의 개정이나 서비스 운영 정책의 변경에 따라 본 약관을 수정할 수 있습니다. 약관이 변경되는 경우 시행일자 및 개정 사유를 본 페이지 상단에 명시하여 사전에 고지합니다.
+        </p>
+
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">부칙</h2>
-        <p>본 약관은 2026년 12월 4일부터 개정 적용됩니다.</p>
+        <p>본 약관은 2026년 12월 7일부터 개정 적용됩니다.</p>
       </div>
     </div>
   );

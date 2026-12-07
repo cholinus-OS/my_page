@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { getAllBooks, getPrimaryStore } from "@/lib/books";
 import BookStoreButton from "@/components/BookStoreButton";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
+import MedicalReferences from "@/components/MedicalReferences";
 import { DOCTOR_PERSON_SCHEMA, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -316,29 +318,70 @@ export default function BooksPage() {
           </section>
         )}
 
-        {/* 향후 저서 시리즈 예고 카드 */}
-        <section className="rounded-3xl border border-dashed border-slate-300 bg-white/80 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-teal-50 border border-teal-200 text-teal-700">
-              <Bookmark className="h-6 w-6" aria-hidden="true" />
+        {/* 전문의 집필 원칙 및 재활 독서 활용 가이드 (고유 의학 해설 보강) */}
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="flex items-start gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-teal-50 border border-teal-200 text-teal-700">
+              <Bookmark className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900">
-                센터장의 다음 저서 시리즈가 계속 이어집니다
+              <h2 className="text-lg sm:text-xl font-extrabold text-slate-900">
+                진료실 밖에서 재활 책을 안전하게 활용하는 3가지 원칙
               </h2>
-              <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
-                진료실에서 환자분들이 가장 자주 묻는 관절·척추 재활 주제를 책으로 한 권씩 정리해 이 서재에 업데이트할 예정입니다.
+              <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                바른관절 헬프센터의 저서는 단편적인 스트레칭 모음이 아니라, 정형외과 외래와 수술 현장에서 환자가 가장 자주 겪는 시행착오를 줄이기 위해 임상 가이드라인과 재활 의학 원리를 순서대로 정리한 환자 교육 자료입니다.
               </p>
             </div>
           </div>
-          <Link
-            href="/about/"
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
-          >
-            저자 프로필 보기
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-5">
+              <p className="text-xs font-bold text-teal-700">원칙 1 · 진단 우선</p>
+              <h3 className="mt-1 text-sm font-extrabold text-slate-900">통증의 원인을 먼저 구분합니다</h3>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                같은 어깨·무릎 통증이라도 급성 염증기, 수술 직후 보호기, 만성 근력 저하기에 따라 허용되는 동작이 완전히 다릅니다. 자가 운동을 시작하기 전 먼저 전문의 진료를 통해 현재 단계와 금지 동작을 확인하는 것이 안전합니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-5">
+              <p className="text-xs font-bold text-teal-700">원칙 2 · 통증 신호등 점검</p>
+              <h3 className="mt-1 text-sm font-extrabold text-slate-900">강도는 땀이 아니라 반응으로 정합니다</h3>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                운동 중 날카로운 찌름이나 관절 걸림이 나타나거나, 다음 날 아침까지 붓기와 통증이 남는다면 부하가 과했다는 신호입니다. 모든 동작을 낮은 강도에서 시작해 관절의 다음 날 반응을 보며 점진적으로 올리는 원칙을 안내합니다.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-100 bg-slate-50/80 p-5">
+              <p className="text-xs font-bold text-teal-700">원칙 3 · 부위별 1동작 집중</p>
+              <h3 className="mt-1 text-sm font-extrabold text-slate-900">불편한 부위만 골라 꾸준히 쌓습니다</h3>
+              <p className="mt-2 text-xs text-slate-600 leading-relaxed">
+                처음부터 여러 동작을 한꺼번에 따라 하면 자세가 무너지고 어느 동작이 통증을 유발했는지 알기 어렵습니다. 불편한 관절 1곳의 기초 동작부터 준비 자세, 호흡과 템포, 흔한 실수를 점검하며 일상 루틴으로 정착시키는 방식을 권합니다.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 text-xs sm:text-sm">
+            <p className="text-slate-600">
+              저자의 상세 학력, 학회 활동 및 콘텐츠 의학 감수 기준은 소개 페이지에서 확인하실 수 있습니다.
+            </p>
+            <Link
+              href="/about/"
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-slate-900 hover:bg-slate-800 px-4 py-2.5 text-xs sm:text-sm font-bold text-white transition"
+            >
+              저자 프로필 및 감수 원칙 보기
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </section>
+
+        {/* 전문의 검수 배지 및 학술 참고 기관 */}
+        <MedicalReviewBadge
+          reviewedDate={featuredBook?.publishedDate ?? "2026-12-07"}
+          showRedFlags={false}
+        />
+        <MedicalReferences
+          title="정형외과 의사의 진짜 재활 처방전"
+          category="센터장 저서"
+          tags={["관절재활", "근골격계", "수술후재활"]}
+        />
 
         {/* 의료 면책 안내 */}
         <div className="flex items-start gap-2.5 rounded-2xl border border-slate-200 bg-slate-100/80 px-4 py-3.5 text-xs text-slate-600">
