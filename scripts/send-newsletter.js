@@ -229,7 +229,18 @@ async function sendNewsletter() {
     }
   }
 
-  console.log(`🎉 전송 완료! (성공: ${successCount}건)`);
+  console.log(`🎉 전송 완료! (성공: ${successCount}건 / 전체: ${subscribers.length}명)`);
+
+  // GitHub Actions 텔레그램 알림용 발송 인원 요약 출력
+  if (process.env.GITHUB_OUTPUT) {
+    try {
+      const failCount = subscribers.length - successCount;
+      const summaryLine = failCount > 0
+        ? `총 ${subscribers.length}명 중 ${successCount}명 발송 성공 (${failCount}명 실패)`
+        : `총 ${subscribers.length}명 전원 발송 성공`;
+      fs.appendFileSync(process.env.GITHUB_OUTPUT, `send_summary=${summaryLine}\n`, "utf8");
+    } catch (e) {}
+  }
   
   if (successCount === 0 && subscribers.length > 0) {
     console.error("❌ 모든 이메일 발송이 실패했습니다.");
