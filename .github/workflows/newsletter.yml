@@ -32,14 +32,18 @@ jobs:
         run: npm ci
 
       - name: 4. Generate Newsletter
-        run: node scripts/generate-newsletter.js
+        run: |
+          set -o pipefail
+          node scripts/generate-newsletter.js 2>&1 | tee /tmp/ci_error.log
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FORCE_SEND: ${{ inputs.force_send }}
 
       - name: 5. Send Newsletter
         id: send
-        run: node scripts/send-newsletter.js
+        run: |
+          set -o pipefail
+          node scripts/send-newsletter.js 2>&1 | tee /tmp/ci_error.log
         env:
           EMAIL_USER: ${{ secrets.EMAIL_USER }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}

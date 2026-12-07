@@ -39,9 +39,28 @@ async function main() {
   const statusRaw = (process.env.NOTIFY_STATUS || process.argv[3] || "success").toLowerCase();
   const detail = process.env.NOTIFY_DETAIL || process.argv[4] || "";
   const linkUrl = process.env.NOTIFY_URL || process.argv[5] || "";
+  let errorSummary = (process.env.NOTIFY_ERROR || "").trim();
 
   const isSuccess = statusRaw === "success" || statusRaw === "ok";
   const badge = isSuccess ? "✅ [성공]" : "❌ [실패]";
+
+  if (!isSuccess && !errorSummary) {
+    const errLogPath = "/tmp/ci_error.log";
+    if (fs.existsSync(errLogPath)) {
+      try {
+        const rawLog = fs.readFileSync(errLogPath, "utf8").trim();
+        const tailLines = rawLog
+          .split("\n")
+          .map((l) => l.trim())
+          .filter(Boolean)
+          .slice(-5)
+          .join("\n");
+        if (tailLines) {
+          errorSummary = tailLines.slice(-350);
+        }
+      } catch {}
+    }
+  }
 
   const lines = [
     `[바른관절 헬프센터 자동화]`,
@@ -51,6 +70,12 @@ async function main() {
 
   if (detail) {
     lines.push(`내용: ${detail}`);
+  }
+  if (!isSuccess && errorSummary) {
+    lines.push(`원인 요약:\n${errorSummary}`);
+  }
+  if (!isSuccess && linkUrl) {
+    lines.push(`재실행: 아래 링크 → 우측 상단 'Re-run failed jobs' 클릭`);
   }
   if (linkUrl) {
     lines.push(`확인: ${linkUrl}`);

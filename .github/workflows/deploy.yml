@@ -36,16 +36,22 @@ jobs:
       #     GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       #     NEXT_PUBLIC_PEXELS_API_KEY: ${{ secrets.NEXT_PUBLIC_PEXELS_API_KEY }}
 
-      - name: 5. Build Project
-        run: npm run build
+      - name: 5. Build Project (with 1x retry on transient font/network error)
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee /tmp/ci_error.log || (echo "⚠️ 빌드 1차 실패, 10초 후 자동 재시도합니다..." && sleep 10 && npm run build 2>&1 | tee /tmp/ci_error.log)
         env:
           NEXT_PUBLIC_PEXELS_API_KEY: ${{ secrets.NEXT_PUBLIC_PEXELS_API_KEY }}
 
       - name: 5.5. AdSense & Content Quality Gate (Fail-Closed)
-        run: npm run gate:out
+        run: |
+          set -o pipefail
+          npm run gate:out 2>&1 | tee /tmp/ci_error.log
 
       - name: 6. Deploy to Cloudflare Pages
-        run: npx wrangler pages deploy out --project-name=cholinus-exerciseismedicine
+        run: |
+          set -o pipefail
+          npx wrangler pages deploy out --project-name=cholinus-exerciseismedicine 2>&1 | tee /tmp/ci_error.log
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
