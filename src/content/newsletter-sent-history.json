@@ -1,5 +1,25 @@
 {
-  "sentSlugs": [],
-  "lastManualChapters": [],
-  "history": []
+  "sentSlugs": [
+    "2026-12-07-briefing-real-rehab-prescription.md",
+    "2026-12-04-chapter4-smart-rehab-clinic-tools.md",
+    "2026-12-07-chapter1-guide.md"
+  ],
+  "lastManualChapters": [
+    "Chapter 4",
+    "Chapter 1"
+  ],
+  "history": [
+    {
+      "sentAt": "2026-12-08",
+      "main": "2026-12-07-briefing-real-rehab-prescription.md",
+      "manuals": [
+        "2026-12-04-chapter4-smart-rehab-clinic-tools.md",
+        "2026-12-07-chapter1-guide.md"
+      ],
+      "manualChapters": [
+        "Chapter 4",
+        "Chapter 1"
+      ]
+    }
+  ]
 }
