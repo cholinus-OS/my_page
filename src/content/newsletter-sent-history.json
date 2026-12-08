@@ -2,11 +2,14 @@
   "sentSlugs": [
     "2026-12-07-briefing-real-rehab-prescription.md",
     "2026-12-04-chapter4-smart-rehab-clinic-tools.md",
-    "2026-12-07-chapter1-guide.md"
+    "2026-12-07-chapter1-guide.md",
+    "2026-12-06-briefing-senior-bedrest-muscle-loss.md",
+    "2026-12-02-chapter4-knee-injection-guide.md",
+    "2026-12-07-chapter2-guide.md"
   ],
   "lastManualChapters": [
     "Chapter 4",
-    "Chapter 1"
+    "Chapter 2"
   ],
   "history": [
     {
@@ -19,6 +22,18 @@
       "manualChapters": [
         "Chapter 4",
         "Chapter 1"
+      ]
+    },
+    {
+      "sentAt": "2026-12-08",
+      "main": "2026-12-06-briefing-senior-bedrest-muscle-loss.md",
+      "manuals": [
+        "2026-12-02-chapter4-knee-injection-guide.md",
+        "2026-12-07-chapter2-guide.md"
+      ],
+      "manualChapters": [
+        "Chapter 4",
+        "Chapter 2"
       ]
     }
   ]
