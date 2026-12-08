@@ -70,10 +70,20 @@ thumbnail: "/images/thumbnails/wrist/wrist_01.jpg"
 
 ---
 
-### 운동 중단 기준과 함께 읽으면 좋은 가이드
+### 통증 위치별 주의 동작과 중단 기준
+
+손목 통증은 아픈 위치에 따라 피해야 할 동작이 다릅니다.
+- **엄지손가락 쪽 손목(드퀘르뱅 건초염 의심)**: 엄지를 손바닥 안으로 감싸 쥐고 손목을 아래로 꺾을 때 날카롭게 아프다면, 스마트폰 한 손 조작과 물수건 비틀기를 중단하고 엄지 포함 손목 보호대로 1-2주 안정을 취해야 합니다.
+- **새끼손가락 쪽 손목(TFCC 손상 의심)**: 바닥에 손바닥을 짚고 일어나거나 문고리를 돌릴 때 찌릿하면 손목 과신전 체중 지지를 피해야 합니다.
+- **손바닥·엄지·검지·중지 야간 저림(손목터널증후군 의심)**: 단순 스트레칭으로 버티지 말고 신경전도 검사와 전문의 평가를 권장합니다.
 
 스트레칭과 근력 운동은 시원하거나 가벼운 당김이 드는 범위까지만 진행해야 합니다. 동작 중 날카로운 찌릿함이 올라오거나, 운동 다음 날 손목이 붓고 열감이 심해진다면 즉시 중단하고 냉찜질 후 전문의 진료를 받으시기 바랍니다.
 
+**참고 문헌**
+- Ilyas AM, Ast M, Schaffer AA, Thoder J. De Quervain tenosynovitis of the wrist. *Journal of the American Academy of Orthopaedic Surgeons (JAAOS)*. 2007;15(12):757-764.
+- American Academy of Orthopaedic Surgeons (AAOS). *Wrist Sprains and Tendinitis Patient Care Guidelines*.
+
+### 함께 읽으면 좋은 가이드
 - 새끼손가락 쪽 손목이 꺾일 때 유독 찌릿하다면: [손목이 꺾일 때마다 찌릿! 삼각섬유연골(TFCC) 손상 막는 3단계 훈련](/blog/2026-11-30-chapter1-guide/)
 - 팔꿈치 바깥쪽 통증이 함께 이어진다면: [테니스 엘보, 주사 맞고 나은 줄 알았는데 왜 또 아플까요?](/blog/2026-11-21-tennis-elbow-eccentric-rehab/)
 - 병원 방문 전 증상과 복용약을 미리 정리하려면: [진료실 준비 1장 요약표 바로 만들기](/tools/clinic-prep/)

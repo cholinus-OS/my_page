@@ -7,7 +7,7 @@ tags: ["어깨재활", "외회전운동", "회전근개", "센터장브리핑", 
 thumbnail: "/images/thumbnails/shoulder/shoulder_03.jpg"
 ---
 
-어깨가 아파 병원에 가면 가장 먼저 배우는 튜빙 밴드 운동이 있습니다. 바로 팔꿈치를 옆구리에 붙이고 팔을 밖으로 돌리는 **'어깨 외회전(External Rotation)'** 훈련입니다. 하지만 진료실에서 이 동작을 시켜보면, 10명 중 9명은 속근육(회전근개)이 아닌 겉근육(어깨 뽕 근육)만 잔뜩 펌핑하는 잘못된 방식으로 운동을 하고 계십니다.
+어깨가 아파 병원에 가면 가장 먼저 배우는 튜빙 밴드 운동이 있습니다. 바로 팔꿈치를 옆구리에 붙이고 팔을 밖으로 돌리는 <strong>어깨 외회전(External Rotation)</strong> 훈련입니다. 하지만 진료실에서 이 동작을 시켜보면, 10명 중 9명은 속근육(회전근개)이 아닌 겉근육(어깨 뽕 근육)만 잔뜩 펌핑하는 잘못된 방식으로 운동을 하고 계십니다.
 
 외회전 운동은 제대로 하면 약이지만, 틀리게 하면 오히려 어깨를 갉아먹는 독이 됩니다.
 
@@ -51,9 +51,22 @@ thumbnail: "/images/thumbnails/shoulder/shoulder_03.jpg"
 
 ![어깨 외회전 재활 시 피해야 할 슬리퍼 스트레칭과 안전한 대체 동작](/images/posts/briefing-2026-08/briefing-2026-08-07.jpg)
 
-스트레칭을 하다가 어깨 앞쪽이 찌릿하거나 찝히는 느낌이 난다면 이미 뼈와 힘줄이 충돌하고 있다는 뜻이므로 당장 멈춰야 합니다. 대신, 서서 팔을 가슴 쪽으로 당겨 십자가 모양을 만드는 **'크로스 바디 스트레칭'**을 하시는 것이 관절 씹힘 없이 뒤쪽 근육을 늘리는 훨씬 안전한 대안입니다.
+스트레칭을 하다가 어깨 앞쪽이 찌릿하거나 찝히는 느낌이 난다면 이미 뼈와 힘줄이 충돌하고 있다는 뜻이므로 당장 멈춰야 합니다. 대신, 서서 팔을 가슴 쪽으로 당겨 십자가 모양을 만드는 <strong>크로스 바디 스트레칭</strong>을 하시는 것이 관절 씹힘 없이 뒤쪽 근육을 늘리는 훨씬 안전한 대안입니다.
 
-## 4. 센터장의 최종 요약
+---
+
+## 4. 재활 시기별 외회전 강도 조절과 즉시 중단 기준
+
+회전근개 봉합술이나 충돌 증후군 회복기에는 시기에 맞지 않는 과부하가 오히려 재파열과 힘줄염을 부릅니다.
+
+- **시기별 진행 기준**: 수술 후 6-8주에는 벽이나 문틀에 손등을 대고 움직임 없이 버티는 등척성 외회전부터 시작합니다. 8-12주에 노란색·빨간색 저강도 탄력 밴드(수건 30도 외전 세팅)로 넘어가며, 옆으로 누워 0.5-1kg 아령을 드는 동작은 통증 없이 일상 거상이 가능해진 12주 이후에 적용합니다.
+- **즉시 중단 신호**: 외회전 도중 어깨 앞쪽이 콕 찌르는 충돌 통증(VAS 4점 이상)이 생기거나, 운동 후 밤에 어깨가 욱신거려 잠을 설친다면 밴드 강도가 과한 것입니다. 팔 뒤쪽에서 손가락으로 뻗치는 저림이 동반되면 즉시 동작을 멈추고 전문의 평가를 받아야 합니다.
+
+### 참고 문헌 및 임상 근거
+- Reinold MM, Wilk KE, Fleisig GS, et al. Electromyographic analysis of the rotator cuff and deltoid musculature during common shoulder external rotation exercises. *Journal of Orthopaedic & Sports Physical Therapy*. 2004;34(7):385-394.
+- McClure P, Balaicuis J, Heiland D, et al. A randomized controlled comparison of stretching procedures for posterior shoulder tightness. *Journal of Orthopaedic & Sports Physical Therapy*. 2007;37(3):108-114.
+
+## 5. 센터장의 최종 요약
 
 외회전 훈련은 어깨 재활의 꽃이지만, 결코 호락호락하지 않습니다. 
 

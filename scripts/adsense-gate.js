@@ -37,6 +37,7 @@ const FORBIDDEN_PHRASES = [
   { label: "부풀린 표현(완벽)", regex: /완벽한|완벽하게|완벽히/g },
   { label: "부풀린 표현(부작용 없음)", regex: /부작용\s*없는|부작용\s*없이/g },
   { label: "과장 표현(기적/마법/특효)", regex: /기적처럼|마법처럼|특효약/g },
+  { label: "단정 표현(완치/100% 해결)", regex: /100%\s*해결|무조건\s*낫는|병원\s*안\s*가도/g },
 ];
 
 // 미변환 ** 노출 위험 패턴: ** 바로 안쪽에 따옴표/태그가 있고 바깥쪽에 한글 조사가 붙는 경우
@@ -78,6 +79,8 @@ function getValidRoutesSet() {
     "/manual/",
     "/privacy/",
     "/terms/",
+    "/disclaimer/",
+    "/contact/",
     "/tools/clinic-prep/",
     "/tools/rehab-timeline/",
   ]);

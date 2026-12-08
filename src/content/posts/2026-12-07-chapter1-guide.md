@@ -59,6 +59,17 @@ thumbnail: "/images/thumbnails/wrist/wrist_01.jpg"
 
 ---
 
+### 웨이트 복귀 단계 기준과 피해야 할 동작
+
+경미한 손목 염좌 후 헬스장에 복귀할 때는 통증이 사라졌다고 곧바로 이전 중량으로 돌아가지 않는 것이 핵심입니다.
+
+- **복귀 1-2주 차 대체 동작**: 맨바닥 푸시업이나 프론트 스쿼트처럼 손목이 90도 가까이 뒤로 꺾이는 동작은 금지합니다. 대신 푸시업 바나 육각 덤벨을 쥐어 손목을 일직선으로 세운 중립 그립을 사용하고, 바벨 프레스는 이전 중량의 50-60% 수준에서 통증 여부를 확인하며 시작합니다.
+- **즉시 중단 및 정밀 검사 신호**: 엄지 아래 움푹한 부위(해부학적 코담배갑)를 눌렀을 때 극심한 압통이 있으면 주상골 골절을 배제해야 하므로 X-ray 촬영이 필수입니다. 손등 부위가 붓고 누를 때마다 찌르는 통증이 48시간 이상 남으면 중량을 즉시 중단하고 진료를 받으시기 바랍니다.
+
+**참고 문헌**
+- Henn RF, Kang L, Tashjian RZ, Green A. Wrist and hand injuries in weightlifters and athletes. *Sports Medicine and Arthroscopy Review*. 2014;22(1):39-44.
+- American College of Sports Medicine (ACSM). *Progression Models in Resistance Training for Healthy Adults*. *Medicine & Science in Sports & Exercise*. 2009;41(3):687-708.
+
 ### 진료실 방문 전 확인 사항과 관련 가이드
 
 손목 통증이 반복될 때는 파스나 보호대에만 의존하지 말고, 운동 중 손목이 꺾이는 각도가 어느 시점인지, 새끼손가락 쪽과 엄지손가락 쪽 중 어디가 더 아픈지 메모해 오시면 초음파·X-ray 진단과 재활 방향을 잡는 데 도움이 됩니다.

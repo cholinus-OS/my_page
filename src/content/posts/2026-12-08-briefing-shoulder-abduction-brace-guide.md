@@ -83,7 +83,7 @@ thumbnail: "/images/thumbnails/shoulder/shoulder_04.jpg"
 | 잠자리 | 천장 보고 바로 눕기<br/>팔꿈치 아래 작은 수건·베개 | 수술한 어깨 위로 두고<br/>옆으로 누워 자기 |
 | 운전<br/>복귀 | 회전근개 봉합술 <span style="white-space: nowrap;">3개월</span> 후<br/>시트 당겨 <span style="white-space: nowrap;">6시</span> 방향 잡기 | 한 손 운전 조기 복귀<br/>후진 시 팔 뒤로 뻗기 |
 
-외전 보조기를 차고 보내는 <span style="white-space: nowrap;">4-6주</span>는 하루하루가 길고 불편한 시간입니다. 하지만 이 시기에 씻기와 옷 입기 순서를 지키고, 잠자리에서 팔꿈치를 잘 받쳐 두며, <span style="white-space: nowrap;">3개월</span> 운전 기준을 지키는 작은 습관이 결국 재파열 없는 완치로 이어집니다. 오늘 밤부터는 배 앞이 아닌 옆구리 사선 위치와 팔꿈치 아래 작은 수건 베개부터 점검해 보시길 바랍니다.
+외전 보조기를 차고 보내는 <span style="white-space: nowrap;">4-6주</span>는 하루하루가 길고 불편한 시간입니다. 하지만 이 시기에 씻기와 옷 입기 순서를 지키고, 잠자리에서 팔꿈치를 잘 받쳐 두며, <span style="white-space: nowrap;">3개월</span> 운전 기준을 지키는 작은 습관이 결국 재파열 없는 안전한 회복으로 이어집니다. 오늘 밤부터는 배 앞이 아닌 옆구리 사선 위치와 팔꿈치 아래 작은 수건 베개부터 점검해 보시길 바랍니다.
 
 ---
 

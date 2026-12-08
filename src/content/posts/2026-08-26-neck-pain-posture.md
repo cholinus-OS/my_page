@@ -85,7 +85,11 @@ thumbnail: /images/neck-pain-1.png
 오늘 알려드린 운동들은 헬스장에서 역기를 들듯 땀 흘리며 강하게 하는 것이 아닙니다. 
 일상 속에서 무리하지 않고 '자주, 부드럽게' 실천하는 것이 핵심입니다. 모니터를 눈높이까지 올리고, 틈날 때마다 기지개를 켜며 내 척추를 챙겨주세요. 
 
+### 목 자세 교정 중 즉시 중단 및 진료가 필요한 신호
+- 턱 당기기나 가슴 열기 도중 팔이나 손가락으로 전기가 통하는 듯한 저림(방사통)이 내려오면 경추 신경근 압박 가능성이 있으므로 스트레칭을 즉시 멈추고 정형외과 진료를 받아야 합니다.
+- 젓가락질이 서툴어지거나 걸을 때 다리가 휘청거리는 증상은 경추 척수증의 응급 신호이므로 자가 운동을 중단하고 즉시 병원을 방문해야 합니다.
+
+**참고 문헌**: Blanpied PR, Gross AR, Elliott JM, et al. Neck pain: revision 2017 clinical practice guidelines. *Journal of Orthopaedic & Sports Physical Therapy (JOSPT)*. 2017;47(7):A1-A83.
+
 ![모니터 눈높이 및 자세 리셋](/images/neck-pain-8.png)
 ![바른 자세 습관](/images/neck-pain-9.png)
-
-우리 몸 사용 설명서가 여러분의 든든한 뼈대 건강을 되찾는 첫걸음이 되기를 응원합니다! 감사합니다.

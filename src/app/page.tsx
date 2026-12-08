@@ -3,6 +3,7 @@ import diseasesData from "@/content/diseases/data.json";
 import NewsletterForm from "@/components/NewsletterForm";
 import SelfDiagnosis from "@/components/SelfDiagnosis";
 import BookStoreButton from "@/components/BookStoreButton";
+import AdSenseScript from "@/components/AdSenseScript";
 import { getSortedPostsData } from "@/lib/posts";
 import { getPublishedBooks, getPrimaryStore } from "@/lib/books";
 import type { Metadata } from "next";
@@ -34,6 +35,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col">
+      <AdSenseScript />
       {/* 1. 영웅(Hero) 섹션 */}
       <section 
         className="relative overflow-hidden py-20 text-white sm:py-28 bg-cover bg-center" 

@@ -58,6 +58,11 @@ thumbnail: "/images/rotator-cuff-surgery.jpg"
 ## 5. 레저·스포츠 복귀 기준
 - **일상·가벼운 유산소 (4개월 이후):** 관절 각도가 통증 없이 회복되면 평지 조깅, 가벼운 스트레칭, 낮은 강도의 헬스 기구 운동을 재개합니다.
 - **골프·테니스·수영 (4-6개월 이후):** 어프로치·퍼팅부터 시작해 풀스윙과 오버헤드 동작은 힘줄 유합과 근력 회복을 확인한 6개월 전후에 주치의와 상의해 복귀합니다.
+- **파열 크기별 재활 속도 차이:** 소·중파열(3cm 미만)은 보통 1-3주 차부터 수동 거상을 시작하지만, 대·광범위 파열(3cm 이상)이나 힘줄 질이 약한 경우 재파열을 막기 위해 초기 4-6주간 수동 거상까지도 엄격히 늦추는 지연 재활 프로토콜을 적용합니다. 따라서 반드시 집도의의 수술 소견 기준을 최우선으로 따라야 합니다.
+
+### 참고 문헌 및 임상 근거
+- Thigpen CA, Shaffer MA, Gaunt BW, et al. The American Society of Shoulder and Elbow Therapists' consensus statement on rehabilitation following arthroscopic rotator cuff repair. *Journal of Shoulder and Elbow Surgery*. 2016;25(4):521-535.
+- American Academy of Orthopaedic Surgeons (AAOS). *Management of Rotator Cuff Injuries Clinical Practice Guideline*.
 
 ---
 

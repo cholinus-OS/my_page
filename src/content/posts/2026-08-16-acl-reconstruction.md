@@ -83,6 +83,10 @@ thumbnail: "/images/acl-surgery-2.jpg"
 
 *(참고: 이식 인대 고정을 위해 삽입한 금속 핀이나 나사는 경과에 따라 수술 후 2-5년 사이 주치의 판단 하에 제거 여부를 결정합니다.)*
 
+### 참고 문헌 및 학회 지침
+- van Melick N, van Cingel RE, Brooijmans F, et al. Evidence-based clinical practice update: practice guidelines for anterior cruciate ligament rehabilitation based on a systematic review and multidisciplinary consensus. *British Journal of Sports Medicine*. 2016;50(24):1506-1515.
+- American Academy of Orthopaedic Surgeons (AAOS). *Management of Anterior Cruciate Ligament Injuries Clinical Practice Guideline*.
+
 ---
 
 ### 첨부: 병원 배포 재활 안내문 원본

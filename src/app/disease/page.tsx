@@ -41,8 +41,16 @@ export default function DiseaseDictionaryPage() {
             관절별 통증 사전 30종, 내 증상에 맞게 찾는 방법
           </h2>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            바른관절 헬프센터 질환 사전은 정형외과 외래에서 가장 빈번히 진단되는 30가지 근골격계 질환을 척추·상지·하지·전신 4개 대분류와 9개 세부 관절 부위로 정리했습니다.
+            바른관절 헬프센터 질환 사전은 정형외과 외래에서 가장 빈번히 진단되는 30가지 근골격계 질환을 척추, 상지, 하지, 전신 4개 대분류와 9개 세부 관절 부위로 정리했습니다.
             각 질환 페이지마다 해부학 일러스트, 발생 기전, 대표 증상 체크리스트, 비수술적 보존 치료 및 단계별 홈 재활 운동, 응급 경고 기준을 함께 제공합니다.
+          </p>
+          <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+            같은 부위가 아프더라도 근육과 힘줄의 염증인지, 인대·연골의 구조적 파열인지, 혹은 척추 신경 압박에 의한 방사통인지에 따라 권장되는 스트레칭과 금지 동작이 정반대로 달라집니다.
+            따라서 질환명을 미리 단정하기보다 상단 부위 필터로 의심되는 2-3개 질환의 증상 양상을 비교한 뒤, 외래 진료 시 필요한 질문은{" "}
+            <Link href="/tools/clinic-prep/" className="font-bold text-teal-700 hover:underline">
+              진료실 준비 1장 요약표
+            </Link>
+            에 정리해 방문하시는 것을 권장합니다.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 text-xs sm:text-sm text-slate-600">

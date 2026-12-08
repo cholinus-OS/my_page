@@ -57,7 +57,12 @@ thumbnail: "/images/tka-surgery-1.jpg"
 - **수중 보행 집중 (6주 이후):** 상처가 완전히 아문 6주 이후에는 물의 부력이 관절 충격을 줄여 주는 수영장·온수 풀 걷기가 보행 회복에 매우 효율적입니다.
 - **권장 생활 운동 (3개월 이후):** 평지 빠르게 걷기, 실내 고정식 자전거(안장을 높여 무릎 과굴곡 방지), 아쿠아로빅, 가벼운 하체 근력 운동이 적합합니다.
 - **인공관절 수명 보호 원칙 (6개월 이후):** 달리기·등산 하산길 뛰기·쪼그려 앉기·양반다리 반복처럼 치환물 마모를 앞당기는 고충격 동작은 피하고, 평지 걷기·수영·가벼운 골프 위주로 활동합니다.
+- **수면·생활 속 숨은 금기 동작:** 누워 쉴 때 편하다고 무릎 오금 바로 아래에 베개를 받쳐 두면 무릎이 굽은 채 굳는 굴곡 구축이 빠르게 진행됩니다. 다리를 올릴 때는 반드시 발목·발뒤꿈치 아래에 베개를 받쳐 무릎이 0도로 펴지게 유지해야 합니다. 또한 한 발을 디딘 채 상체만 비트는 회전 동작이나 단단한 바닥에 무릎 꿇기는 초기 치환물 주위 통증을 악화시킵니다.
 - **열감 조절:** 운동 후 무릎이 화끈거리면 15분 내외 냉찜질로 관절막 부종을 가라앉힙니다.
+
+### 참고 문헌 및 임상 지침
+- Jette DU, Hunter SJ, Burkett L, et al. Physical Therapist Management of Total Knee Arthroplasty. *Physical Therapy*. 2020;100(9):1603-1631.
+- American Academy of Orthopaedic Surgeons (AAOS). *Management of Osteoarthritis of the Knee (Non-Arthroplasty & Surgical Management) Clinical Practice Guidelines*.
 
 ---
 

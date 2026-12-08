@@ -158,6 +158,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.3,
     },
+    {
+      url: `${baseUrl}/disclaimer/`,
+      lastModified: defaultReviewDate,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/contact/`,
+      lastModified: defaultReviewDate,
+      changeFrequency: "monthly",
+      priority: 0.4,
+    },
     ...diagnosisUrls,
     ...bookUrls,
     ...diseaseUrls,

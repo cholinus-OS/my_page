@@ -100,6 +100,10 @@ export default function Chatbot() {
           </button>
         </div>
 
+        <div className="border-b border-amber-200 bg-amber-50 px-3.5 py-2 text-[11px] leading-snug text-amber-900">
+          안내 도우미의 답변은 일반 참고 정보이며 의학적 진단이나 처방을 대신하지 않습니다. 통증 악화, 감각 저하, 근력 약화 등 응급·경고 증상이 있으면 즉시 전문의 진료를 받으셔야 합니다.
+        </div>
+
         <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
           {messages.map((msg, idx) => (
             <div key={idx} className={`flex items-end gap-2 ${msg.sender === 'user' ? 'justify-end' : 'justify-start'}`}>

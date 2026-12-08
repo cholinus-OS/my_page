@@ -115,17 +115,19 @@ thumbnail: "/images/thumbnails/chapter3/chapter3_01.jpg"
 
 <br/>
 
-### **5. 주의사항: 이런 경우에는 운동 전 진료를 먼저 보세요**
+### **5. 고령자 근력 운동 시 금기 동작과 즉시 중단 기준**
 
-*   계단을 오르거나 일어설 때 다리에 힘이 푹 빠지고 휘청거림이 심할 때
-*   운동 중 흉통, 심한 어지럼증, 관절의 날카로운 통증이 느껴질 때
-*   최근 낙상이나 심한 [골다공증](/disease/osteoporosis/) 진단 이력이 있어 안전한 동작 지도가 필요할 때 (외래 방문 전 [진료실 준비 1장 요약표](/tools/clinic-prep/)에 복용약을 미리 정리해 가시면 정확합니다.)
+*   **숨 참기(발살바 조작) 금지**: 무게를 들며 숨을 꾹 참으면 순간 혈압이 급상승할 수 있습니다. 힘을 줄 때 입으로 "후" 내쉬고 내릴 때 들이마시는 호흡을 지킵니다.
+*   **척추 과굴곡·급회전 주의**: 골밀도가 낮은 어르신은 윗몸일으키기나 무거운 화분을 허리만 숙여 드는 동작이 흉요추 압박골절을 유발할 수 있으므로 반드시 무릎과 고관절을 함께 굽혀 척추를 중립으로 유지합니다.
+*   **즉시 중단 및 진료 필요 신호**: 계단을 오르거나 일어설 때 다리에 힘이 푹 빠지고 휘청거림이 심할 때, 운동 중 흉통·심한 어지럼증·관절의 날카로운 통증이 느껴질 때, 최근 낙상이나 심한 [골다공증](/disease/osteoporosis/) 진단 이력이 있을 때는 시작 전 주치의와 상의해야 합니다. (외래 방문 전 [진료실 준비 1장 요약표](/tools/clinic-prep/)에 복용약을 미리 정리해 가시면 정확합니다.)
 
 <br/>
 
 ### **참고 문헌 및 함께 읽으면 좋은 글**
 
 *   Fiatarone MA et al. *High-intensity strength training in nonagenarians. Effects on skeletal muscle.* JAMA. 1990;263(22):3029-3034. ([PubMed: 2342214](https://pubmed.ncbi.nlm.nih.gov/2342214/))
+*   Cruz-Jentoft AJ et al. *Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2).* Age and Ageing. 2019;48(1):16-31.
+*   Fragala MS et al. *Resistance Training for Older Adults: Position Statement From the National Strength and Conditioning Association.* J Strength Cond Res. 2019;33(8):2019-2052.
 *   [근감소증(Sarcopenia) 질환 정보 및 관리 가이드](/disease/sarcopenia/)
 *   [물 찬 무릎인데 운동하라고요? 관절발생 근육억제(AMI)와 0도 펴기의 비밀](/blog/2026-11-19-briefing-knee-ami-effusion/)
 *   [골다공증 약과 발치·임플란트 타이밍, 프롤리아 주사는 끊으면 안 됩니다](/blog/2026-11-19-chapter3-osteoporosis-dental-timing/)

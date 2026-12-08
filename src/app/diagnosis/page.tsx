@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { DIAGNOSIS_PARTS } from "@/lib/diagnosis";
+import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 import { Activity, ChevronRight, Stethoscope, ShieldAlert } from "lucide-react";
 
@@ -122,6 +123,7 @@ export default function DiagnosisIndexPage() {
 
       {/* 정적 전문의 자가진단 활용 가이드 (방문자 및 검색 엔진용 핵심 해설) */}
       <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
+        <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
         <div>
           <h2 className="text-xl font-extrabold text-slate-900">
             관절 통증 자가진단, 병원 가기 전 이렇게 활용하세요

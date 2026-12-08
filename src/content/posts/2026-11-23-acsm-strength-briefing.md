@@ -130,7 +130,8 @@ RIR(Reps In Reserve, 여유 반복 횟수) 2-3을 따로 계산할 필요는 없
 ### **참고 문헌 및 함께 읽으면 좋은 글**
 
 *   Currier BS et al. *Resistance training prescription for muscle strength and hypertrophy in healthy adults: a systematic review and Bayesian network meta-analysis.* Br J Sports Med. 2023;57(18):1211-1220. ([PubMed: 37414459](https://pubmed.ncbi.nlm.nih.gov/37414459/))
-*   American College of Sports Medicine (ACSM). *Physical Activity & Resistance Training Guidelines.*
+*   American College of Sports Medicine (ACSM). *Progression Models in Resistance Training for Healthy Adults.* Med Sci Sports Exerc. 2009;41(3):687-708.
+*   Schoenfeld BJ et al. *Strength and hypertrophy adaptations between low- vs. high-load resistance training: a systematic review and meta-analysis.* J Strength Cond Res. 2017;31(12):3508-3523.
 *   [부위별 1분 관절 자가진단 테스트 바로가기](/diagnosis/)
 *   [관절·척추 질환 사전 전체 보기](/disease/)
 *   [90세에도 근육이 174% 자랍니다! 80대 할머니의 핑크 아령이 증명한 100세 근육 저축법](/blog/2026-11-23-senior-muscle-briefing/)

@@ -69,8 +69,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // 구글 애드센스 및 애널리틱스 ID 가져오기 (배포 빌드 환경변수 누락 대비 백업 기본값 설정)
-  const adsenseId = process.env.NEXT_PUBLIC_ADSENSE_ID || "ca-pub-6115967537685539";
+  // 구글 애널리틱스 ID 가져오기 (애드센스 스크립트는 정책·404 페이지 제외를 위해 콘텐츠 레이아웃에서만 로드)
   const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-Z0MJR1HV78";
 
   const websiteJsonLd = [
@@ -106,14 +105,6 @@ export default function RootLayout({
           title="바른관절 헬프센터 RSS 피드"
           href="https://cholinus-exerciseismedicine.com/rss.xml"
         />
-        {/* 구글 애드센스 공식 스크립트 등록 (data-nscript 경고 방지용 표준 태그) */}
-        {adsenseId && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
-            crossOrigin="anonymous"
-          />
-        )}
         {/* 구글 애널리틱스 (GA4) 스크립트 등록 */}
         {gaId && gaId !== "나중에_입력" && (
           <>
@@ -166,19 +157,27 @@ export default function RootLayout({
               본 사이트에서 제공하는 정보는 교육적 및 일반 정보 제공용입니다. 전문 의료인의 진단, 진료 및 치료를 대신할 수 없습니다.<br />
               통증이나 이상 증상이 있을 경우, 반드시 가까운 정형외과나 신경외과 등 전문 의료기관을 방문하시기 바랍니다.
             </p>
-            <div className="mt-4 flex items-center justify-center gap-5 text-xs font-semibold text-slate-400">
+            <nav aria-label="사이트 정책 및 안내 링크" className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
               <Link href="/about/" className="hover:text-teal-600 transition hover:underline">
-                소개 및 문의
+                전문의 소개
               </Link>
-              <span className="text-slate-300">|</span>
+              <span className="text-slate-300" aria-hidden="true">|</span>
               <Link href="/privacy/" className="hover:text-teal-600 transition hover:underline">
                 개인정보처리방침
               </Link>
-              <span className="text-slate-300">|</span>
+              <span className="text-slate-300" aria-hidden="true">|</span>
               <Link href="/terms/" className="hover:text-teal-600 transition hover:underline">
                 이용약관
               </Link>
-            </div>
+              <span className="text-slate-300" aria-hidden="true">|</span>
+              <Link href="/disclaimer/" className="hover:text-teal-600 transition hover:underline">
+                의학적 면책조항
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">|</span>
+              <Link href="/contact/" className="hover:text-teal-600 transition hover:underline">
+                문의하기
+              </Link>
+            </nav>
             <p className="mt-4 text-xs text-slate-300">
               &copy; {new Date().getFullYear()} 바른관절 헬프센터. All rights reserved.
             </p>
