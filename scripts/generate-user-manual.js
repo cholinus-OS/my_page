@@ -402,7 +402,7 @@ ${thisBatchTitlesStr ? `\n[이번 주차에 이미 선정된 부위/주제 (동�
 - 강조를 위해 글자 양옆에 물결표(~)를 절대 사용하지 마라. 숫자 범위는 하이픈(-)을 사용하라 (예: 4-5kg, 2-3회).
 - 본문 내 강조 시에는 마크다운 볼드(**) 외에도 <u>밑줄</u> 이나 <mark>형광펜</mark> 태그를 적절히 활용하되 과도하게 남발하지 마라.
 - 표(Table) 작성 시 모바일 가독성을 위해 항목명은 <br/>로 두 줄 줄바꿈하고, 수치/기간 등 줄바꿈되면 안 되는 텍스트는 <span style="white-space: nowrap;">...</span> 처리하라.
-- 분량 기준: **공백 포함 2,800-3,500자** 범위(상한선 엄수)로 작성하라. 글자 수를 늘리려고 같은 말을 반복하거나 불필요한 수식어를 붙이지 말고, 아래 5단 실전 구조의 임상 정보로 밀도를 채워라.
+- 분량 기준: **공백 포함 최소 3,000-3,500자(공백 제외 2,100자 이상)** 범위로 작성하라. 글자 수를 늘리려고 같은 말을 반복하거나 불필요한 수식어를 붙이지 말고, 아래 5단 실전 구조의 임상 정보로 밀도를 채워라.
 - 구성 (5단 실전 구조):
   1. 프론트매터(Frontmatter): title, date, summary, category: "사용 설명서", tags (태그는 JSON 배열 형식: ["태그1", "태그2", "우리몸사용설명서"]), thumbnail (시스템이 12개 주제 × 7장 공식 3D 풀에서 자동 순환 배정하므로 기본값 "/images/thumbnails/thumb_exercise.jpg" 기입)
   2. 핵심 결론 3줄 요약 (약 250자): 인사 없이 첫 문장부터 독자의 고민에 바로 답하는 3가지 핵심 요점
@@ -541,12 +541,12 @@ thumbnail: "/images/thumbnails/thumb_exercise.jpg"
                 }
               }
 
-              // 9. 자동 정제 + 최소 글자 수(공백 제외 1,800자) 검증 게이트
+              // 9. 자동 정제 + 최소 글자 수(공백 포함 3,000자 & 공백 제외 2,100자 이상) 검증 게이트
               const checked = sanitizeAndMeasureDraft(content, todayStr);
               content = checked.content;
-              if (checked.nonSpaceChars < 1800) {
-                console.warn(`⚠️ 분량 미달 감지 (${modelName}): 공백 제외 ${checked.nonSpaceChars}자 (최소 1,800자 필요). 보강 재요청을 준비합니다.`);
-                lengthFeedback = `직전 원고의 본문 분량이 공백 제외 ${checked.nonSpaceChars}자로 기준(공백 포함 2,800-3,500자, 공백 제외 1,800자 이상)에 미달했습니다. 해부학적 원인, 3단계 운동(준비·동작·횟수·흔한 실수·중단 기준), 비교표, 진료실 질문과 면책 조항을 빠짐없이 채워 공백 포함 약 3,000자 분량으로 다시 작성하십시오.`;
+              if (checked.totalChars < 3000 || checked.nonSpaceChars < 2100) {
+                console.warn(`⚠️ 분량 미달 감지 (${modelName}): 전체 ${checked.totalChars}자 / 공백 제외 ${checked.nonSpaceChars}자 (최소 공백 포함 3,000자 & 공백 제외 2,100자 필요). 보강 재요청을 준비합니다.`);
+                lengthFeedback = `직전 원고의 본문 분량이 공백 포함 ${checked.totalChars}자(공백 제외 ${checked.nonSpaceChars}자)로 필수 기준(공백 포함 최소 3,000-3,500자, 공백 제외 2,100자 이상)에 미달했습니다. 해부학적 원인, 3단계 운동(준비·동작·횟수·흔한 실수·중단 기준), 비교표, 학술 근거, 진료실 질문과 면책 조항을 빠짐없이 채워 공백 포함 3,000자 이상으로 다시 작성하십시오.`;
                 continue;
               }
 

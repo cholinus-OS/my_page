@@ -20,9 +20,10 @@ const OUT_DIR = path.join(ROOT_DIR, "out");
 
 const WITH_OUT = process.argv.includes("--with-out");
 
-// 보수적 애드센스 통과 기준
-const MIN_POST_NONSPACE_CHARS = 1500; // 공백 제외 최소 1,500자 (권장 공백 포함 ~3,000자)
-const MIN_OUT_INFO_NONSPACE_CHARS = 1500;
+// 보수적 애드센스 통과 기준 (기존 1,500자 기준 완전 삭제 -> 공백 포함 약 3,000자 / 공백 제외 2,000자 이상 강제)
+const MIN_POST_NONSPACE_CHARS = 2000;
+const MIN_OUT_INFO_NONSPACE_CHARS = 2000;
+const MIN_HUB_NONSPACE_CHARS = 600;
 
 // 차단할 미완성 문구 패턴
 const UNDER_CONSTRUCTION_PATTERNS = [
@@ -243,7 +244,7 @@ function checkOutBuild() {
     return;
   }
 
-  const mustExistOut = ["robots.txt", "ads.txt", "sitemap.xml", "privacy/index.html", "terms/index.html", "about/index.html", "books/index.html"];
+  const mustExistOut = ["robots.txt", "ads.txt", "sitemap.xml", "privacy/index.html", "terms/index.html", "disclaimer/index.html", "contact/index.html", "about/index.html", "books/index.html"];
   for (const rel of mustExistOut) {
     if (!fs.existsSync(path.join(OUT_DIR, rel))) {
       addError(`out/${rel}`, "필수 빌드 산출물이 누락되었습니다.", "해당 라우트와 빌드 설정을 확인하세요.");
@@ -274,10 +275,12 @@ function checkOutBuild() {
           }
 
           const chars = extractMainNonSpaceChars(html);
-          if (chars < MIN_OUT_INFO_NONSPACE_CHARS) {
+          const isHubIndex = ["/blog/", "/disease/", "/books/"].includes(relRoute);
+          const minRequired = isHubIndex ? MIN_HUB_NONSPACE_CHARS : MIN_OUT_INFO_NONSPACE_CHARS;
+          if (chars < minRequired) {
             addError(
               relRoute,
-              `렌더링된 본문 분량 부족 (공백 제외 ${chars}자 < ${MIN_OUT_INFO_NONSPACE_CHARS}자)`,
+              `렌더링된 본문 분량 부족 (공백 제외 ${chars}자 < ${minRequired}자)`,
               "해당 페이지 또는 마크다운 원문의 의학 해설 분량을 보강하세요."
             );
           }
