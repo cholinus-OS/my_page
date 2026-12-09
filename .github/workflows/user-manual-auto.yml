@@ -1,9 +1,10 @@
 name: Generate and Deploy User Manual (우리 몸 사용 설명서)
 
 on:
-  schedule:
-    # 매주 월요일 새벽 4시 27분(UTC 일요일 19시 27분)에 실행
-    - cron: '27 19 * * 0'
+  # 애드센스 승인 완료 후 재개 시까지 월요일 자동 발행 일시 중지 (2026-12-09)
+  # schedule:
+  #   # 매주 월요일 새벽 4시 27분(UTC 일요일 19시 27분)에 실행
+  #   - cron: '27 19 * * 0'
   workflow_dispatch:
 
 jobs:
