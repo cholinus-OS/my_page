@@ -57,25 +57,35 @@ export default function DiseaseDictionaryPage() {
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
             <h3 className="font-bold text-slate-900">척추 질환 (6종)</h3>
             <p className="mt-1 leading-relaxed">
-              거북목, 목·허리 디스크, 후종인대골화증, 척추전방전위증, 척추관 협착증의 신경 압박 양상과 감별 포인트를 다룹니다.
+              거북목,{" "}
+              <Link href="/disease/cervical-herniation/" className="text-teal-700 hover:underline">목 디스크</Link>, 허리 디스크,{" "}
+              <Link href="/disease/opll/" className="text-teal-700 hover:underline">후종인대골화증</Link>,{" "}
+              <Link href="/disease/spondylolisthesis/" className="text-teal-700 hover:underline">척추전방전위증</Link>,{" "}
+              <Link href="/disease/spinal-stenosis/" className="text-teal-700 hover:underline">척추관 협착증</Link>의 신경 압박 양상과 감별 포인트를 다룹니다.
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
             <h3 className="font-bold text-slate-900">상지 관절 (10종)</h3>
             <p className="mt-1 leading-relaxed">
-              회전근개 파열·건염, 오십견, 관절와순 파열, 테니스·골프 엘보, 손목터널증후군, 방아쇠 수지의 비수술 관리 원칙을 정리했습니다.
+              회전근개 파열·건염, 오십견, 관절와순 파열,{" "}
+              <Link href="/disease/cubital-tunnel/" className="text-teal-700 hover:underline">팔꿈치터널증후군</Link>,{" "}
+              <Link href="/disease/carpal-tunnel/" className="text-teal-700 hover:underline">손목터널증후군</Link>, 방아쇠 수지의 비수술 관리 원칙을 정리했습니다.
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
             <h3 className="font-bold text-slate-900">하지 관절 (10종)</h3>
             <p className="mt-1 leading-relaxed">
-              고관절 충돌·무혈성 괴사, 무릎 관절염·연골 결손·십자인대·반월상연골판 파열, 발목 염좌·불안정증·무지외반증을 안내합니다.
+              고관절 충돌·무혈성 괴사, 무릎 관절염·연골 결손·십자인대·반월상연골판 파열,{" "}
+              <Link href="/disease/ankle-sprain/" className="text-teal-700 hover:underline">발목 염좌</Link>·{" "}
+              <Link href="/disease/ankle-instability/" className="text-teal-700 hover:underline">발목 불안정증</Link>·무지외반증을 안내합니다.
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
             <h3 className="font-bold text-slate-900">전신 대사·면역 (4종)</h3>
             <p className="mt-1 leading-relaxed">
-              골다공증, 근감소증, 류마티스 관절염, 통풍의 진단 기준을 안내합니다. 부위별 증상 체크는{" "}
+              골다공증, 근감소증,{" "}
+              <Link href="/disease/rheumatoid-arthritis/" className="text-teal-700 hover:underline">류마티스 관절염</Link>,{" "}
+              <Link href="/disease/gout/" className="text-teal-700 hover:underline">통풍</Link>의 진단 기준을 안내합니다. 부위별 증상 체크는{" "}
               <Link href="/diagnosis/" className="font-bold text-teal-700 hover:underline">
                 1분 자가진단
               </Link>

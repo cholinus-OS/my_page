@@ -49,7 +49,7 @@ thumbnail: "/images/thumbnails/hip/hip_02.jpg"
 
 ## 3. 한국인 208만 명 연구: 걷기만 하면 2%, 근력운동 더하면 41%
 
-이런 골절을 미리 막으려면 어떤 운동을 해야 할까요. 2026년 11월 24일 *영국 스포츠의학 저널(BJSM)*에 한국인의 건강보험 데이터를 분석한 연구가 실렸어요([Jeong et al., BJSM, 2026-11-24](https://waltersport.com/wp-content/uploads/2026/11/BMJ-Is-participation-in-muscle-strengthening-exercise-or-aerobic-physical-activity-associated-with-lower-fracture-risk-Jeong-et-al.-2026.pdf)).
+이런 골절을 미리 막으려면 어떤 운동을 해야 할까요. 2026년 11월 24일 *영국 스포츠의학 저널(BJSM)*에 한국인의 건강보험 데이터를 분석한 연구가 실렸어요([Jeong et al., BJSM, 2026-11-24](https://pubmed.ncbi.nlm.nih.gov/42679021/)).
 
 연구팀은 50세 이상 한국인 성인 **208만 254명**을 평균 3.4년 동안 추적하며(골절 64,419건 발생) 유산소 운동과 근력운동이 골절 위험을 얼마나 줄여주는지 비교했습니다.
 
@@ -59,7 +59,7 @@ thumbnail: "/images/thumbnails/hip/hip_02.jpg"
 | 근력운동 단독<br/>(<span style="white-space: nowrap;">주 2일</span> 이상) | **12% 감소** | 20% 감소 | 유의한 보호 효과 | 유산소 단독보다<br/>뼈 보호 효과 뚜렷 |
 | **유산소 + 근력운동<br/>병행** | **가장 강력한 보호** | **<span style="white-space: nowrap;">33% 감소</span>** | **<span style="white-space: nowrap;">41% 감소</span>** | 두 운동을 함께할 때<br/>시너지 최대 |
 
-출처: [한국인 50세 이상 208만 명 코호트 연구 (Jeong et al., BJSM, 2026-11-24)](https://waltersport.com/wp-content/uploads/2026/11/BMJ-Is-participation-in-muscle-strengthening-exercise-or-aerobic-physical-activity-associated-with-lower-fracture-risk-Jeong-et-al.-2026.pdf)
+출처: [한국인 50세 이상 208만 명 코호트 연구 (Jeong et al., BJSM, 2026-11-24)](https://pubmed.ncbi.nlm.nih.gov/42679021/)
 
 유산소 운동만 했을 때는 전체 골절 위험이 2% 줄어드는 데 그쳤지만, **<mark>근력운동을 함께 했을 때는 척추 골절 33% 감소, 고관절 골절 41% 감소</mark>** 효과가 나타났어요.
 

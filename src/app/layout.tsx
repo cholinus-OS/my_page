@@ -121,11 +121,15 @@ export default function RootLayout({
                 __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
+                  var savedConsent = null;
+                  try { savedConsent = window.localStorage.getItem('cookieConsent'); } catch (e) {}
+                  var initialConsent = savedConsent === 'true' ? 'granted' : 'denied';
                   gtag('consent', 'default', {
-                    'ad_storage': 'granted',
-                    'ad_user_data': 'granted',
-                    'ad_personalization': 'granted',
-                    'analytics_storage': 'granted'
+                    'ad_storage': initialConsent,
+                    'ad_user_data': initialConsent,
+                    'ad_personalization': initialConsent,
+                    'analytics_storage': initialConsent,
+                    'wait_for_update': 500
                   });
                   gtag('js', new Date());
                   gtag('config', '${gaId}');
