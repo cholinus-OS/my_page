@@ -59,9 +59,9 @@ thumbnail: "/images/thumbnails/shoulder/shoulder_02.jpg"
 
 ### **4. 3단계 (<span style="white-space: nowrap;">12주</span> 이후): 근력 강화와 일상·스포츠 복귀 기준**
 
-수술 후 <span style="white-space: nowrap;">3개월(12주)</span>이 지나고 관절 가동범위가 정상의 <span style="white-space: nowrap;">80%</span> 이상 회복되었다면, 이제 탄력 밴드와 가벼운 아령으로 근력 운동을 시작합니다. 순서 역시 처음부터 팔을 높이 들지 않고, **<u>날개뼈 주변 안정화 근육과 팔을 앞으로 드는 전방 거상, 팔꿈치를 몸에 붙이고 바깥으로 돌리는 외회전</u>**부터 노란색 약한 밴드나 <span style="white-space: nowrap;">500g</span> 아령으로 가볍게 시작해요. 팔을 옆으로 드는 사이드 레터럴 레이즈는 그다음에, 무게를 올릴 때도 어깨 높이 아래의 안전한 각도부터 다시 적응하며 계단식으로 늘립니다. 랫풀다운이나 턱걸이, 머리 위 삼두근 운동처럼 팔을 머리 위로 높이 드는 헬스 동작은 일상 기능 회복이 목표인 60대 이상 환자라면 굳이 서둘러 시도할 필요가 없습니다.
+수술 후 <span style="white-space: nowrap;">3개월(12주)</span>이 지나고 관절 가동범위가 정상의 <span style="white-space: nowrap;">80%</span> 이상 회복되었다면, 이제 탄력 밴드와 가벼운 아령으로 근력 운동을 시작합니다. 순서 역시 처음부터 팔을 높이 들지 않고, <strong><u>날개뼈 주변 안정화 근육과 팔을 앞으로 드는 전방 거상, 팔꿈치를 몸에 붙이고 바깥으로 돌리는 외회전</u></strong>부터 노란색 약한 밴드나 <span style="white-space: nowrap;">500g</span> 아령으로 가볍게 시작해요. 팔을 옆으로 드는 사이드 레터럴 레이즈는 그다음에, 무게를 올릴 때도 어깨 높이 아래의 안전한 각도부터 다시 적응하며 계단식으로 늘립니다. 랫풀다운이나 턱걸이, 머리 위 삼두근 운동처럼 팔을 머리 위로 높이 드는 헬스 동작은 일상 기능 회복이 목표인 60대 이상 환자라면 굳이 서둘러 시도할 필요가 없습니다.
 
-일상과 일터 복귀 기준은 **'팔꿈치의 높이'**와 **'3개월·6개월 타임라인'**으로 나뉩니다.
+일상과 일터 복귀 기준은 <strong>'팔꿈치의 높이'</strong>와 <strong>'3개월·6개월 타임라인'</strong>으로 나뉩니다.
 
 * **수술 후 <span style="white-space: nowrap;">3개월</span> (가벼운 일상과 운전)**: 장바구니 들기나 세탁기에서 빨래 꺼내기처럼 팔꿈치가 어깨 높이 아래에 있는 가벼운 일상은 <span style="white-space: nowrap;">3개월</span>부터 열어 둡니다. 주행 시뮬레이터 연구에서도 운전 수행 능력이 수술 전 수준으로 돌아오는 시점은 대체로 <span style="white-space: nowrap;">12주</span> 무렵이에요. 운전할 때는 시트를 앞으로 당겨 팔꿈치를 살짝 굽힌 채 핸들 아래쪽을 잡고, 후진할 때 수술한 팔을 조수석 등받이로 뻗는 동작은 피하세요. 또 방바닥에서 일어설 때 무의식적으로 수술한 손을 바닥에 짚지 않도록 최소 <span style="white-space: nowrap;">3개월간</span>은 각별히 조심해야 합니다.
 * **수술 후 <span style="white-space: nowrap;">6개월</span> (무거운 노동과 스포츠)**: <span style="white-space: nowrap;">3개월</span>의 기본 재활 뒤에 <span style="white-space: nowrap;">3개월</span>의 근력 운동을 더 채운 <span style="white-space: nowrap;">6개월</span> 이후가 안전한 복귀 기준입니다. 골프는 <span style="white-space: nowrap;">6개월</span> 뒤 밴드 운동 시 통증이 없다면 퍼팅과 가벼운 하프스윙부터 시도할 수 있고(국내 197명 골퍼 추적 연구에서도 전체 복귀율은 <span style="white-space: nowrap;">73.6%</span>, 1년 시점 복귀가 가장 많았습니다), 연습장 매트를 찍어 치는 뒤땅 충격은 주의해야 합니다. 반면 60대 이상 일반 환자에게 수영은 팔을 머리 위로 반복해 넘기는 부하가 커서 가급적 권하지 않습니다.
