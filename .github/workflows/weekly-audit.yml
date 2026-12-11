@@ -1,0 +1,61 @@
+name: Weekly Site & AdSense Health Audit (주간 사이트 품질·링크 자동 점검)
+
+on:
+  schedule:
+    # 매주 일요일 밤 22시 13분(UTC 일요일 13시 13분)에 실행 (정각 혼잡 회피)
+    - cron: '13 13 * * 0'
+  workflow_dispatch:
+
+jobs:
+  weekly-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 2. Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: 3. Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 4. Install Dependencies
+        run: npm ci
+
+      - name: 5. Build Static Site
+        run: |
+          set -o pipefail
+          npm run build 2>&1 | tee /tmp/ci_error.log
+
+      - name: 6. Run AdSense Content & Length Gate
+        run: |
+          set -o pipefail
+          npm run gate:out 2>&1 | tee /tmp/ci_error.log
+
+      - name: 7. Run Hardened Live Gate (G1~G8)
+        run: |
+          set -o pipefail
+          python3 scripts/verify-adsense-hardened.py --live 2>&1 | tee /tmp/ci_error.log
+
+      - name: 8. Run Weekly Health Check (Subscription API, Backup, Markdown **)
+        id: health
+        run: |
+          set -o pipefail
+          node scripts/weekly-health-check.js 2>&1 | tee /tmp/ci_error.log
+
+      - name: 9. Notify Telegram
+        if: always()
+        run: node scripts/notify-telegram.js
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          NOTIFY_TITLE: "주간 사이트 품질·링크 자동 점검 (일요일 정기)"
+          NOTIFY_STATUS: ${{ job.status }}
+          NOTIFY_DETAIL: "트리거: ${{ github.event_name }} / ${{ steps.health.outputs.audit_summary || '점검 로그 확인 필요' }}"
+          NOTIFY_URL: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
