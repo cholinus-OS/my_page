@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "이용약관 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
-  description: "바른관절 헬프센터의 서비스 이용 및 의학적 면책 사항에 대한 이용약관 동의 안내 페이지입니다.",
+  description: "바른관절 헬프센터 웹사이트 서비스 이용 조건, 의학 정보의 교육적 활용 범위, 저작권 기준 및 면책 사항을 안내하는 공식 이용약관 페이지입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/terms/",
   },
@@ -34,7 +34,7 @@ export default function TermsOfServicePage() {
           이용약관
         </h1>
         <p className="mt-4 text-slate-500 text-sm leading-relaxed">
-          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 7일) <br />
+          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 11일) <br />
           바른관절 헬프센터(이하 &apos;본 사이트&apos;)를 이용해 주셔서 감사합니다. 본 약관은 본 사이트가 제공하는 모든 정보 및 서비스의 이용 조건과 규칙을 규정합니다.
         </p>
       </div>
@@ -84,7 +84,7 @@ export default function TermsOfServicePage() {
         </p>
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">부칙</h2>
-        <p>본 약관은 2026년 12월 7일부터 개정 적용됩니다.</p>
+        <p>본 약관은 2026년 12월 11일부터 개정 적용됩니다.</p>
       </div>
     </div>
   );

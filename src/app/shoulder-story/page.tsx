@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "어깨 이야기 - 어깨 질환 맞춤형 재활 칼럼 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
-  description: "오십견, 회전근개 파열 등 만성 어깨 통증 질환의 예방법과 안전한 홈 재활 운동법 컬렉션입니다.",
+  description: "회전근개 파열, 오십견, 어깨 충돌증후군 등 주요 어깨 통증 질환의 원인, 보조기 관리법 및 정형외과 전문의의 안전한 단계별 재활 칼럼 모음입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/shoulder-story/",
   },

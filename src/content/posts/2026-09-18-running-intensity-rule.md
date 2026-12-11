@@ -157,10 +157,10 @@ thumbnail: "/images/running-intensity-1-trap.png"
 ---
 
 ### 전문 의학 학술 참고 문헌 (References)
-1. **Sports Medicine (Auckland, N.Z.)**: Seiler S. *What is best practice for training characteristics and programming of endurance athletes?* [PubMed: 20863122](https://pubmed.ncbi.nlm.nih.gov/20863122/)
-2. **International Journal of Sports Physiology and Performance (IJSPP)**: Stöggl T, Sperlich B. *Polarized training has greater impact on key endurance variables than threshold, high intensity, or high volume training.* [PubMed: 24550186](https://pubmed.ncbi.nlm.nih.gov/24550186/)
+1. **International Journal of Sports Physiology and Performance (IJSPP)**: Seiler S. *What is best practice for training intensity and duration distribution in endurance athletes?* 2010;5(3):276-291. [PubMed: 20861519](https://pubmed.ncbi.nlm.nih.gov/20861519/)
+2. **Frontiers in Physiology**: Stöggl T, Sperlich B. *Polarized training has greater impact on key endurance variables than threshold, high intensity, or high volume training.* 2014;5:33. [PubMed: 24550842](https://pubmed.ncbi.nlm.nih.gov/24550842/)
 3. **American College of Sports Medicine (ACSM)**: *Guidelines for Exercise Testing and Prescription (11th Edition) - Aerobic Intensity Prescription and Cardiorespiratory Fitness.* [ACSM Guidelines](https://www.acsm.org)
-4. **British Journal of Sports Medicine (BJSM)**: Hespanhol Junior LC, et al. *A systematic review on frequency and characteristics of running injuries in recreational runners.* [PubMed: 25701480](https://pubmed.ncbi.nlm.nih.gov/25701480/)
+4. **Brazilian Journal of Physical Therapy**: Lopes AD, Mascarinas A, Hespanhol L. *Are alterations in running biomechanics associated with running injuries? A systematic review with meta-analysis.* 2023. [PubMed: 37651773](https://pubmed.ncbi.nlm.nih.gov/37651773/)
 5. **대한스포츠의학회**: *러닝 동호인을 위한 과사용 관절 손상 예방과 심박수 기반 점진적 부하 가이드.* [대한스포츠의학회](https://www.sportsmed.or.kr)
 
 ---

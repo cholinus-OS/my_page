@@ -7,8 +7,8 @@ import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "우리 몸 사용 설명서 | 바른관절 헬프센터",
-  description: "요람에서 무덤까지, 내 몸을 건강하게 쓰는 생애주기별 관절 관리 가이드입니다.",
+  title: "우리 몸 사용 설명서 - 생애주기별 관절 재활 가이드 | 바른관절 헬프센터",
+  description: "스포츠 부상 예방, 일상 속 바른 자세, 생애주기별 관절 관리, 진단·치료 팩트체크까지 정형외과 전문의가 정리한 우리 몸 사용 설명서 모음입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/manual/",
   },

@@ -109,7 +109,7 @@ thumbnail: "/images/half-kneeling-hip-flexor-guide.jpg"
 ---
 
 ### 전문 의학 학술 참고 문헌 (References)
-1. **Journal of Orthopaedic & Sports Physical Therapy (JOSPT)**: Mills M, et al. *Kinesiological analysis of hip flexor stiffness and core stabilization in half-kneeling motor control retraining.* [JOSPT / PubMed: 26033629](https://pubmed.ncbi.nlm.nih.gov/26033629/)
+1. **International Journal of Sports Physical Therapy (IJSPT)**: Mills M, Frank B, Goto S, et al. *Effect of restricted hip flexor muscle length on hip extensor muscle activity and lower extremity biomechanics in college-aged female soccer players.* 2015;10(7):946-954. [PubMed: 26673683](https://pubmed.ncbi.nlm.nih.gov/26673683/)
 2. **American Academy of Orthopaedic Surgeons (AAOS OrthoInfo)**: *Hip Impingement (Femoroacetabular Impingement) & Pelvic Alignment Guidelines.* [AAOS OrthoInfo](https://orthoinfo.aaos.org/en/diseases--conditions/femoroacetabular-impingement/)
 3. **대한정형외과학회 (KOA)**: *골반 전방경사와 요추 전만증에 동반된 고관절 기능부전의 보존적 재활 치료 지침.* [대한정형외과학회](https://www.koa.or.kr)
 4. **질병관리청(KDCA) 국가건강정보포털**: *만성 좌식 생활자의 고관절 통증 및 골반 불균형 예방 수칙.* [질병관리청 건강정보](https://health.kdca.go.kr)

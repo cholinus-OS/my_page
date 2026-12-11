@@ -110,7 +110,7 @@ thumbnail: "/images/thumbnails/elbow/elbow_02.jpg"
 - **즉시 투구·스파이크 중단 기준**: 팔꿈치 안쪽에서 "뚝" 하는 파열음 후 구속이나 타격 힘이 급감하거나, 약지·새끼손가락으로 전기가 통하듯 저린 척골신경 자극 증상이 동반되면 즉시 경기를 멈추고 초음파·MRI 평가를 받아야 합니다.
 - **단계적 복귀 원칙**: 일상 통증이 사라진 뒤에도 2주간은 전완 굴곡근·견갑골 안정화 훈련을 선행하고, 50% 강도의 짧은 거리 캐치볼부터 통증(VAS 0-1점)이 없을 때만 주당 투구량을 10-15%씩 늘립니다.
 
-**참고 문헌**: Fleisig GS, Andrews JR, Cutter GR, et al. Risk of serious injury for young baseball pitchers: a 10-year prospective study. *American Journal of Sports Medicine*. 2011;39(2):253-257. ([PubMed: 21106808](https://pubmed.ncbi.nlm.nih.gov/21106808/))
+**참고 문헌**: Fleisig GS, Andrews JR, Cutter GR, et al. Risk of serious injury for young baseball pitchers: a 10-year prospective study. *American Journal of Sports Medicine*. 2011;39(2):253-257. ([PubMed: 21098816](https://pubmed.ncbi.nlm.nih.gov/21098816/))
 
 ---
 

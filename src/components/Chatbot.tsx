@@ -10,12 +10,22 @@ interface ChatMessage {
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [cookieBannerOpen, setCookieBannerOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
     { sender: "bot", text: "바른관절 헬프센터 안내 도우미입니다. 아래 자주 묻는 질문을 선택하거나 궁금한 내용을 입력해 주세요." }
   ]);
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const syncBanner = () => {
+      setCookieBannerOpen(document.documentElement.dataset.cookieBannerOpen === "true");
+    };
+    syncBanner();
+    window.addEventListener("cookie-banner-visibility", syncBanner);
+    return () => window.removeEventListener("cookie-banner-visibility", syncBanner);
+  }, []);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -67,7 +77,7 @@ export default function Chatbot() {
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-white shadow-lg ring-2 ring-teal-500/40 transition-all duration-300 hover:scale-105 active:scale-95 print:hidden ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+        className={`fixed bottom-5 right-4 sm:bottom-6 sm:right-6 z-40 flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-white shadow-lg ring-2 ring-teal-500/40 transition-all duration-300 hover:scale-105 active:scale-95 print:hidden ${isOpen || cookieBannerOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
         aria-label="사이트 안내 도우미 열기"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}

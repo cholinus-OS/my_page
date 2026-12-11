@@ -105,4 +105,4 @@ thumbnail: "/blog-images/IMG_0024_cover.jpg"
 * **초기 0-6주 보호 원칙**: 회전근개·관절와순 봉합 후 초기 6주에는 팔 자체를 능동적으로 들지 않고 견갑골 모으기·내리기만 고립 시행해야 봉합 장력을 피하면서 정상 견갑상완 리듬(2:1)을 유지할 수 있습니다.
 * **중단 기준**: 견갑골 운동 중 목에서 팔로 뻗치는 저림이나 수술 부위 날카로운 통증(VAS 4점 이상)이 나타나면 즉시 멈추고 외래에서 확인받아야 합니다.
 
-**참고 문헌**: Kibler WB, Ludewig PM, McClure PW, et al. Clinical implications of scapular dyskinesis in shoulder injury: the 2013 consensus statement from the 'Scapular Summit'. *British Journal of Sports Medicine*. 2013;47(14):877-885. ([PubMed: 23709513](https://pubmed.ncbi.nlm.nih.gov/23709513/))
+**참고 문헌**: Kibler WB, Ludewig PM, McClure PW, et al. Clinical implications of scapular dyskinesis in shoulder injury: the 2013 consensus statement from the 'Scapular Summit'. *British Journal of Sports Medicine*. 2013;47(14):877-885. ([PubMed: 23580420](https://pubmed.ncbi.nlm.nih.gov/23580420/))

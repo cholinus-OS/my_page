@@ -34,7 +34,7 @@ export default function MedicalDisclaimerPage() {
           의학적 면책조항
         </h1>
         <p className="mt-4 text-slate-500 text-sm leading-relaxed">
-          시행일자: 2026년 12월 8일 · 감수: 조형준 정형외과 전문의<br />
+          시행일자: 2026년 12월 11일 · 감수: 조형준 정형외과 전문의<br />
           바른관절 헬프센터의 모든 글, 질환 사전, 부위별 자가진단, 재활 운동 가이드, 안내 도우미 응답을 이용하기 전에 아래 원칙과 한계를 반드시 확인하시기 바랍니다.
         </p>
       </div>

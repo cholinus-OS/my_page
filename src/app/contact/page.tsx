@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "문의하기 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
-  description: "바른관절 헬프센터 콘텐츠 오류 제보, 뉴스레터 구독 문의, 저작권 및 협업 문의를 위한 공식 연락처 안내 페이지입니다.",
+  description: "바른관절 헬프센터 콘텐츠 정확성·오류 제보, 주간 뉴스레터 구독 및 해지, 저작권·출판·강연 협업을 위한 공식 이메일 연락처 안내 페이지입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/contact/",
   },
@@ -72,6 +72,7 @@ export default function ContactPage() {
           </div>
           <ul className="space-y-2.5 text-sm text-slate-600 leading-relaxed">
             <li><strong>운영 책임자</strong>: 조형준 (정형외과 전문의 · 의학박사)</li>
+            <li><strong>안내 기준일</strong>: 2026년 12월 11일</li>
             <li><strong>회신 기준</strong>: 영업일 기준 2-3일 이내 순차 답변</li>
             <li><strong>공식 채널</strong>:{" "}
               <a

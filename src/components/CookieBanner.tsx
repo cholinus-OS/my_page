@@ -36,22 +36,31 @@ export default function CookieBanner() {
     }
   }, []);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    document.documentElement.dataset.cookieBannerOpen = isVisible ? "true" : "false";
+    window.dispatchEvent(new CustomEvent("cookie-banner-visibility", { detail: { open: isVisible } }));
+  }, [isVisible]);
+
   const handleAccept = () => {
     localStorage.setItem("cookieConsent", "true");
     updateGoogleConsent(true);
     setIsVisible(false);
+    window.dispatchEvent(new CustomEvent("cookie-consent-updated"));
   };
 
   const handleDismiss = () => {
     localStorage.setItem("cookieConsent", "essential_only");
     updateGoogleConsent(false);
     setIsVisible(false);
+    window.dispatchEvent(new CustomEvent("cookie-consent-updated"));
   };
 
   const handleReject = () => {
     localStorage.setItem("cookieConsent", "essential_only");
     updateGoogleConsent(false);
     setIsVisible(false);
+    window.dispatchEvent(new CustomEvent("cookie-consent-updated"));
   };
 
   if (!isVisible) return null;

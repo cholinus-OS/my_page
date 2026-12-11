@@ -12,7 +12,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
-import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA } from "@/lib/seo";
+import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 import React from "react";
 
 interface TocItem {
@@ -155,9 +155,12 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
     };
   }
 
+  const seoTitle = formatSeoTitle(post.title);
+  const seoDescription = formatSeoDescription(post.summary, `${post.category || "관절·척추"} 재활`);
+
   return {
-    title: `${post.title} | 바른관절 헬프센터 · 조형준 정형외과 전문의`,
-    description: post.summary,
+    title: seoTitle,
+    description: seoDescription,
     alternates: {
       canonical: `https://cholinus-exerciseismedicine.com/blog/${slug}/`,
     },

@@ -3,7 +3,38 @@ export const SITE_NAME = "바른관절 헬프센터";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@cholinus-EIM";
 export const NAVER_BLOG_URL = "https://blog.naver.com/cholinus";
 export const GOODSSEN_DOCTOR_URL = "https://www.goodssen.kr/#doctors";
-export const LATEST_MEDICAL_REVIEW_DATE = "2026-12-04";
+export const LATEST_MEDICAL_REVIEW_DATE = "2026-12-11";
+
+const TITLE_SUFFIX = " | 바른관절 헬프센터";
+
+export function formatSeoTitle(rawTitle: string): string {
+  const clean = rawTitle.replace(/\s+/g, " ").trim();
+  const maxBase = 60 - TITLE_SUFFIX.length; // 48 chars
+  let base = clean;
+  if (base.length > maxBase) {
+    base = base.slice(0, maxBase - 1).trimEnd() + "…";
+  }
+  let full = `${base}${TITLE_SUFFIX}`;
+  if (full.length < 30) {
+    full = `${base} 재활 가이드${TITLE_SUFFIX}`;
+  }
+  if (full.length < 30) {
+    full = `${base} 정형외과 재활 가이드${TITLE_SUFFIX}`;
+  }
+  return full;
+}
+
+export function formatSeoDescription(rawDesc: string, context = "척추·관절 재활"): string {
+  let clean = (rawDesc || "").replace(/\s+/g, " ").trim();
+  if (clean.length < 70) {
+    const addon = ` 정형외과 전문의 조형준 원장이 최신 임상 근거와 학회 지침을 바탕으로 정리한 ${context} 안내입니다.`;
+    clean = `${clean}${addon}`.replace(/\s+/g, " ").trim();
+  }
+  if (clean.length > 155) {
+    clean = clean.slice(0, 152).trimEnd() + "…";
+  }
+  return clean;
+}
 
 export const DOCTOR_PERSON_SCHEMA = {
   "@type": "Person",

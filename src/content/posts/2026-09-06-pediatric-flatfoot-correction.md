@@ -117,7 +117,7 @@ thumbnail: "/images/short-foot-exercise-guide.jpg"
 ---
 
 ### 전문 의학 학술 참고 문헌 (References)
-1. **Journal of Foot and Ankle Research / Cochrane**: Evans AM, Rome K. *A Cochrane review of the evidence for children's flat feet.* [PubMed: 21251330](https://pubmed.ncbi.nlm.nih.gov/21251330/)
+1. **European Journal of Physical and Rehabilitation Medicine / Cochrane**: Evans AM, Rome K. *A Cochrane review of the evidence for non-surgical interventions for flexible pediatric flat feet.* 2011;47(1):69-89. [PubMed: 21448121](https://pubmed.ncbi.nlm.nih.gov/21448121/)
 2. **American Academy of Orthopaedic Surgeons (AAOS OrthoInfo)**: *Pediatric Flatfoot (Flexible Flatfoot in Children).* [AAOS OrthoInfo](https://orthoinfo.aaos.org/en/diseases--conditions/flexible-flatfoot-in-children/)
 3. **대한소아정형외과학회 / 대한족부족관절학회**: *소아 편평족의 평가 및 비수술적 운동 치료 지침.* [대한정형외과학회](https://www.koa.or.kr)
 4. **질병관리청(KDCA) 국가건강정보포털**: *소아 발 질환 및 평발의 바른 발달 과정.* [질병관리청 건강정보](https://health.kdca.go.kr)

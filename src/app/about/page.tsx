@@ -5,7 +5,7 @@ import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "바른관절 헬프센터 소개 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
-  description: "정형외과 전문의가 대표 에디터로 검수하는 신뢰성 높은 관절 및 척추 재활 의학 가이드 플랫폼입니다.",
+  description: "정형외과 전문의 조형준 원장이 대표 에디터로 검수하는 관절·척추 재활 의학 가이드 플랫폼 바른관절 헬프센터의 운영 원칙과 전문의 약력을 안내합니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/about/",
   },

@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "질환 사전 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
-  description: "척추, 상지, 하지 등 관절별 통증 원인과 주요 질환에 대한 자가진단 및 전문 지식을 제공합니다.",
+  description: "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목 및 전신 질환 30종의 증상, 원인, 감별 기준과 단계별 홈 재활 가이드를 한눈에 확인하세요.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/disease/",
   },

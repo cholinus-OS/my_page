@@ -7,12 +7,15 @@ import remarkGfm from "remark-gfm";
 import { CheckCircle2, 
   ShieldAlert, 
   Activity,
-  ChevronRight
+  ChevronRight,
+  BookOpen,
+  PlayCircle
 } from "lucide-react";
 import type { Metadata } from "next";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
-import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA } from "@/lib/seo";
+import { getSortedPostsData } from "@/lib/posts";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, YOUTUBE_CHANNEL_URL, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -34,8 +37,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
   return {
-    title: `${disease.name} 정보 및 자가진단 | 바른관절 헬프센터 · 조형준 정형외과 전문의`,
-    description: disease.summary,
+    title: formatSeoTitle(`${disease.name} 증상·원인 및 재활 자가진단`),
+    description: formatSeoDescription(disease.summary, `${disease.name} 증상·재활`),
     alternates: {
       canonical: `https://cholinus-exerciseismedicine.com/disease/${id}/`,
     },
@@ -51,6 +54,26 @@ export default async function DiseasePage({ params }: PageProps) {
   if (!disease) {
     notFound();
   }
+
+  const allPosts = getSortedPostsData();
+  const matchTokens = [
+    disease.name,
+    disease.partName,
+    ...(disease.keyword ? disease.keyword.split(/[\s,·]+/) : []),
+  ]
+    .map((t) => t.trim().toLowerCase())
+    .filter((t) => t.length >= 2);
+
+  const relatedPosts = allPosts
+    .filter((post) => {
+      const hay = `${post.title} ${post.summary} ${(post.tags || []).join(" ")}`.toLowerCase();
+      return matchTokens.some((tok) => hay.includes(tok));
+    })
+    .slice(0, 3);
+
+  const finalRelatedPosts = relatedPosts.length > 0 ? relatedPosts : allPosts.slice(0, 3);
+  const siblingDiseases = diseasesData.filter((d) => d.part === disease.part && d.id !== disease.id);
+  const crossDiseases = siblingDiseases.length > 0 ? siblingDiseases : diseasesData.filter((d) => d.id !== disease.id).slice(0, 3);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
@@ -513,23 +536,78 @@ export default async function DiseasePage({ params }: PageProps) {
         </div>
       </div>
 
-      {/* 3.5 관련 재활 블로그 연동 바로가기 */}
-      <div className="mt-8 rounded-3xl bg-teal-50 border border-teal-100 p-6 sm:p-8 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex-1">
-          <h3 className="text-base font-bold text-teal-900">
-            &apos;{disease.name}&apos; 통증을 완화하는 하루 한 동작 재활 방법이 있습니다.
-          </h3>
-          <p className="mt-1.5 text-xs sm:text-sm text-teal-700 leading-relaxed">
-            정형외과 전문의가 검수한 관절 보호 중심의 단계별 홈 재활 운동과 스트레칭 가이드를 확인해 보세요.
-          </p>
+      {/* 3.5 관련 재활 블로그 연동 및 유튜브 시연 바로가기 */}
+      <div className="mt-8 rounded-3xl bg-teal-50 border border-teal-100 p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex-1">
+            <h3 className="text-base font-bold text-teal-900">
+              &apos;{disease.name}&apos; 관련 전문의 재활 브리핑 및 시연 가이드
+            </h3>
+            <p className="mt-1.5 text-xs sm:text-sm text-teal-700 leading-relaxed">
+              정형외과 전문의가 검수한 단계별 홈 재활 운동 글과 공식 유튜브 시연 채널로 이어서 확인하세요.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <Link
+              href={`/diagnosis/${disease.part}/`}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 py-2.5 px-4 text-xs sm:text-sm font-bold text-white transition"
+            >
+              {disease.partName} 1분 자가진단
+              <ChevronRight className="h-4 w-4" />
+            </Link>
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-white hover:bg-teal-50 py-2.5 px-4 text-xs sm:text-sm font-bold text-teal-800 transition"
+            >
+              <PlayCircle className="h-4 w-4 text-red-600" />
+              재활 시연 유튜브
+            </a>
+          </div>
         </div>
-        <Link
-          href={`/blog?search=${encodeURIComponent(disease.keyword)}`}
-          className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 py-3.5 px-6 text-sm font-bold text-white transition duration-200 shadow-md shadow-teal-600/10 cursor-pointer"
-        >
-          관련 재활 운동법 보러가기
-          <ChevronRight className="h-4 w-4" />
-        </Link>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+          {finalRelatedPosts.map((post) => (
+            <Link
+              key={post.slug}
+              href={`/blog/${post.slug}/`}
+              className="group rounded-2xl border border-teal-100 bg-white p-4 hover:border-teal-300 hover:shadow-sm transition flex flex-col justify-between"
+            >
+              <div>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-700 mb-1.5">
+                  <BookOpen className="h-3 w-3" />
+                  관련 브리핑
+                </span>
+                <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-700 line-clamp-2 leading-snug">
+                  {post.title}
+                </h4>
+              </div>
+              <span className="mt-2.5 inline-flex items-center text-[11px] font-semibold text-teal-600">
+                자세히 보기 <ChevronRight className="h-3 w-3 ml-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+
+        {crossDiseases.length > 0 && (
+          <div className="border-t border-teal-200/60 pt-4">
+            <p className="text-xs font-bold text-teal-900 mb-2">
+              함께 감별해야 할 {disease.partName} 관련 질환
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {crossDiseases.map((sib) => (
+                <Link
+                  key={sib.id}
+                  href={`/disease/${sib.id}/`}
+                  className="rounded-full border border-teal-200 bg-white px-3 py-1 text-xs font-semibold text-slate-700 hover:border-teal-400 hover:text-teal-700 transition"
+                >
+                  {sib.name} →
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* 📚 공신력 있는 의학 학술 참고문헌 및 가이드라인 (E-E-A-T 강화) */}

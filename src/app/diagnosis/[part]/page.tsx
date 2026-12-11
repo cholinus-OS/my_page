@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
 import { DIAGNOSIS_PARTS, getDiagnosisPartInfo } from "@/lib/diagnosis";
-import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL } from "@/lib/seo";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 import SelfDiagnosis from "@/components/SelfDiagnosis";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: DiagnosisPartPageProps): Prom
     };
   }
   return {
-    title: `${info.seoTitle} | 바른관절 헬프센터 · 조형준 정형외과 전문의`,
-    description: info.seoDescription,
+    title: formatSeoTitle(info.seoTitle),
+    description: formatSeoDescription(info.seoDescription, `${info.partName} 자가진단`),
     alternates: {
       canonical: `${SITE_URL}/diagnosis/${part}/`,
     },

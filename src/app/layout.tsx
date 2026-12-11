@@ -20,8 +20,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cholinus-exerciseismedicine.com"),
-  title: "바른관절 헬프센터 | 정형외과 전문의가 알려주는 척추·관절 재활 가이드",
-  description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동 가이드입니다.",
+  title: "바른관절 헬프센터 | 정형외과 전문의 척추·관절 재활 가이드",
+  description: "정형외과 전문의 조형준 원장이 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 질환 사전, 부위별 자가진단 및 단계별 홈 재활 운동 가이드입니다.",
   keywords: ["허리디스크 운동", "거북목 교정", "무릎 관절염 재활", "물리치료 스트레칭", "자세 교정"],
   icons: {
     icon: "/logo.png",
@@ -105,9 +105,29 @@ export default function RootLayout({
           title="바른관절 헬프센터 RSS 피드"
           href="https://cholinus-exerciseismedicine.com/rss.xml"
         />
-        {/* 구글 애널리틱스 (GA4) 스크립트 등록 */}
+        {/* 구글 애널리틱스 (GA4) Consent Mode v2 동기 초기화 후 gtag 로드 */}
         {gaId && gaId !== "나중에_입력" && (
           <>
+            <script
+              id="ga-consent-default"
+              dangerouslySetInnerHTML={{
+                __html: `
+                  window.dataLayer = window.dataLayer || [];
+                  function gtag(){dataLayer.push(arguments);}
+                  window.gtag = gtag;
+                  var savedConsent = null;
+                  try { savedConsent = window.localStorage.getItem('cookieConsent'); } catch (e) {}
+                  var initialConsent = savedConsent === 'true' ? 'granted' : 'denied';
+                  gtag('consent', 'default', {
+                    'ad_storage': initialConsent,
+                    'ad_user_data': initialConsent,
+                    'ad_personalization': initialConsent,
+                    'analytics_storage': initialConsent,
+                    'wait_for_update': 500
+                  });
+                `,
+              }}
+            />
             <Script
               id="ga-script-1"
               async
@@ -121,16 +141,6 @@ export default function RootLayout({
                 __html: `
                   window.dataLayer = window.dataLayer || [];
                   function gtag(){dataLayer.push(arguments);}
-                  var savedConsent = null;
-                  try { savedConsent = window.localStorage.getItem('cookieConsent'); } catch (e) {}
-                  var initialConsent = savedConsent === 'true' ? 'granted' : 'denied';
-                  gtag('consent', 'default', {
-                    'ad_storage': initialConsent,
-                    'ad_user_data': initialConsent,
-                    'ad_personalization': initialConsent,
-                    'analytics_storage': initialConsent,
-                    'wait_for_update': 500
-                  });
                   gtag('js', new Date());
                   gtag('config', '${gaId}');
                 `,
@@ -162,6 +172,14 @@ export default function RootLayout({
               통증이나 이상 증상이 있을 경우, 반드시 가까운 정형외과나 신경외과 등 전문 의료기관을 방문하시기 바랍니다.
             </p>
             <nav aria-label="사이트 정책 및 안내 링크" className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
+              <Link href="/knee-story/" className="hover:text-teal-600 transition hover:underline">
+                무릎 이야기
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">|</span>
+              <Link href="/shoulder-story/" className="hover:text-teal-600 transition hover:underline">
+                어깨 이야기
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">|</span>
               <Link href="/about/" className="hover:text-teal-600 transition hover:underline">
                 전문의 소개
               </Link>

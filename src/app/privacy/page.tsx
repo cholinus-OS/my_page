@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "개인정보처리방침 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
-  description: "바른관절 헬프센터의 개인정보처리방침 규정 안내 페이지입니다.",
+  description: "바른관절 헬프센터의 개인정보 수집 항목, 뉴스레터 이메일 관리, Google 제3자 광고 쿠키 거부 방법 및 개인정보 보호책임자 안내 페이지입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/privacy/",
   },
@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
           개인정보처리방침
         </h1>
         <p className="mt-4 text-slate-500 text-sm leading-relaxed">
-          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 7일) <br />
+          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 11일) <br />
           바른관절 헬프센터(이하 &apos;본 사이트&apos;)는 이용자의 개인정보를 보호하고 관련 법령을 준수하기 위해 다음과 같은 개인정보처리방침을 수립·공개합니다.
         </p>
       </div>
