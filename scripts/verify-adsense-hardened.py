@@ -429,9 +429,9 @@ def main():
     print(f"  sitemap={len(sitemap_paths)}, 깊이분포={dict(Counter(depth.values()))}, 도달불가={len(unreachable)}, 저유입(<3)={len(low_in)}, 질환브리핑누락={len(disease_no_blog)}")
 
     # ---------------------------------------------------------
-    # G5: 소유권 메타, 제외 경로 광고 차단, CMP 초기화 순서
+    # G5: 소유권 메타, 제외 경로 광고 차단, /privacy/ 쿠키 안내 및 GA4 정상 설정
     # ---------------------------------------------------------
-    print("\n[G5] 애드센스 소유권 메타, 제외 경로 광고 차단 및 CMP 초기화 순서 검사")
+    print("\n[G5] 애드센스 소유권 메타, 제외 경로 광고 차단, /privacy/ 쿠키 안내 검사")
     idx_html = (OUT_DIR / "index.html").read_text(encoding="utf-8", errors="replace") if (OUT_DIR / "index.html").exists() else ""
     if 'name="google-adsense-account"' not in idx_html:
         errors.append("[G5] out/index.html에 정적 google-adsense-account 메타 태그 누락")
@@ -442,16 +442,18 @@ def main():
             errors.append(f"[G5] 제외 경로 {ex_rel}에 adsbygoogle.js 정적 노출")
 
     ads_tsx = (ROOT / "src/components/AdSenseScript.tsx").read_text(encoding="utf-8")
-    for req_tok in ["usePathname", "search", "category", "/books", "essential_only"]:
+    for req_tok in ["usePathname", "search", "category", "/books"]:
         if req_tok not in ads_tsx:
             errors.append(f"[G5] AdSenseScript.tsx에 필수 가드 '{req_tok}' 누락")
 
+    priv_html = (OUT_DIR / "privacy/index.html").read_text(encoding="utf-8", errors="replace") if (OUT_DIR / "privacy/index.html").exists() else ""
+    if "쿠키" not in priv_html or ("adssettings.google.com" not in priv_html and "myadcenter.google.com" not in priv_html):
+        errors.append("[G5] out/privacy/index.html에 Google 제3자 광고 쿠키 및 거부 안내 누락")
+
     layout_tsx = (ROOT / "src/app/layout.tsx").read_text(encoding="utf-8")
-    pos_consent = layout_tsx.find("gtag('consent', 'default'")
-    pos_gtag = layout_tsx.find("googletagmanager.com/gtag/js")
-    if pos_consent == -1 or pos_gtag == -1 or pos_consent > pos_gtag:
-        errors.append("[G5] layout.tsx에서 Consent Mode v2 default가 gtag/js보다 뒤에 선언됨")
-    print("  소유권 메타·제외경로 6곳·AdSenseScript 가드·CMP 선행 초기화 검증 완료")
+    if "CookieBanner" in layout_tsx or "cookieConsent" in layout_tsx:
+        errors.append("[G5] layout.tsx에 제거 대상 CookieBanner/cookieConsent 잔존")
+    print("  소유권 메타·제외경로 6곳·AdSenseScript 가드·/privacy/ 쿠키 안내 검증 완료")
 
     # ---------------------------------------------------------
     # G6: 500KB 초과 미디어(public/ + out/), 메타 중복/길이, ALT

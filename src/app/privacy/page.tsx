@@ -69,7 +69,7 @@ export default function PrivacyPolicyPage() {
           <li>구글을 포함한 제3자 제공업체는 사용자의 이전 웹사이트 방문 정보를 기반으로 광고를 게재하기 위해 쿠키를 사용합니다.</li>
           <li>구글의 <strong>DART 쿠키</strong> 사용을 통해 사용자가 본 사이트 및 인터넷상의 다른 사이트를 방문한 기록을 바탕으로 맞춤형 광고를 제공할 수 있습니다.</li>
           <li>사용자는 구글의 <a href="https://adssettings.google.com/authenticated" target="_blank" rel="noopener noreferrer" className="text-teal-600 font-semibold hover:underline">광고 설정</a> 페이지를 방문하여 맞춤설정 광고를 게재하지 않도록 차단할 수 있으며, 제3자 광고 네트워크의 맞춤형 광고는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer" className="text-teal-600 font-semibold hover:underline">aboutads.info</a>에서 일괄 거부할 수 있습니다.</li>
-          <li>기타 쿠키 비활성화는 사용하는 브라우저 설정(Chrome 설정 - 개인정보 및 보안 - 쿠키 및 기타 사이트 데이터)에서 수집을 직접 거부할 수 있으며, 브라우저의 사이트 데이터(로컬 저장소)를 삭제하면 하단 쿠키 동의 배너를 통해 동의 여부를 언제든 다시 설정할 수 있습니다.</li>
+          <li>기타 쿠키 비활성화는 사용하는 브라우저 설정(Chrome 설정 - 개인정보 및 보안 - 쿠키 및 기타 사이트 데이터)에서 수집을 직접 거부할 수 있습니다.</li>
         </ul>
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">4. 개인정보의 보유 및 이용 기간</h2>

@@ -31,18 +31,11 @@ export default function AdSenseScript() {
       const params = new URLSearchParams(window.location.search);
       const hasBlockedQuery = BLOCKED_QUERY_KEYS.some((key) => params.has(key));
 
-      let isRejected = false;
-      try {
-        isRejected = window.localStorage.getItem("cookieConsent") === "essential_only";
-      } catch {
-        isRejected = false;
-      }
-
       const existing = document.querySelector(
         `script[src^="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]`
       );
 
-      if (isBlockedPath || hasBlockedQuery || isRejected) {
+      if (isBlockedPath || hasBlockedQuery) {
         if (existing) existing.remove();
         return;
       }
@@ -58,10 +51,8 @@ export default function AdSenseScript() {
 
     evaluate();
     window.addEventListener("popstate", evaluate);
-    window.addEventListener("cookie-consent-updated", evaluate);
     return () => {
       window.removeEventListener("popstate", evaluate);
-      window.removeEventListener("cookie-consent-updated", evaluate);
     };
   }, [adsenseId, pathnameFromRouter]);
 

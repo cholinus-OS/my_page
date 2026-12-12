@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Chatbot from "@/components/Chatbot";
-import CookieBanner from "@/components/CookieBanner";
 import Link from "next/link";
 import Script from "next/script";
 import { Noto_Sans_KR } from "next/font/google";
@@ -105,29 +104,9 @@ export default function RootLayout({
           title="바른관절 헬프센터 RSS 피드"
           href="https://cholinus-exerciseismedicine.com/rss.xml"
         />
-        {/* 구글 애널리틱스 (GA4) Consent Mode v2 동기 초기화 후 gtag 로드 */}
+        {/* 구글 애널리틱스 (GA4) 스크립트 등록 */}
         {gaId && gaId !== "나중에_입력" && (
           <>
-            <script
-              id="ga-consent-default"
-              dangerouslySetInnerHTML={{
-                __html: `
-                  window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  window.gtag = gtag;
-                  var savedConsent = null;
-                  try { savedConsent = window.localStorage.getItem('cookieConsent'); } catch (e) {}
-                  var initialConsent = savedConsent === 'true' ? 'granted' : 'denied';
-                  gtag('consent', 'default', {
-                    'ad_storage': initialConsent,
-                    'ad_user_data': initialConsent,
-                    'ad_personalization': initialConsent,
-                    'analytics_storage': initialConsent,
-                    'wait_for_update': 500
-                  });
-                `,
-              }}
-            />
             <Script
               id="ga-script-1"
               async
@@ -208,7 +187,6 @@ export default function RootLayout({
 
         <div className="print:hidden">
           <Chatbot />
-          <CookieBanner />
         </div>
       </body>
     </html>
