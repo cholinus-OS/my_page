@@ -8,11 +8,14 @@
     "2026-12-07-chapter2-guide.md",
     "2026-12-10-briefing-winter-knee-pain-meniscus.md",
     "2026-12-07-chapter3-guide.md",
-    "2026-11-28-chapter4-meniscus-surgery-criteria.md"
+    "2026-11-28-chapter4-meniscus-surgery-criteria.md",
+    "2026-12-09-briefing-dayvigo-insomnia-switch.md",
+    "2026-11-30-chapter1-guide.md",
+    "2026-11-30-chapter2-guide.md"
   ],
   "lastManualChapters": [
-    "Chapter 3",
-    "Chapter 4"
+    "Chapter 1",
+    "Chapter 2"
   ],
   "history": [
     {
@@ -49,6 +52,18 @@
       "manualChapters": [
         "Chapter 3",
         "Chapter 4"
+      ]
+    },
+    {
+      "sentAt": "2026-12-22",
+      "main": "2026-12-09-briefing-dayvigo-insomnia-switch.md",
+      "manuals": [
+        "2026-11-30-chapter1-guide.md",
+        "2026-11-30-chapter2-guide.md"
+      ],
+      "manualChapters": [
+        "Chapter 1",
+        "Chapter 2"
       ]
     }
   ]
