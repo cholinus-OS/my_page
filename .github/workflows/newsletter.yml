@@ -1,16 +1,19 @@
 name: Send Weekly Newsletter
 
 on:
-  schedule:
-    # 매주 화요일 오전 7시 17분(UTC 월요일 22시 17분)에 뉴스레터 발송 (정각 혼잡 회피)
-    - cron: '17 22 * * 1'
+  # 정기 발송 트리거는 Cloudflare Worker(workers/newsletter-trigger, 매주 화요일 08:00 KST)에서 단일 관리합니다.
+  # GitHub Actions schedule은 5-18시간 지연 실행되어 당일 중복 발송을 유발하므로 제거했습니다.
   workflow_dispatch:
     inputs:
       force_send:
-        description: '화요일이 아니어도 강제 발송 여부 (true/false)'
+        description: '화요일이 아니거나 당일 이미 발송했어도 강제 발송 여부 (true/false)'
         required: false
         default: false
         type: boolean
+
+concurrency:
+  group: weekly-newsletter
+  cancel-in-progress: false
 
 permissions:
   contents: write
