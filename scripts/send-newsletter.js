@@ -16,21 +16,32 @@ function loadPendingMeta() {
   }
 }
 
+function getKstDateString(dateInput = Date.now()) {
+  const date = new Date(dateInput);
+  const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+
+function loadSentHistory() {
+  if (!fs.existsSync(HISTORY_FILE)) {
+    return { sentSlugs: [], lastManualChapters: [], history: [] };
+  }
+  try {
+    const raw = JSON.parse(fs.readFileSync(HISTORY_FILE, "utf8"));
+    return {
+      sentSlugs: Array.isArray(raw.sentSlugs) ? raw.sentSlugs : [],
+      lastManualChapters: Array.isArray(raw.lastManualChapters) ? raw.lastManualChapters : [],
+      history: Array.isArray(raw.history) ? raw.history : [],
+    };
+  } catch (e) {
+    console.warn("⚠️ 기존 발송 이력 파싱 실패, 새로 초기화합니다:", e.message);
+    return { sentSlugs: [], lastManualChapters: [], history: [] };
+  }
+}
+
 function recordSentHistory(pendingMeta) {
   if (!pendingMeta || !Array.isArray(pendingMeta.sentSlugsToAdd)) return;
-  let history = { sentSlugs: [], lastManualChapters: [], history: [] };
-  if (fs.existsSync(HISTORY_FILE)) {
-    try {
-      const raw = JSON.parse(fs.readFileSync(HISTORY_FILE, "utf8"));
-      history = {
-        sentSlugs: Array.isArray(raw.sentSlugs) ? raw.sentSlugs : [],
-        lastManualChapters: Array.isArray(raw.lastManualChapters) ? raw.lastManualChapters : [],
-        history: Array.isArray(raw.history) ? raw.history : [],
-      };
-    } catch (e) {
-      console.warn("⚠️ 기존 발송 이력 파싱 실패, 새로 초기화합니다:", e.message);
-    }
-  }
+  const history = loadSentHistory();
 
   const mergedSlugs = Array.from(new Set([...history.sentSlugs, ...pendingMeta.sentSlugsToAdd]));
   history.sentSlugs = mergedSlugs;
@@ -38,7 +49,7 @@ function recordSentHistory(pendingMeta) {
     ? pendingMeta.manualChapters
     : history.lastManualChapters;
   history.history.push({
-    sentAt: pendingMeta.generatedAt || new Date().toISOString().slice(0, 10),
+    sentAt: pendingMeta.generatedAt || getKstDateString(),
     main: pendingMeta.main || "",
     manuals: Array.isArray(pendingMeta.manuals) ? pendingMeta.manuals : [],
     manualChapters: Array.isArray(pendingMeta.manualChapters) ? pendingMeta.manualChapters : [],
@@ -169,6 +180,22 @@ async function sendNewsletter() {
     console.log(`🛑 [발송 차단] 오늘은 ${dayNames[dayOfWeek]}입니다.`);
     console.log(`📌 주간 뉴스레터는 매주 [화요일]에만 정기 발송되도록 안전 잠금장치가 활성화되어 있습니다.`);
     console.log(`   (테스트나 수동 발송이 필요한 경우 FORCE_SEND=true 설정 필요)`);
+    process.exit(0);
+  }
+
+  // 1-1. 당일(KST) 중복 발송 방지 안전장치 (Same-Day Guard)
+  const todayKst = kstTime.toISOString().slice(0, 10);
+  const sentHistory = loadSentHistory();
+  const alreadySentToday = sentHistory.history.some((entry) => entry && entry.sentAt === todayKst);
+  if (alreadySentToday && !forceSend) {
+    const skipMsg = `오늘(${todayKst}) 이미 발송 완료됨 (중복 발송 방지 스킵)`;
+    console.log(`🛑 [발송 차단] ${skipMsg}`);
+    console.log(`   (재발송이 필요한 경우 FORCE_SEND=true 설정 필요)`);
+    if (process.env.GITHUB_OUTPUT) {
+      try {
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `send_summary=${skipMsg}\n`, "utf8");
+      } catch (e) {}
+    }
     process.exit(0);
   }
 

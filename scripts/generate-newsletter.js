@@ -337,6 +337,16 @@ async function generateNewsletter() {
   }
 
   const history = loadSentHistory();
+
+  // 0-1. 당일(KST) 중복 생성/발송 방지 안전장치
+  const todayKst = kstDate.toISOString().slice(0, 10);
+  const alreadySentToday = history.history.some((entry) => entry && entry.sentAt === todayKst);
+  if (alreadySentToday && !forceSend) {
+    console.log(`🛑 [생성 스킵] 오늘(${todayKst}) 이미 주간 뉴스레터가 발송되었습니다. (중복 발송 방지)`);
+    console.log('   (재발송이 필요한 경우 FORCE_SEND=true 설정 필요)');
+    process.exit(0);
+  }
+
   const { mainPost, manualPosts, mainSelectionNote } = selectNewsletterPosts(kstDate, history);
 
   console.log(`✅ 메인 브리핑 1편 선정 (${mainSelectionNote}): ${mainPost.fileName}`);
