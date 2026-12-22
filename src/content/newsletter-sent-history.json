@@ -11,11 +11,14 @@
     "2026-11-28-chapter4-meniscus-surgery-criteria.md",
     "2026-12-09-briefing-dayvigo-insomnia-switch.md",
     "2026-11-30-chapter1-guide.md",
-    "2026-11-30-chapter2-guide.md"
+    "2026-11-30-chapter2-guide.md",
+    "2026-12-08-briefing-shoulder-abduction-brace-guide.md",
+    "2026-11-30-chapter3-guide.md",
+    "2026-11-23-chapter1-guide.md"
   ],
   "lastManualChapters": [
-    "Chapter 1",
-    "Chapter 2"
+    "Chapter 3",
+    "Chapter 1"
   ],
   "history": [
     {
@@ -64,6 +67,18 @@
       "manualChapters": [
         "Chapter 1",
         "Chapter 2"
+      ]
+    },
+    {
+      "sentAt": "2026-12-22",
+      "main": "2026-12-08-briefing-shoulder-abduction-brace-guide.md",
+      "manuals": [
+        "2026-11-30-chapter3-guide.md",
+        "2026-11-23-chapter1-guide.md"
+      ],
+      "manualChapters": [
+        "Chapter 3",
+        "Chapter 1"
       ]
     }
   ]
