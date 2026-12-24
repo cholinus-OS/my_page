@@ -5,7 +5,7 @@
 ## Chapter 1. [우리 몸 사용 설명서] Chapter 1. 스쿼트할 때 사타구니 앞쪽 찝힘 방치하면 관절와순 찢어집니다: 고관절 충돌 증후군(FAI) 비수술 보호 루틴
 - 파일: `src/content/posts/2026-12-25-chapter1-hip-rehab.md`
 - 타겟 부위: 고관절 / 전개 틀: 연령·증상 체크리스트형
-- 분량: 공백 포함 5201자 (공백 제외 3415자)
+- 분량: 공백 포함 3340자 (공백 제외 2150자 수준 · 축약 정리 완료)
 - 삽입된 본문 이미지: `/hip-impingement.jpg`, `/images/half-kneeling-hip-flexor-guide.jpg`
 - 인용된 실존 PubMed 논문:
   - [The Warwick Agreement on femoroacetabular impingement syndrome (FAI syndrome): an international consensus statement](https://pubmed.ncbi.nlm.nih.gov/27629403/) (Griffin DR, *Br J Sports Med*, 2016, PMID: 27629403)
@@ -34,7 +34,7 @@
 - 파일: `src/content/posts/2026-12-25-chapter3-ankle-rehab.md`
 - 타겟 부위: 발목 / 전개 틀: 외래 사례 분석형
 - 분량: 공백 포함 3722자 (공백 제외 2207자)
-- 삽입된 본문 이미지: `/ankle-sprain.jpg`, `/ankle-instability.png`
+- 삽입된 본문 이미지: `/hallux-valgus-left-v2.jpg`, `/hallux-valgus-right-v2.jpg`
 - 인용된 실존 PubMed 논문:
   - [Tendinopathies of the foot and ankle](https://pubmed.ncbi.nlm.nih.gov/19904895/) (Simpson MR, *Am Fam Physician*, 2009, PMID: 19904895)
   - [Rehabilitation of the foot and ankle](https://pubmed.ncbi.nlm.nih.gov/7904738/) (Mascaro TB, *Orthop Clin North Am*, 1994, PMID: 7904738)
