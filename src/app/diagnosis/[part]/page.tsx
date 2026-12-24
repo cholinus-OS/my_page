@@ -40,6 +40,10 @@ export async function generateMetadata({ params }: DiagnosisPartPageProps): Prom
   return {
     title: formatSeoTitle(info.seoTitle),
     description: formatSeoDescription(info.seoDescription, `${info.partName} 자가진단`),
+    robots: {
+      index: false,
+      follow: true,
+    },
     alternates: {
       canonical: `${SITE_URL}/diagnosis/${part}/`,
     },

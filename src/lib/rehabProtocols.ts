@@ -801,10 +801,9 @@ export const SURGERY_PROTOCOLS: SurgeryProtocol[] = [
       },
     ],
     relatedGuides: [
-      { title: "연골판 절제술 수술 직후 1단계 재활 가이드", href: "/blog/2026-08-22-meniscectomy-rehab/" },
-      { title: "연골판 절제술 2주차 이후 2단계 재활 가이드", href: "/blog/2026-08-23-meniscectomy-rehab-phase2/" },
-      { title: "연골판 절제술 6주차 이후 3단계 재활 가이드", href: "/blog/2026-08-24-meniscectomy-rehab-phase3/" },
-      { title: "연골판 절제술 2-3개월차 최종 마무리 재활", href: "/blog/2026-08-25-meniscectomy-rehab-phase4/" },
+      { title: "연골판 절제술 후 0-12주 완전 재활 로드맵 (1~4단계 통합)", href: "/blog/2026-08-22-meniscectomy-rehab/" },
+      { title: "반월상연골판 파열, 꼭 수술해야 할까? 수술과 재활 기준", href: "/blog/2026-11-28-chapter4-meniscus-surgery-criteria/" },
+      { title: "무릎 수술 후 체중 부하, 언제부터 가능할까요?", href: "/blog/2026-08-03-knee-surgery-weight-bearing/" },
     ],
   },
   {

@@ -162,3 +162,11 @@
 /blog/2026-11-16-rehab-prescription-book /books/real-rehab-prescription/ 301
 /admin / 301
 /admin/ / 301
+
+# 301 Redirects for consolidated meniscectomy phase 2-4 posts -> master roadmap
+/blog/2026-08-23-meniscectomy-rehab-phase2/ /blog/2026-08-22-meniscectomy-rehab/ 301
+/blog/2026-08-23-meniscectomy-rehab-phase2 /blog/2026-08-22-meniscectomy-rehab/ 301
+/blog/2026-08-24-meniscectomy-rehab-phase3/ /blog/2026-08-22-meniscectomy-rehab/ 301
+/blog/2026-08-24-meniscectomy-rehab-phase3 /blog/2026-08-22-meniscectomy-rehab/ 301
+/blog/2026-08-25-meniscectomy-rehab-phase4/ /blog/2026-08-22-meniscectomy-rehab/ 301
+/blog/2026-08-25-meniscectomy-rehab-phase4 /blog/2026-08-22-meniscectomy-rehab/ 301

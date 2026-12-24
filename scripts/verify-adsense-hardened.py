@@ -224,6 +224,31 @@ def main():
         if ratio > MAX_TEMPLATE_RATIO:
             over_tpl.append((p["file"], round(ratio, 3)))
 
+    # 질환 사전 30개(diseases/data.json) H2/H3 동일 쌍 검사 추가
+    diseases_file = ROOT / "src/content/diseases/data.json"
+    disease_h_dup = []
+    if diseases_file.exists():
+        diseases_data = json.loads(diseases_file.read_text(encoding="utf-8"))
+        d_heads = []
+        for d in diseases_data:
+            hs = set(
+                re.sub(r"[^가-힣a-zA-Z0-9]", "", re.sub(r"^\s*#{2,3}\s*", "", l).lower())
+                for l in d.get("description", "").splitlines()
+                if re.match(r"^\s*#{2,3}\s+", l)
+            )
+            hs = {h for h in hs if len(h) > 3}
+            d_heads.append((d.get("id", ""), hs))
+        for i in range(len(d_heads)):
+            for j in range(i + 1, len(d_heads)):
+                a_id, a_h = d_heads[i]
+                b_id, b_h = d_heads[j]
+                if a_h and b_h:
+                    inter_d = a_h & b_h
+                    if len(inter_d) >= 3 and len(inter_d) == min(len(a_h), len(b_h)):
+                        disease_h_dup.append((a_id, b_id, len(inter_d)))
+    if disease_h_dup:
+        errors.append(f"[G1] 질환 사전 H2/H3 3개 이상 100% 동일 쌍 {len(disease_h_dup)}건: {disease_h_dup[:3]}")
+
     if max_5g[0] >= MAX_5GRAM_CONTAINMENT:
         errors.append(f"[G1] 5-gram 반복률 초과: {max_5g[0]:.3f} ({max_5g[1]} <-> {max_5g[2]})")
     if h_dup_pairs:
@@ -232,7 +257,7 @@ def main():
         errors.append(f"[G1] 3편 이상 반복 문단 {len(rep3)}건")
     if over_tpl:
         errors.append(f"[G1] 반복 템플릿 비율 >20% 문서 {len(over_tpl)}건: {over_tpl[:3]}")
-    print(f"  최대 5-gram={max_5g[0]:.4f} ({max_5g[1]} <-> {max_5g[2]}), H2 100%중복={len(h_dup_pairs)}, 반복문단(>=3)={len(rep3)}")
+    print(f"  최대 5-gram={max_5g[0]:.4f} ({max_5g[1]} <-> {max_5g[2]}), H2 100%중복(블로그={len(h_dup_pairs)}, 질환={len(disease_h_dup)}), 반복문단(>=3)={len(rep3)}")
 
     # ---------------------------------------------------------
     # G2: 학술 인용 진위(PMID 실존 + 제목/연도 일치) & 외부 URL 404 검사
@@ -442,7 +467,7 @@ def main():
             errors.append(f"[G5] 제외 경로 {ex_rel}에 adsbygoogle.js 정적 노출")
 
     ads_tsx = (ROOT / "src/components/AdSenseScript.tsx").read_text(encoding="utf-8")
-    for req_tok in ["usePathname", "search", "category", "/books"]:
+    for req_tok in ["usePathname", "search", "category", "/books", "/about", "/tools", "/diagnosis", "/manual"]:
         if req_tok not in ads_tsx:
             errors.append(f"[G5] AdSenseScript.tsx에 필수 가드 '{req_tok}' 누락")
 

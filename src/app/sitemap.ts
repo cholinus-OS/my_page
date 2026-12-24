@@ -2,7 +2,6 @@ import { MetadataRoute } from "next";
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
-import { DIAGNOSIS_PARTS } from "@/lib/diagnosis";
 import { getAllBooks } from "@/lib/books";
 import { LATEST_MEDICAL_REVIEW_DATE, SITE_URL } from "@/lib/seo";
 
@@ -65,13 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  const diagnosisUrls: MetadataRoute.Sitemap = DIAGNOSIS_PARTS.map((item) => ({
-    url: `${baseUrl}/diagnosis/${item.part}/`,
-    lastModified: defaultReviewDate,
-    changeFrequency: "monthly",
-    priority: 0.7,
-  }));
-
   const bookUrls: MetadataRoute.Sitemap = getAllBooks().map((book) => ({
     url: `${baseUrl}/books/${book.slug}/`,
     lastModified: new Date(book.publishedDate),
@@ -117,28 +109,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/manual/`,
-      lastModified: defaultReviewDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
       url: `${baseUrl}/books/`,
       lastModified: new Date("2026-12-07"),
       changeFrequency: "monthly",
       priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/knee-story/`,
-      lastModified: defaultReviewDate,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/shoulder-story/`,
-      lastModified: defaultReviewDate,
-      changeFrequency: "weekly",
-      priority: 0.7,
     },
     {
       url: `${baseUrl}/about/`,
@@ -170,7 +144,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.4,
     },
-    ...diagnosisUrls,
     ...bookUrls,
     ...diseaseUrls,
     ...postUrls,

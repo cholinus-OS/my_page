@@ -11,7 +11,20 @@ const BLOCKED_PATH_PREFIXES = [
   "/contact",
   "/break",
   "/books",
+  "/about",
+  "/tools",
+  "/diagnosis",
+  "/manual",
+  "/knee-story",
+  "/shoulder-story",
 ];
+
+const BLOCKED_EXACT_PATHS = new Set([
+  "/blog",
+  "/blog/",
+  "/disease",
+  "/disease/",
+]);
 
 const BLOCKED_QUERY_KEYS = ["search", "category"];
 
@@ -24,9 +37,11 @@ export default function AdSenseScript() {
 
     const evaluate = () => {
       const pathname = (pathnameFromRouter || window.location.pathname).toLowerCase();
-      const isBlockedPath = BLOCKED_PATH_PREFIXES.some(
-        (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
-      );
+      const isBlockedPath =
+        BLOCKED_EXACT_PATHS.has(pathname) ||
+        BLOCKED_PATH_PREFIXES.some(
+          (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
+        );
 
       const params = new URLSearchParams(window.location.search);
       const hasBlockedQuery = BLOCKED_QUERY_KEYS.some((key) => params.has(key));
