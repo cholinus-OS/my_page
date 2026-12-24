@@ -1,0 +1,210 @@
+{
+  "neck": [
+    {
+      "path": "/images/cervical-extension-flexion-guide.jpg",
+      "alt": "경추 신전 및 굴곡 정렬과 안전한 목 스트레칭 가이드",
+      "tags": ["거북목", "일자목", "경추", "목통증", "자세"]
+    },
+    {
+      "path": "/cervical-herniation-detail.jpg",
+      "alt": "경추 추간판 탈출증과 신경근 압박 위치 해부학 일러스트",
+      "tags": ["목디스크", "신경근", "방사통", "저림"]
+    },
+    {
+      "path": "/turtle-neck-detail.jpg",
+      "alt": "거북목 증후군에서의 머리 전방 이동과 목 근육 과부하 비교",
+      "tags": ["거북목", "스마트폰", "사무실", "자세교정"]
+    },
+    {
+      "path": "/images/band-face-pull-guide.jpg",
+      "alt": "목과 등 상부 안정화를 돕는 밴드 페이스 풀 운동 자세",
+      "tags": ["페이스풀", "흉추", "경추안정화", "밴드운동"]
+    }
+  ],
+  "waist": [
+    {
+      "path": "/lumbar-herniation-detail.jpg",
+      "alt": "요추 추간판 구조와 신경 압박 기전 해부학 설명",
+      "tags": ["허리디스크", "요통", "척추", "신경압박"]
+    },
+    {
+      "path": "/spinal-stenosis.jpg",
+      "alt": "척추관 협착증에서 신경 통로가 좁아지는 해부학 단면",
+      "tags": ["협착증", "노년기", "보행", "다리저림"]
+    },
+    {
+      "path": "/images/office_core_stretch_1786622198393.png",
+      "alt": "직장인 좌식 요통 예방을 위한 의자 코어 스트레칭",
+      "tags": ["직장인", "의자", "코어", "요통예방"]
+    },
+    {
+      "path": "/world-greatest-stretch.png",
+      "alt": "고관절과 흉추 가동성을 동시에 깨우는 전신 스트레칭",
+      "tags": ["워밍업", "가동성", "허리보호", "스포츠"]
+    }
+  ],
+  "shoulder": [
+    {
+      "path": "/images/shoulder-triangle-alliance-1-normal-vs-compensation.png",
+      "alt": "정상 어깨 움직임과 상부 승모근 보상 동작 비교",
+      "tags": ["견갑골", "어깨충돌", "보상동작", "자세"]
+    },
+    {
+      "path": "/images/shoulder-triangle-alliance-2-forward-head-impingement.png",
+      "alt": "거북목과 라운드숄더가 어깨 힘줄 충돌을 유발하는 원리",
+      "tags": ["라운드숄더", "충돌증후군", "거북목", "어깨통증"]
+    },
+    {
+      "path": "/frozen-shoulder.jpg",
+      "alt": "유착성 관절낭염(오십견)의 관절막 구축과 통증 부위",
+      "tags": ["오십견", "동결견", "중년기", "관절범위"]
+    },
+    {
+      "path": "/images/shoulder-triangle-alliance-3-scapular-movements.png",
+      "alt": "날개뼈(견갑골) 후인, 하강, 상방회전 기본 움직임 방향",
+      "tags": ["견갑골", "안정화", "날개뼈", "재활운동"]
+    }
+  ],
+  "elbow": [
+    {
+      "path": "/tennis-elbow-detail.jpg",
+      "alt": "외측 상과염(테니스 엘보) 힘줄 손상 위치와 통증 범위",
+      "tags": ["테니스엘보", "외측상과염", "팔꿈치통증", "힘줄"]
+    },
+    {
+      "path": "/golf-elbow-detail.jpg",
+      "alt": "내측 상과염(골프 엘보) 손목 굴곡근 부착부 해부학 구조",
+      "tags": ["골프엘보", "내측상과염", "팔꿈치안쪽", "과사용"]
+    },
+    {
+      "path": "/cubital-tunnel.jpg",
+      "alt": "팔꿈치 터널 증후군에서 척골신경이 압박되는 경로",
+      "tags": ["주관증후군", "척골신경", "손저림", "팔꿈치"]
+    },
+    {
+      "path": "/images/elbow-eccentric-contraction.jpg",
+      "alt": "팔꿈치 힘줄 강화를 위한 전완부 신장성 수축 운동",
+      "tags": ["신장성수축", "테니스엘보", "재활운동", "덤벨"]
+    }
+  ],
+  "wrist": [
+    {
+      "path": "/carpal-tunnel.jpg",
+      "alt": "손목 터널 증후군(수근관 증후군)의 정중신경 압박 구조",
+      "tags": ["수근관증후군", "손목터널", "손가락저림", "야간통"]
+    },
+    {
+      "path": "/trigger-finger.jpg",
+      "alt": "방아쇠 손가락(굴곡건 건초염) A1 활차 마찰 해부학",
+      "tags": ["방아쇠수지", "건초염", "손가락통증", "스마트폰"]
+    },
+    {
+      "path": "/images/wrist-exercise-1.jpg",
+      "alt": "손목 안정성 회복을 위한 전완부 스트레칭 및 정렬 운동",
+      "tags": ["손목운동", "전완근", "손목염좌", "예방"]
+    },
+    {
+      "path": "/images/wrist-exercise-2.jpg",
+      "alt": "손목 중립 정렬을 유지한 상태의 가벼운 밴드 저항 훈련",
+      "tags": ["손목강화", "TFCC", "웨이트", "중립그립"]
+    }
+  ],
+  "hip": [
+    {
+      "path": "/hip-impingement.jpg",
+      "alt": "고관절 충돌 증후군(FAI)의 관절 내 충돌 부위 일러스트",
+      "tags": ["고관절충돌", "사타구니통증", "서혜부", "비구순"]
+    },
+    {
+      "path": "/images/half-kneeling-hip-flexor-guide.jpg",
+      "alt": "장요근 이완과 골반 중립 회복을 위한 반무릎 꿇기 스트레칭",
+      "tags": ["장요근", "고관절스트레칭", "골반", "좌식생활"]
+    },
+    {
+      "path": "/images/beginner-hip-flexor-guide.jpg",
+      "alt": "초보자용 고관절 굴곡근 이완 및 엉덩이 안정화 자세",
+      "tags": ["고관절", "둔근", "초보자", "홈트"]
+    },
+    {
+      "path": "/images/posts/2026-12-03-fall-hip-fracture/img1.png",
+      "alt": "겨울철 낙상 시 고관절 골절 위험과 보호 포인트 안내",
+      "tags": ["낙상예방", "노년기", "고관절골절", "균형"]
+    }
+  ],
+  "knee": [
+    {
+      "path": "/images/runner_knee_anatomy.png",
+      "alt": "러너스 니(슬개대퇴통증·장경인대) 해부학적 통증 위치",
+      "tags": ["러너스니", "장경인대", "러닝", "무릎통증"]
+    },
+    {
+      "path": "/images/knee_cartilage_protection_1786622211078.png",
+      "alt": "무릎 연골 보호를 위한 허벅지 근력 완충 구조 설명",
+      "tags": ["연골보호", "무릎관절염", "대퇴사두근", "근력"]
+    },
+    {
+      "path": "/images/pain-traffic-light-1.png",
+      "alt": "운동 중 관절 통증 강도 조절을 위한 신호등 기준 안내",
+      "tags": ["통증기준", "운동강도", "안전기준", "스포츠"]
+    },
+    {
+      "path": "/knee-eccentric-exercise.jpg",
+      "alt": "무릎 힘줄과 연골 부담을 줄이는 하체 신장성 근력 운동",
+      "tags": ["신장성운동", "무릎재활", "슬개건", "하체"]
+    }
+  ],
+  "ankle": [
+    {
+      "path": "/ankle-sprain.jpg",
+      "alt": "발목 염좌 시 흔히 손상되는 외측 인대 해부학 위치",
+      "tags": ["발목염좌", "인대손상", "접질림", "스포츠부상"]
+    },
+    {
+      "path": "/ankle-instability.png",
+      "alt": "만성 발목 불안정증과 재접질림을 유발하는 균형 저하 기전",
+      "tags": ["발목불안정증", "고유수용성감각", "균형훈련", "비골근"]
+    },
+    {
+      "path": "/images/short-foot-exercise-guide.jpg",
+      "alt": "발바닥 아치와 족저근막 지지력을 키우는 숏풋(Short Foot) 운동",
+      "tags": ["평발", "족저근막염", "숏풋", "보행"]
+    },
+    {
+      "path": "/images/differential-gastro-soleus-stretch-guide.png",
+      "alt": "비복근과 가자미근을 구분해 시행하는 종아리 스트레칭",
+      "tags": ["아킬레스건", "종아리", "비복근", "가자미근"]
+    },
+    {
+      "path": "/images/ankle_sprain_prevention_1786622190001.png",
+      "alt": "발목 염좌 예방 및 발목 주변 안정화 스트레칭 가이드",
+      "tags": ["발목염좌", "예방", "발목강화", "종아리"]
+    }
+  ],
+  "systemic": [
+    {
+      "path": "/osteoporosis-detail.png",
+      "alt": "정상 뼈와 골다공증 뼈의 미세 해면골 밀도 변화 비교",
+      "tags": ["골다공증", "골밀도", "폐경기", "노년기"]
+    },
+    {
+      "path": "/sarcopenia-detail.jpg",
+      "alt": "노년기 근감소증 진행에 따른 허벅지 근육량 감소 비교",
+      "tags": ["근감소증", "노년기", "하체근력", "단백질"]
+    },
+    {
+      "path": "/images/beginner-acsm-exercise-guide.png",
+      "alt": "생애주기별 안전한 유산소 및 저항 운동 처방 기본 원칙",
+      "tags": ["ACSM", "유산소", "근력운동", "기초체력"]
+    },
+    {
+      "path": "/images/five-exercise-routine-guide.jpg",
+      "alt": "균형 잡힌 주간 운동 루틴과 회복 설계 가이드",
+      "tags": ["운동루틴", "회복", "건강습관", "전신"]
+    },
+    {
+      "path": "/images/proper-walking-posture-guide.jpg",
+      "alt": "관절 충격을 줄이는 올바른 보행 자세와 체중 이동 순서",
+      "tags": ["보행자세", "걷기", "일상습관", "전신"]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "chapter": 1,
+    "partKey": "ankle",
+    "partKo": "발목",
+    "topic": "새해 러닝·등산 후 아킬레스건·발뒤꿈치 통증, 멈춰야 할 신호와 신장성 강화 루틴",
+    "pubmedQuery": "achilles tendinopathy eccentric exercise rehabilitation guideline",
+    "searchIntent": "아킬레스건 통증, 러닝 뒤꿈치 통증"
+  },
+  {
+    "chapter": 1,
+    "partKey": "wrist",
+    "partKo": "손목",
+    "topic": "클라이밍·배드민턴·골프 중 새끼손가락 쪽 손목 통증, TFCC 손상 예방과 중립 그립 훈련",
+    "pubmedQuery": "triangular fibrocartilage complex injury wrist conservative rehabilitation",
+    "searchIntent": "손목 바깥쪽 통증, TFCC 운동"
+  },
+  {
+    "chapter": 1,
+    "partKey": "hip",
+    "partKo": "고관절",
+    "topic": "스쿼트·달리기 후 사타구니 앞쪽 찝힘, 고관절 충돌 증후군(FAI) 비수술 보호 루틴",
+    "pubmedQuery": "femoroacetabular impingement syndrome conservative exercise rehabilitation",
+    "searchIntent": "사타구니 통증, 스쿼트 고관절 찝힘"
+  },
+  {
+    "chapter": 1,
+    "partKey": "elbow",
+    "partKo": "팔꿈치",
+    "topic": "테니스·배드민턴·헬스 후 팔꿈치 안쪽·바깥쪽 찌릿함, 상과염 힘줄 강화 3단계",
+    "pubmedQuery": "lateral epicondylitis eccentric strengthening exercise systematic review",
+    "searchIntent": "테니스 엘보 운동, 팔꿈치 통증 재활"
+  },
+  {
+    "chapter": 1,
+    "partKey": "ankle",
+    "partKo": "발목",
+    "topic": "자꾸 발목을 삐끗하는 만성 불안정증, 인대 회복보다 먼저 챙길 고유감각 균형 훈련",
+    "pubmedQuery": "chronic ankle instability proprioception balance training rehabilitation",
+    "searchIntent": "발목 자주 삐는 이유, 발목 불안정증 운동"
+  },
+  {
+    "chapter": 2,
+    "partKey": "wrist",
+    "partKo": "손목",
+    "topic": "밤마다 손끝이 저려 깨는 수근관증후군, 야간 부목 착용법과 정중신경 활주 루틴",
+    "pubmedQuery": "carpal tunnel syndrome median nerve gliding splint conservative treatment",
+    "searchIntent": "수근관증후군 자가진단, 손목터널증후군 운동"
+  },
+  {
+    "chapter": 2,
+    "partKey": "neck",
+    "partKo": "목",
+    "topic": "뒷목·날개뼈 결림이 거북목일까 목디스크일까, 의심 신호 구별과 경추 안정화 5분 루틴",
+    "pubmedQuery": "cervical radiculopathy neck pain exercise stabilization guideline",
+    "searchIntent": "목디스크 자가진단, 뒷목 뻐근함 스트레칭"
+  },
+  {
+    "chapter": 2,
+    "partKey": "ankle",
+    "partKo": "발목",
+    "topic": "오래 걸으면 발바닥 아치가 무너지는 평발·족저근막 통증, 숏풋 운동과 신발 선택 기준",
+    "pubmedQuery": "plantar fasciitis intrinsic foot muscle short foot exercise",
+    "searchIntent": "족저근막염 운동, 아침 첫발 뒤꿈치 통증"
+  },
+  {
+    "chapter": 2,
+    "partKey": "elbow",
+    "partKo": "팔꿈치",
+    "topic": "스마트폰 볼 때 약지·새끼손가락이 저린 팔꿈치 터널 증후군, 야간 팔꿈치 꺾임 교정법",
+    "pubmedQuery": "cubital tunnel syndrome ulnar nerve conservative splinting ergonomics",
+    "searchIntent": "새끼손가락 저림, 팔꿈치 터널 증후군"
+  },
+  {
+    "chapter": 2,
+    "partKey": "hip",
+    "partKo": "고관절",
+    "topic": "오래 앉아 있다 일어나면 엉덩이·허리가 당기는 장요근 단축, 사무실 5분 리셋 자세",
+    "pubmedQuery": "hip flexor tightness sitting low back pain stretching exercise",
+    "searchIntent": "장요근 스트레칭, 앉았다 일어날 때 골반 통증"
+  },
+  {
+    "chapter": 3,
+    "partKey": "hip",
+    "partKo": "고관절",
+    "topic": "겨울 빙판길 낙상 후 고관절·손목 골절 위험, 단순 타박상과 숨은 골절을 가르는 응급 기준",
+    "pubmedQuery": "older adults fall prevention hip fracture occult fracture screening",
+    "searchIntent": "빙판길 낙상 고관절, 노인 낙상 골절 증상"
+  },
+  {
+    "chapter": 3,
+    "partKey": "systemic",
+    "partKo": "전신",
+    "topic": "골다공증 진단 후 무조건 걸으면 될까? 척추 압박골절 피하는 안전한 체중부하 운동법",
+    "pubmedQuery": "osteoporosis safe resistance weight bearing exercise fracture prevention",
+    "searchIntent": "골다공증 운동 주의사항, 뼈 건강 근력운동"
+  },
+  {
+    "chapter": 3,
+    "partKey": "wrist",
+    "partKo": "손목",
+    "topic": "50대 이후 아침에 손가락이 굳고 펴질 때 딸깍거리는 방아쇠수지, 온찜질과 힘줄 활주 기준",
+    "pubmedQuery": "trigger finger stenosing tenosynovitis conservative splinting exercise",
+    "searchIntent": "손가락 딸깍거림, 방아쇠수지 자가관리"
+  },
+  {
+    "chapter": 3,
+    "partKey": "systemic",
+    "partKo": "전신",
+    "topic": "60대 이후 종아리 둘레가 줄고 계단이 버거운 근감소증, 식사당 단백질과 의자 하체 운동",
+    "pubmedQuery": "sarcopenia older adults resistance training protein intake consensus",
+    "searchIntent": "근감소증 자가진단, 노인 하체 근력 운동"
+  },
+  {
+    "chapter": 3,
+    "partKey": "ankle",
+    "partKo": "발목",
+    "topic": "중장년층에서 발볼이 넓어지고 엄지가 휘는 무지외반증, 수술 전 신발·보조기·발가락 운동 기준",
+    "pubmedQuery": "hallux valgus conservative management footwear intrinsic exercise",
+    "searchIntent": "무지외반증 교정 운동, 엄지발가락 안쪽 통증"
+  }
+]
