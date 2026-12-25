@@ -85,6 +85,6 @@ thumbnail: "/images/meniscectomy-thumbnail.jpg"
 
 ### 참고 문헌 및 관련 가이드
 
-- Logerstedt DS, Scalzitti DA, Bennell KL, et al. Knee pain and mobility impairments: meniscal and articular cartilage lesions revision 2018. *Journal of Orthopaedic & Sports Physical Therapy*. 2018;48(2):A1-A50. ([PubMed: 29390942](https://pubmed.ncbi.nlm.nih.gov/29390942/))
+- Logerstedt DS, Scalzitti DA, Bennell KL, et al. Knee pain and mobility impairments: meniscal and articular cartilage lesions revision 2018. *Journal of Orthopaedic & Sports Physical Therapy*. 2018;48(2):A1-A50. ([PubMed: 29385940](https://pubmed.ncbi.nlm.nih.gov/29385940/))
 - Beaufils P, Becker R, Kopf S, et al. Surgical management of degenerative meniscus lesions: the 2016 ESSKA meniscus consensus. *Knee Surgery, Sports Traumatology, Arthroscopy*. 2017;25(2):335-346. ([PubMed: 28210788](https://pubmed.ncbi.nlm.nih.gov/28210788/))
 - 내 수술 날짜를 입력해 오늘의 정확한 경과 주차와 허용 동작을 확인하려면 [무릎·어깨 수술 후 재활 주차 계산기](/tools/rehab-timeline/)를 이용해 보시고, 반월상연골판 파열 자체의 수술 여부가 궁금하다면 [[우리 몸 사용 설명서] Chapter 4. 무릎 반월상연골판 파열, 꼭 수술해야 할까? 전문의가 알려주는 수술과 재활의 기준](/blog/2026-11-28-chapter4-meniscus-surgery-criteria/)을 함께 참고하시기 바랍니다.

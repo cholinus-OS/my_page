@@ -88,5 +88,5 @@ thumbnail: "/blog-images/IMG_0020_cover.jpg"
 
 무릎 수술 후 시기별 체중 부하 허용 기준은 [[센터장 브리핑] 무릎 수술 후 체중 부하, 과연 언제부터 가능할까요? (수술별 맞춤 재활 가이드)](/blog/2026-08-03-knee-surgery-weight-bearing/)에서, 내 수술 날짜에 따른 주차별 허용 동작은 [무릎·어깨 수술 후 재활 주차 계산기](/tools/rehab-timeline/)에서 바로 확인해 보실 수 있습니다.
 
-- Escamilla RF, Macleod TD, Wilk KE, et al. Cruciate ligament loading during common knee rehabilitation exercises. *Proceedings of the Institution of Mechanical Engineers, Part H*. 2012;226(9):670-680. ([PubMed: 23094462](https://pubmed.ncbi.nlm.nih.gov/23094462/))
+- Escamilla RF, Macleod TD, Wilk KE, et al. Cruciate ligament loading during common knee rehabilitation exercises. *Proceedings of the Institution of Mechanical Engineers, Part H*. 2012;226(9):670-680. ([PubMed: 23025167](https://pubmed.ncbi.nlm.nih.gov/23025167/))
 - Logerstedt DS, Scalzitti D, Risberg MA, et al. Knee stability and movement coordination impairments: knee ligament sprain revision 2017. *Journal of Orthopaedic & Sports Physical Therapy*. 2017;47(11):A1-A47. ([PubMed: 29089004](https://pubmed.ncbi.nlm.nih.gov/29089004/))
