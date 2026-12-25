@@ -12,7 +12,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
-import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
+import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, extractTitleBadges, formatDisplayTitle, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 import React from "react";
 
 interface TocItem {
@@ -165,7 +165,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
       canonical: `https://cholinus-exerciseismedicine.com/blog/${slug}/`,
     },
     openGraph: {
-      title: post.title,
+      title: formatDisplayTitle(post.title),
       description: post.summary,
       type: "article",
       url: `https://cholinus-exerciseismedicine.com/blog/${slug}/`,
@@ -174,7 +174,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
           url: post.thumbnail.startsWith('http') ? post.thumbnail : `https://cholinus-exerciseismedicine.com${post.thumbnail}`,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: formatDisplayTitle(post.title),
         }
       ] : [
         {
@@ -187,7 +187,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
+      title: formatDisplayTitle(post.title),
       description: post.summary,
       images: post.thumbnail ? [post.thumbnail.startsWith('http') ? post.thumbnail : `https://cholinus-exerciseismedicine.com${post.thumbnail}`] : ["https://cholinus-exerciseismedicine.com/hero-bg.jpg"],
     }
@@ -371,10 +371,21 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
         {/* 헤더 영역 */}
         <header className="border-b border-slate-100 pb-6 mb-8">
-          <div className="flex flex-wrap items-center gap-3 text-xs mb-4">
-            <span className="inline-flex items-center gap-1 rounded bg-teal-50 px-2.5 py-1 font-semibold text-teal-700">
-              {post.category}
-            </span>
+          <div className="flex flex-wrap items-center gap-2 text-xs mb-4">
+            {extractTitleBadges(post.title).length > 0 ? (
+              extractTitleBadges(post.title).map((badge) => (
+                <span
+                  key={badge}
+                  className="inline-flex items-center gap-1 rounded bg-teal-50 px-2.5 py-1 font-semibold text-teal-700"
+                >
+                  {badge}
+                </span>
+              ))
+            ) : (
+              <span className="inline-flex items-center gap-1 rounded bg-teal-50 px-2.5 py-1 font-semibold text-teal-700">
+                {post.category}
+              </span>
+            )}
             <span className="flex items-center gap-1 text-slate-400">
               <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
               {post.date}
@@ -385,7 +396,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             </span>
           </div>
           <h1 className="text-2xl font-black text-slate-900 sm:text-3xl leading-tight mb-6">
-            {post.title}
+            {formatDisplayTitle(post.title)}
           </h1>
           {post.thumbnail && (
             <div className="relative w-full rounded-2xl overflow-hidden mb-6 shadow-sm bg-slate-50 flex items-center justify-center">
@@ -581,7 +592,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           {prevPost ? (
             <Link href={`/blog/${prevPost.slug}/`} className="group flex flex-1 flex-col items-start rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-500/50 hover:shadow-sm transition">
               <span className="text-xs font-semibold text-slate-400 mb-1 flex items-center gap-1"><ChevronLeft className="h-3 w-3" aria-hidden="true" /> 이전 글</span>
-              <span className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-teal-700 transition">{prevPost.title}</span>
+              <span className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-teal-700 transition">{formatDisplayTitle(prevPost.title)}</span>
             </Link>
           ) : (
             <div className="flex-1"></div>
@@ -589,7 +600,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
           {nextPost ? (
             <Link href={`/blog/${nextPost.slug}/`} className="group flex flex-1 flex-col items-end rounded-2xl border border-slate-200 bg-white p-4 hover:border-teal-500/50 hover:shadow-sm transition text-right">
               <span className="text-xs font-semibold text-slate-400 mb-1 flex items-center gap-1">다음 글 <ChevronRight className="h-3 w-3" aria-hidden="true" /></span>
-              <span className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-teal-700 transition">{nextPost.title}</span>
+              <span className="text-sm font-bold text-slate-800 line-clamp-1 group-hover:text-teal-700 transition">{formatDisplayTitle(nextPost.title)}</span>
             </Link>
           ) : (
             <div className="flex-1"></div>
@@ -620,7 +631,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     <span>{relatedPost.date}</span>
                   </div>
                   <h4 className="text-sm font-bold text-slate-800 line-clamp-2 group-hover:text-teal-700 transition">
-                    {relatedPost.title}
+                    {formatDisplayTitle(relatedPost.title)}
                   </h4>
                 </div>
                 <div className="mt-4 flex items-center justify-end text-xs font-semibold text-teal-600 opacity-0 group-hover:opacity-100 transition">

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
 import { DIAGNOSIS_PARTS, getDiagnosisPartInfo } from "@/lib/diagnosis";
-import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL, formatDisplayTitle, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 import SelfDiagnosis from "@/components/SelfDiagnosis";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
@@ -300,7 +300,7 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
                 className="rounded-2xl border border-slate-200 p-4 hover:border-teal-300 hover:bg-teal-50/30 transition"
               >
                 <span className="text-[11px] font-semibold text-teal-700">{post.category}</span>
-                <h3 className="mt-1 text-sm font-bold text-slate-900 line-clamp-2">{post.title}</h3>
+                <h3 className="mt-1 text-sm font-bold text-slate-900 line-clamp-2">{formatDisplayTitle(post.title)}</h3>
                 <p className="mt-1 text-xs text-slate-500 line-clamp-2">{post.summary}</p>
               </Link>
             ))}

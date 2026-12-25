@@ -6,6 +6,7 @@ import BookStoreButton from "@/components/BookStoreButton";
 import AdSenseScript from "@/components/AdSenseScript";
 import { getSortedPostsData } from "@/lib/posts";
 import { getPublishedBooks, getPrimaryStore } from "@/lib/books";
+import { formatDisplayTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -575,7 +576,7 @@ export default function Home() {
                       <h3 className="mt-2 text-base font-bold text-slate-900 group-hover:text-teal-600 transition">
                         <Link href={`/blog/${blog.slug}/`} className="focus:outline-none">
                           <span className="absolute inset-0 z-0" aria-hidden="true" />
-                          {blog.title}
+                          {formatDisplayTitle(blog.title)}
                         </Link>
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-500 line-clamp-2">

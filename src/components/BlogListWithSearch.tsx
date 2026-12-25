@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Calendar, ChevronRight, Search, X } from "lucide-react";
+import { extractTitleBadges, formatDisplayTitle } from "@/lib/seo";
 
 interface PostItem {
   slug: string;
@@ -118,12 +119,18 @@ export default function BlogListWithSearch({ initialPosts }: BlogListWithSearchP
               {/* 왼쪽 텍스트 설명 영역 */}
               <div className="flex-grow flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-3 text-xs">
-                    {post.category && (
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    {extractTitleBadges(post.title).length > 0 ? (
+                      extractTitleBadges(post.title).map((badge) => (
+                        <span key={badge} className="inline-flex items-center gap-1 rounded bg-teal-50 px-2 py-1 font-semibold text-teal-700">
+                          {badge}
+                        </span>
+                      ))
+                    ) : post.category ? (
                       <span className="inline-flex items-center gap-1 rounded bg-teal-50 px-2 py-1 font-semibold text-teal-700">
                         {post.category}
                       </span>
-                    )}
+                    ) : null}
                     <span className="flex items-center gap-1 text-slate-400">
                       <Calendar className="h-3 w-3" />
                       {post.date}
@@ -133,7 +140,7 @@ export default function BlogListWithSearch({ initialPosts }: BlogListWithSearchP
                   <h2 className="mt-4 text-xl font-bold text-slate-900 group-hover:text-teal-600 transition">
                     <Link href={`/blog/${post.slug}/`} className="focus:outline-none">
                       <span className="absolute inset-0 z-0" aria-hidden="true" />
-                      {post.title}
+                      {formatDisplayTitle(post.title)}
                     </Link>
                   </h2>
                   

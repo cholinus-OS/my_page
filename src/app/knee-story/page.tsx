@@ -3,7 +3,7 @@ import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
 import { ChevronRight, ArrowLeft, BookOpen, Activity, HeartPulse, Award, ShieldAlert } from "lucide-react";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
-import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
+import { LATEST_MEDICAL_REVIEW_DATE, formatDisplayTitle } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -84,7 +84,7 @@ export default function KneeStoryPage() {
                   </div>
                   <h3 className="mt-3 text-base font-bold text-slate-900 group-hover:text-teal-600 transition">
                     <Link href={`/blog/${post.slug}/`} className="hover:underline">
-                      {post.title}
+                      {formatDisplayTitle(post.title)}
                     </Link>
                   </h3>
                   <p className="mt-2 text-xs text-slate-500 leading-relaxed line-clamp-3">
@@ -165,7 +165,7 @@ export default function KneeStoryPage() {
                     <h3 className="mt-2 text-base font-bold text-slate-900 group-hover:text-teal-600 transition">
                       <Link href={`/blog/${post.slug}/`} className="focus:outline-none">
                         <span className="absolute inset-0 z-0" aria-hidden="true" />
-                        {post.title}
+                        {formatDisplayTitle(post.title)}
                       </Link>
                     </h3>
                     <p className="mt-2 text-xs text-slate-500 leading-relaxed line-clamp-2">

@@ -15,7 +15,7 @@ import type { Metadata } from "next";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import { getSortedPostsData } from "@/lib/posts";
-import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, YOUTUBE_CHANNEL_URL, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
+import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, YOUTUBE_CHANNEL_URL, formatDisplayTitle, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -580,7 +580,7 @@ export default async function DiseasePage({ params }: PageProps) {
                   관련 브리핑
                 </span>
                 <h4 className="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-teal-700 line-clamp-2 leading-snug">
-                  {post.title}
+                  {formatDisplayTitle(post.title)}
                 </h4>
               </div>
               <span className="mt-2.5 inline-flex items-center text-[11px] font-semibold text-teal-600">

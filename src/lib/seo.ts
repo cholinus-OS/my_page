@@ -7,12 +7,28 @@ export const LATEST_MEDICAL_REVIEW_DATE = "2026-12-11";
 
 const TITLE_SUFFIX = " | 바른관절 헬프센터";
 
+const TITLE_PREFIX_PATTERN = /^(?:\[(?:센터장\s*브리핑|우리\s*몸\s*사용\s*설명서)\]\s*|Chapter\s*\d+\s*[.\-:]?\s*)+/i;
+
+export function formatDisplayTitle(rawTitle: string): string {
+  const clean = (rawTitle || "").replace(/\s+/g, " ").trim();
+  return clean.replace(TITLE_PREFIX_PATTERN, "").trim() || clean;
+}
+
+export function extractTitleBadges(rawTitle: string): string[] {
+  const badges: string[] = [];
+  if (/\[센터장\s*브리핑\]/.test(rawTitle)) {
+    badges.push("센터장 브리핑");
+  }
+  const chMatch = rawTitle.match(/Chapter\s*(\d+)/i);
+  if (chMatch) {
+    badges.push(`Chapter ${chMatch[1]}`);
+  }
+  return badges;
+}
+
 export function formatSeoTitle(rawTitle: string): string {
   // 검색엔진 <title>에서는 앞쪽 고정 말머리를 덜어내고 핵심 질환·증상 키워드를 맨 앞에 배치
-  // (화면 본문 <h1>에는 원문 말머리 유지)
-  let clean = rawTitle.replace(/\s+/g, " ").trim();
-  const prefixPattern = /^(?:\[(?:센터장\s*브리핑|우리\s*몸\s*사용\s*설명서)\]\s*|Chapter\s*\d+\s*[.\-:]?\s*)+/i;
-  clean = clean.replace(prefixPattern, "").trim() || rawTitle.replace(/\s+/g, " ").trim();
+  const clean = formatDisplayTitle(rawTitle);
 
   const maxBase = 60 - TITLE_SUFFIX.length; // 48 chars
   let base = clean;
