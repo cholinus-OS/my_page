@@ -9,8 +9,6 @@ export interface RehabExercise {
   isCore: boolean;
   image?: string | null;
   imageAlt: string;
-  /** 방식 3 확장 슬롯: 추후 유튜브 쇼츠/시연 영상 URL을 입력하면 '영상 보기' 탭이 자동 활성화됩니다. */
-  videoUrl?: string;
   holdSeconds: number;
   holdLabel: string;
   recommendedSets: number;

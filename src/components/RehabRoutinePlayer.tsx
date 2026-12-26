@@ -17,8 +17,6 @@ import {
   RotateCcw,
   ShieldAlert,
   Timer,
-  Video,
-  Image as ImageIcon,
   X,
 } from "lucide-react";
 import type {
@@ -161,7 +159,6 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
   const storageKey = `barun-rehab-routine-${part.slug}-v1`;
   const [mode, setMode] = useState<"all" | "core">("all");
   const [activeIndex, setActiveIndex] = useState(0);
-  const [mediaTab, setMediaTab] = useState<"image" | "video">("image");
 
   const storedState = useSyncExternalStore(
     subscribeRoutineStore,
@@ -202,7 +199,6 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
     setTimeLeft(target?.holdSeconds ?? 5);
     setTimerRunning(false);
     setTimerFinished(false);
-    setMediaTab("image");
   };
 
   const handleChangeMode = (nextMode: "all" | "core") => {
@@ -559,36 +555,6 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
                 </span>
               )}
             </div>
-
-            {/* 추후 영상 확장 슬롯: videoUrl이 채워진 동작에서만 탭 노출 */}
-            {currentExercise.videoUrl && (
-              <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs font-bold">
-                <button
-                  type="button"
-                  onClick={() => setMediaTab("image")}
-                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
-                    mediaTab === "image"
-                      ? "bg-teal-600 text-white"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                  일러스트
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setMediaTab("video")}
-                  className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 transition ${
-                    mediaTab === "video"
-                      ? "bg-teal-600 text-white"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <Video className="h-3.5 w-3.5" aria-hidden="true" />
-                  영상 보기
-                </button>
-              </div>
-            )}
           </div>
 
           <h2 className="mt-2.5 text-xl sm:text-2xl font-black text-slate-900 leading-snug">
@@ -601,40 +567,26 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
           )}
         </div>
 
-        {/* 일러스트 / 영상 비주얼 영역 */}
+        {/* 일러스트 비주얼 영역 */}
         <div className="p-5 sm:p-7 space-y-6">
-          {(mediaTab === "video" && currentExercise.videoUrl) || currentExercise.image ? (
+          {currentExercise.image ? (
             <div className="relative overflow-hidden rounded-2xl border border-amber-100 bg-[#FAF6EC]">
-              {mediaTab === "video" && currentExercise.videoUrl ? (
-                <div className="aspect-video w-full bg-slate-950">
-                  <iframe
-                    src={currentExercise.videoUrl}
-                    title={`${currentExercise.title} 시연 영상`}
-                    className="h-full w-full"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                currentExercise.image && (
-                  <div className="flex flex-col items-center justify-center p-3 sm:p-5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={currentExercise.image}
-                      alt={currentExercise.imageAlt}
-                      className="max-h-[380px] w-auto rounded-xl object-contain"
-                    />
-                    <button
-                      type="button"
-                      onClick={openZoomModal}
-                      className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/95 border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-white hover:text-teal-700 transition"
-                    >
-                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      자세 일러스트 크게 보기
-                    </button>
-                  </div>
-                )
-              )}
+              <div className="flex flex-col items-center justify-center p-3 sm:p-5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={currentExercise.image}
+                  alt={currentExercise.imageAlt}
+                  className="max-h-[380px] w-auto rounded-xl object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={openZoomModal}
+                  className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/95 border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-white hover:text-teal-700 transition"
+                >
+                  <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  자세 일러스트 크게 보기
+                </button>
+              </div>
             </div>
           ) : (
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
