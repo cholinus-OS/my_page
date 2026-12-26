@@ -7,6 +7,7 @@ import {
   getReadyRehabRoutineParts,
   getRehabRoutinePart,
 } from "@/data/rehab-routines";
+import RehabPartQuickNav from "@/components/RehabPartQuickNav";
 import RehabRoutinePlayer from "@/components/RehabRoutinePlayer";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ShareButtons from "@/components/ShareButtons";
@@ -152,29 +153,15 @@ export default async function RehabRoutinePartPage({
         </ol>
       </nav>
 
-      {/* 전신 9개 관절 빠른 전환 바 (목 → 흉추 → 어깨 → 허리 → 고관절 → 무릎 → 발목 → 손목 → 기본 헬스) */}
-      <nav
-        aria-label="다른 관절 재활 루틴 바로가기"
-        className="mb-6 flex items-center gap-1.5 overflow-x-auto pb-1"
-      >
-        {REHAB_ROUTINE_PARTS.map((item) => {
-          const isCurrent = item.slug === part.slug;
-          return (
-            <Link
-              key={item.slug}
-              href={`/tools/rehab-routine/${item.slug}/`}
-              aria-current={isCurrent ? "page" : undefined}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                isCurrent
-                  ? "bg-teal-600 text-white shadow-xs"
-                  : "bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-700"
-              }`}
-            >
-              {item.shortName} ({item.exercises.length})
-            </Link>
-          );
-        })}
-      </nav>
+      {/* 전신 9개 관절 빠른 전환 바 (모바일에서 현재 관절 자동 중앙 스크롤) */}
+      <RehabPartQuickNav
+        items={REHAB_ROUTINE_PARTS.map((item) => ({
+          slug: item.slug,
+          shortName: item.shortName,
+          count: item.exercises.length,
+        }))}
+        currentSlug={part.slug}
+      />
 
       {/* 상단 헤더 */}
       <header className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-9 shadow-xs mb-6">
@@ -208,33 +195,38 @@ export default async function RehabRoutinePartPage({
           </p>
         </div>
 
-        <div className="overflow-x-auto rounded-2xl border border-slate-200">
-          <table className="w-full min-w-[560px] text-left text-xs sm:text-sm border-collapse">
-            <thead className="bg-slate-50 text-slate-700">
-              <tr>
-                <th className="p-3.5 font-bold border-b border-slate-200">단계</th>
-                <th className="p-3.5 font-bold border-b border-slate-200">포함 동작</th>
-                <th className="p-3.5 font-bold border-b border-slate-200">핵심 목표</th>
-                <th className="p-3.5 font-bold border-b border-slate-200">가장 흔한 실수</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-600">
-              {part.stagesTable.map((row, idx) => (
-                <tr key={idx}>
-                  <td
-                    className="p-3.5 font-bold text-slate-900 whitespace-nowrap"
-                    dangerouslySetInnerHTML={{ __html: row.stage }}
-                  />
-                  <td
-                    className="p-3.5 whitespace-nowrap"
-                    dangerouslySetInnerHTML={{ __html: row.range }}
-                  />
-                  <td className="p-3.5">{row.goal}</td>
-                  <td className="p-3.5">{row.mistake}</td>
+        <div>
+          <p className="mb-1.5 text-[11px] font-semibold text-slate-500 sm:hidden">
+            ← 표는 좌우로 밀어서 전체 내용을 확인하세요 →
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200">
+            <table className="w-full min-w-[560px] text-left text-xs sm:text-sm border-collapse">
+              <thead className="bg-slate-50 text-slate-700">
+                <tr>
+                  <th className="p-3.5 font-bold border-b border-slate-200">단계</th>
+                  <th className="p-3.5 font-bold border-b border-slate-200">포함 동작</th>
+                  <th className="p-3.5 font-bold border-b border-slate-200">핵심 목표</th>
+                  <th className="p-3.5 font-bold border-b border-slate-200">가장 흔한 실수</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-slate-100 text-slate-600">
+                {part.stagesTable.map((row, idx) => (
+                  <tr key={idx}>
+                    <td
+                      className="p-3.5 font-bold text-slate-900 whitespace-nowrap"
+                      dangerouslySetInnerHTML={{ __html: row.stage }}
+                    />
+                    <td
+                      className="p-3.5 whitespace-nowrap"
+                      dangerouslySetInnerHTML={{ __html: row.range }}
+                    />
+                    <td className="p-3.5">{row.goal}</td>
+                    <td className="p-3.5">{row.mistake}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
 
         {/* 전체 수록 동작 한눈에 보기 (검색엔진 색인 및 빠른 참고용) */}

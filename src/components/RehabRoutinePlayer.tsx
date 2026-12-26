@@ -425,7 +425,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
               <button
                 type="button"
                 onClick={() => handleChangeMode("all")}
-                className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold transition ${
+                className={`inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-xs sm:text-sm font-bold transition ${
                   mode === "all"
                     ? "bg-white text-slate-900 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -436,7 +436,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
               <button
                 type="button"
                 onClick={() => handleChangeMode("core")}
-                className={`rounded-lg px-3 py-1.5 text-xs sm:text-sm font-bold transition ${
+                className={`inline-flex min-h-[40px] items-center rounded-lg px-3.5 py-2 text-xs sm:text-sm font-bold transition ${
                   mode === "core"
                     ? "bg-white text-teal-700 shadow-xs"
                     : "text-slate-600 hover:text-slate-900"
@@ -627,7 +627,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
                     <button
                       type="button"
                       onClick={openZoomModal}
-                      className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-slate-200 px-3.5 py-1.5 text-xs font-bold text-slate-700 shadow-xs hover:bg-white hover:text-teal-700 transition"
+                      className="mt-3 inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-white/95 border border-slate-200 px-4 py-2 text-xs font-bold text-slate-700 shadow-xs hover:bg-white hover:text-teal-700 transition"
                     >
                       <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                       자세 일러스트 크게 보기
@@ -666,7 +666,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
                 <button
                   type="button"
                   onClick={handleToggleTimer}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-teal-700 transition"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs sm:text-sm font-bold text-white hover:bg-teal-700 transition"
                 >
                   {timerRunning ? (
                     <>
@@ -684,7 +684,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
                   type="button"
                   onClick={handleResetTimer}
                   aria-label="타이머 초기화"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 transition"
                 >
                   <RotateCcw className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -968,7 +968,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
               type="button"
               disabled={activeIndex === 0}
               onClick={() => goToExercise(activeIndex - 1)}
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               이전 동작
@@ -982,7 +982,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
               type="button"
               disabled={activeIndex === exercises.length - 1}
               onClick={() => goToExercise(activeIndex + 1)}
-              className="inline-flex items-center gap-1 rounded-xl bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-slate-900 bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition"
             >
               다음 동작
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -1114,6 +1114,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
       {/* 일러스트 확대 보기 모달 (<dialog closedby="any"> + Safari 폴백 적용) */}
       <dialog
         ref={zoomDialogRef}
+        aria-modal="true"
         aria-labelledby={zoomTitleId}
         {...({ closedby: "any" } as Record<string, string>)}
         className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-2xl rounded-3xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-xs"
