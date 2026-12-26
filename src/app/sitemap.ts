@@ -3,6 +3,7 @@ import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
 import { getAllBooks } from "@/lib/books";
+import { getReadyRehabRoutineParts } from "@/data/rehab-routines";
 import { LATEST_MEDICAL_REVIEW_DATE, SITE_URL } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -71,6 +72,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.9,
   }));
 
+  const rehabRoutineUrls: MetadataRoute.Sitemap = getReadyRehabRoutineParts().map((part) => ({
+    url: `${baseUrl}/tools/rehab-routine/${part.slug}/`,
+    lastModified: new Date("2026-12-26"),
+    changeFrequency: "weekly",
+    priority: 0.9,
+  }));
+
   return [
     {
       url: `${baseUrl}/`,
@@ -84,6 +92,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/tools/rehab-routine/`,
+      lastModified: new Date("2026-12-26"),
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    ...rehabRoutineUrls,
     {
       url: `${baseUrl}/tools/rehab-timeline/`,
       lastModified: new Date("2026-12-04"),

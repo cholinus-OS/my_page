@@ -96,6 +96,13 @@ export default function Header() {
               자가진단
             </Link>
             <Link 
+              href="/tools/rehab-routine/" 
+              onClick={closeMenu}
+              className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition"
+            >
+              통증 신호등 셀프 재활 루틴
+            </Link>
+            <Link 
               href="/tools/rehab-timeline/" 
               onClick={closeMenu}
               className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition"
