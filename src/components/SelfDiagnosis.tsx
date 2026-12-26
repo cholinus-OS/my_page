@@ -12,6 +12,7 @@ import {
   Stethoscope
 } from "lucide-react";
 import ShareButtons from "./ShareButtons";
+import { getRoutineLinkForBodyPart } from "@/data/rehab-routines";
 
 interface Disease {
   id: string;
@@ -235,21 +236,31 @@ export default function SelfDiagnosis({ diseases, initialPart, shareUrl }: SelfD
                   <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
                     {result.summary}
                   </p>
-                  <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+                  <div className="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-2">
                     <Link
-                      href={`/disease/${result.id}/`}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-teal-600 hover:bg-teal-700 py-2.5 text-xs font-bold text-white transition duration-200"
+                      href={getRoutineLinkForBodyPart(result.part).href}
+                      className="w-full inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-4 text-xs sm:text-sm font-bold text-white transition duration-200"
                     >
-                      질환 사전에서 확인하기
-                      <ChevronRight className="h-3.5 w-3.5" />
+                      <Activity className="h-4 w-4" aria-hidden="true" />
+                      {getRoutineLinkForBodyPart(result.part).label}
+                      <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
-                    <Link
-                      href={`/blog?search=${encodeURIComponent(result.keyword)}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-slate-100 hover:bg-slate-200 py-2.5 text-xs font-bold text-slate-700 border border-slate-200 transition duration-200"
-                    >
-                      관련 재활 블로그 검색
-                      <ChevronRight className="h-3.5 w-3.5" />
-                    </Link>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <Link
+                        href={`/disease/${result.id}/`}
+                        className="flex-1 inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl bg-teal-600 hover:bg-teal-700 py-2.5 text-xs font-bold text-white transition duration-200"
+                      >
+                        질환 사전에서 확인하기
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <Link
+                        href={`/blog?search=${encodeURIComponent(result.keyword)}`}
+                        className="flex-1 inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl bg-slate-100 hover:bg-slate-200 py-2.5 text-xs font-bold text-slate-700 border border-slate-200 transition duration-200"
+                      >
+                        관련 재활 블로그 검색
+                        <ChevronRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               )}

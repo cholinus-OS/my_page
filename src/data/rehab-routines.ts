@@ -3623,3 +3623,53 @@ export function getRehabRoutinePart(slug: string): RehabRoutinePart | undefined 
 export function getReadyRehabRoutineParts(): RehabRoutinePart[] {
   return REHAB_ROUTINE_PARTS.filter((part) => part.status === "ready");
 }
+
+export interface RoutineLinkInfo {
+  href: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+  exerciseCount: number;
+}
+
+const BODY_PART_TO_ROUTINE: Record<string, { slug: string; customLabel?: string; customDesc?: string }> = {
+  neck: { slug: "neck" },
+  waist: { slug: "waist" },
+  shoulder: { slug: "shoulder" },
+  elbow: {
+    slug: "wrist",
+    customLabel: "팔꿈치·손목 셀프 재활 루틴 따라하기",
+    customDesc:
+      "팔꿈치 통증은 전완·손목 근육과 직접 이어져 있습니다. 일러스트, 버티기 타이머, 통증 신호등으로 손목·전완 8동작을 안전하게 따라 해 보세요.",
+  },
+  wrist: { slug: "wrist" },
+  hip: { slug: "hip" },
+  knee: { slug: "knee" },
+  ankle: { slug: "ankle" },
+};
+
+export function getRoutineLinkForBodyPart(partSlug: string): RoutineLinkInfo {
+  const mapped = BODY_PART_TO_ROUTINE[partSlug];
+  if (mapped) {
+    const part = getRehabRoutinePart(mapped.slug);
+    if (part) {
+      return {
+        href: `/tools/rehab-routine/${part.slug}/`,
+        label: mapped.customLabel ?? `${part.name} 따라하기`,
+        shortLabel: `${part.shortName} 재활 루틴 (${part.exercises.length}동작)`,
+        description:
+          mapped.customDesc ??
+          `일러스트, 버티기 타이머, 초록·노랑·빨강 통증 신호등 자가 체크로 ${part.shortName} ${part.exercises.length}동작을 집에서 안전하게 따라 해 보세요.`,
+        exerciseCount: part.exercises.length,
+      };
+    }
+  }
+  return {
+    href: "/tools/rehab-routine/",
+    label: "전신 9개 관절 셀프 재활 루틴 보기",
+    shortLabel: "셀프 재활 루틴 (85동작)",
+    description:
+      "목, 흉추, 어깨, 허리, 고관절, 무릎, 발목, 손목, 기본 헬스 머신까지 통증 신호등에 맞춰 안전하게 따라 하는 셀프 재활 루틴입니다.",
+    exerciseCount: 85,
+  };
+}

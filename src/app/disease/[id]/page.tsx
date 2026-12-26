@@ -15,6 +15,7 @@ import type { Metadata } from "next";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import { getSortedPostsData } from "@/lib/posts";
+import { getRoutineLinkForBodyPart } from "@/data/rehab-routines";
 import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, YOUTUBE_CHANNEL_URL, formatDisplayTitle, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 
 interface PageProps {
@@ -72,6 +73,7 @@ export default async function DiseasePage({ params }: PageProps) {
     .slice(0, 3);
 
   const finalRelatedPosts = relatedPosts.length > 0 ? relatedPosts : allPosts.slice(0, 3);
+  const routineLink = getRoutineLinkForBodyPart(disease.part);
   const siblingDiseases = diseasesData.filter((d) => d.part === disease.part && d.id !== disease.id);
   const crossDiseases = siblingDiseases.length > 0 ? siblingDiseases : diseasesData.filter((d) => d.id !== disease.id).slice(0, 3);
 
@@ -549,8 +551,16 @@ export default async function DiseasePage({ params }: PageProps) {
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
             <Link
+              href={routineLink.href}
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 py-2.5 px-4 text-xs sm:text-sm font-bold text-white transition"
+            >
+              <Activity className="h-4 w-4" aria-hidden="true" />
+              {routineLink.shortLabel}
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
               href={`/diagnosis/${disease.part}/`}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 py-2.5 px-4 text-xs sm:text-sm font-bold text-white transition"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 py-2.5 px-4 text-xs sm:text-sm font-bold text-white transition"
             >
               {disease.partName} 1분 자가진단
               <ChevronRight className="h-4 w-4" />
@@ -559,7 +569,7 @@ export default async function DiseasePage({ params }: PageProps) {
               href={YOUTUBE_CHANNEL_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-white hover:bg-teal-50 py-2.5 px-4 text-xs sm:text-sm font-bold text-teal-800 transition"
+              className="inline-flex min-h-[42px] items-center gap-1.5 rounded-xl border border-teal-200 bg-white hover:bg-teal-50 py-2.5 px-4 text-xs sm:text-sm font-bold text-teal-800 transition"
             >
               <PlayCircle className="h-4 w-4 text-red-600" />
               재활 시연 유튜브

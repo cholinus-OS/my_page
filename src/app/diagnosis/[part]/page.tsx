@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { getSortedPostsData } from "@/lib/posts";
 import { DIAGNOSIS_PARTS, getDiagnosisPartInfo } from "@/lib/diagnosis";
+import { getRoutineLinkForBodyPart } from "@/data/rehab-routines";
 import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL, formatDisplayTitle, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 import SelfDiagnosis from "@/components/SelfDiagnosis";
 import MedicalReferences from "@/components/MedicalReferences";
@@ -79,6 +80,7 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
   }
 
   const partDiseases = diseasesData.filter((d) => d.part === part);
+  const routineLink = getRoutineLinkForBodyPart(part);
   const allPosts = getSortedPostsData();
   const relatedPosts = allPosts
     .filter((post) => {
@@ -283,6 +285,29 @@ export default async function DiagnosisPartPage({ params }: DiagnosisPartPagePro
             <li key={idx}>{flag}</li>
           ))}
         </ul>
+      </section>
+
+      {/* 통증 신호등 셀프 재활 루틴 연결 배너 */}
+      <section className="rounded-3xl border border-emerald-200 bg-gradient-to-br from-emerald-50/90 via-white to-white p-6 sm:p-7 shadow-xs mb-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div className="space-y-1.5">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+            <Activity className="h-3.5 w-3.5" aria-hidden="true" />
+            통증 신호등 셀프 재활 루틴
+          </span>
+          <h2 className="text-lg font-extrabold text-slate-900">
+            {routineLink.label}
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl">
+            {routineLink.description}
+          </p>
+        </div>
+        <Link
+          href={routineLink.href}
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-emerald-700 transition"
+        >
+          {routineLink.shortLabel} 시작
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
       </section>
 
       {/* 관련 재활 블로그 칼럼 */}
