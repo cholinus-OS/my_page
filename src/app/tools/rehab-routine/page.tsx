@@ -153,7 +153,7 @@ export default function RehabRoutineHubPage() {
         </div>
       </header>
 
-      <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
+      <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} showYoutube={false} />
 
       {/* 관절별 루틴 선택 그리드 */}
       <section className="mt-8">

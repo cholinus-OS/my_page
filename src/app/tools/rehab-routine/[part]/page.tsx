@@ -177,7 +177,7 @@ export default async function RehabRoutinePartPage({
         </p>
       </header>
 
-      <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} />
+      <MedicalReviewBadge reviewedDate={LATEST_MEDICAL_REVIEW_DATE} showYoutube={false} />
 
       {/* 인터랙티브 동작 플레이어 */}
       <div className="mt-6">

@@ -5,11 +5,13 @@ import { YOUTUBE_CHANNEL_URL } from "@/lib/seo";
 interface MedicalReviewBadgeProps {
   reviewedDate: string;
   showRedFlags?: boolean;
+  showYoutube?: boolean;
 }
 
 export default function MedicalReviewBadge({
   reviewedDate,
   showRedFlags = true,
+  showYoutube = true,
 }: MedicalReviewBadgeProps) {
   const formattedDate = reviewedDate.replace(/-/g, ".");
 
@@ -32,15 +34,17 @@ export default function MedicalReviewBadge({
             <Link href="/about/" className="text-teal-700 hover:underline">
               전문의 이력
             </Link>
-            <a
-              href={YOUTUBE_CHANNEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-slate-600 hover:text-red-600"
-            >
-              <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              유튜브
-            </a>
+            {showYoutube && (
+              <a
+                href={YOUTUBE_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-slate-600 hover:text-red-600"
+              >
+                <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                유튜브
+              </a>
+            )}
           </div>
         </div>
       </div>
