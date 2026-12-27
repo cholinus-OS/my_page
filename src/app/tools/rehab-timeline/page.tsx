@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronRight, CalendarClock, ShieldAlert } from "lucide-react";
 import RehabTimelineCalculator from "@/components/RehabTimelineCalculator";
+import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ShareButtons from "@/components/ShareButtons";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -248,6 +249,12 @@ export default function RehabTimelinePage() {
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
+
+      <MedicalReferences
+        title="무릎·어깨 수술 후 재활 주차 계산기"
+        category="수술 후 재활"
+        tags={["무릎 수술 재활", "어깨 수술 재활", "정형외과 프로토콜"]}
+      />
 
       <div className="mt-8 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
         <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />

@@ -438,7 +438,21 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           <h2 className="text-lg font-bold text-slate-900 mb-4">
             책과 함께 활용하면 좋은 무료 도구
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
+            <Link
+              href="/tools/rehab-routine/"
+              className="group rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-5 hover:border-emerald-400 transition"
+            >
+              <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 mb-2">
+                저서 7장 공식 웹 부록
+              </span>
+              <p className="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700">
+                통증 신호등 셀프 재활 루틴
+              </p>
+              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                책에 수록된 전신 9개 영역 85개 동작을 일러스트, 버티기 타이머, 초록·노랑·빨강 신호등 체크로 직접 따라 합니다.
+              </p>
+            </Link>
             <Link
               href="/tools/rehab-timeline/"
               className="group rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-5 hover:border-indigo-300 transition"

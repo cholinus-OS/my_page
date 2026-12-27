@@ -444,6 +444,125 @@ function getIsoWeekIndex(dateStr) {
   return Math.abs(dayNum);
 }
 
+const MAX_5GRAM_CONTAINMENT = 0.15;
+const MAX_TEMPLATE_RATIO = 0.20;
+
+function cleanMdForDup(md) {
+  return (md || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/[#*_>`~|-]+/g, " ");
+}
+
+function tokenizeForDup(text) {
+  return (text || "").toLowerCase().match(/[가-힣a-z0-9]+/g) || [];
+}
+
+function buildNgram5Set(tokens) {
+  const set = new Set();
+  for (let i = 0; i <= tokens.length - 5; i++) {
+    set.add(`${tokens[i]} ${tokens[i + 1]} ${tokens[i + 2]} ${tokens[i + 3]} ${tokens[i + 4]}`);
+  }
+  return set;
+}
+
+function extractDupProfile(file, rawContent) {
+  const parsed = matter(rawContent);
+  const body = parsed.content || "";
+  const plain = cleanMdForDup(body);
+  const tokens = tokenizeForDup(plain);
+  const headings = new Set(
+    body
+      .split(/\r?\n/)
+      .filter(l => /^\s*#{2,3}\s+/.test(l))
+      .map(l => l.replace(/^\s*#{2,3}\s*/, "").toLowerCase().replace(/[^가-힣a-z0-9]/g, ""))
+      .filter(h => h.length > 3)
+  );
+  const paras = body
+    .split(/\n\s*\n/)
+    .map(p => cleanMdForDup(p).replace(/\s+/g, " ").trim())
+    .filter(p => p.replace(/\s+/g, "").length >= 40);
+
+  return {
+    file,
+    plainLen: Math.max(1, plain.length),
+    ng5: buildNgram5Set(tokens),
+    headings,
+    paras,
+    paraSet: new Set(paras)
+  };
+}
+
+function loadExistingDupProfiles(postsDir) {
+  const profiles = [];
+  if (!fs.existsSync(postsDir)) return profiles;
+  for (const f of fs.readdirSync(postsDir).filter(x => x.endsWith(".md")).sort()) {
+    try {
+      const raw = fs.readFileSync(path.join(postsDir, f), "utf8");
+      profiles.push(extractDupProfile(f, raw));
+    } catch {}
+  }
+  return profiles;
+}
+
+function evaluateDraftDuplication(filename, rawContent, existingProfiles) {
+  const cur = extractDupProfile(filename, rawContent);
+  let max5g = 0;
+  let max5gFile = "";
+  let sampleOverlaps = [];
+  let headingDupFile = "";
+
+  for (const other of existingProfiles) {
+    if (other.file === filename) continue;
+    if (cur.ng5.size > 0 && other.ng5.size > 0) {
+      const [small, large] = cur.ng5.size <= other.ng5.size ? [cur.ng5, other.ng5] : [other.ng5, cur.ng5];
+      let interCount = 0;
+      const overlaps = [];
+      for (const gram of small) {
+        if (large.has(gram)) {
+          interCount++;
+          if (overlaps.length < 5) overlaps.push(gram);
+        }
+      }
+      const ratio = interCount / small.size;
+      if (ratio > max5g) {
+        max5g = ratio;
+        max5gFile = other.file;
+        sampleOverlaps = overlaps;
+      }
+    }
+    if (cur.headings.size >= 3 && other.headings.size >= 3) {
+      let hInter = 0;
+      for (const h of cur.headings) {
+        if (other.headings.has(h)) hInter++;
+      }
+      if (hInter >= 3 && hInter === Math.min(cur.headings.size, other.headings.size)) {
+        headingDupFile = other.file;
+      }
+    }
+  }
+
+  let repChars = 0;
+  for (const para of cur.paras) {
+    if (existingProfiles.some(o => o.file !== filename && o.paraSet.has(para))) {
+      repChars += para.length;
+    }
+  }
+  const templateRatio = repChars / cur.plainLen;
+
+  return {
+    profile: cur,
+    max5g,
+    max5gFile,
+    sampleOverlaps,
+    headingDupFile,
+    templateRatio,
+    passed: max5g < MAX_5GRAM_CONTAINMENT && !headingDupFile && templateRatio <= MAX_TEMPLATE_RATIO
+  };
+}
+
 function writeReviewSummary(todayStr, reviewItems) {
   const dir = path.dirname(REVIEW_SUMMARY_PATH);
   if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
@@ -461,6 +580,9 @@ function writeReviewSummary(todayStr, reviewItems) {
     lines.push(`- 파일: \`src/content/posts/${item.filename}\``);
     lines.push(`- 타겟 부위: ${item.bodyPart} / 전개 틀: ${item.archetype}`);
     lines.push(`- 분량: 공백 포함 ${item.totalChars}자 (공백 제외 ${item.nonSpaceChars}자)`);
+    if (typeof item.max5g === "number") {
+      lines.push(`- 문구 중복률(5-gram): 최대 ${(item.max5g * 100).toFixed(2)}% (기준 15% 미만 통과 · 비교 대상: \`${item.max5gFile || "없음"}\`) / 반복 문단: ${(item.templateRatio * 100).toFixed(1)}%`);
+    }
     lines.push(`- 삽입된 본문 이미지: ${item.images.map(i => `\`${i.path}\``).join(", ") || "없음"}`);
     if (item.papers.length > 0) {
       lines.push(`- 인용된 실존 PubMed 논문:`);
@@ -500,6 +622,7 @@ async function generateManuals() {
     thumbnailUsage,
     bodyImageUsage
   } = analyzeExistingPosts(POSTS_DIR);
+  const existingDupProfiles = loadExistingDupProfiles(POSTS_DIR);
 
   const now = new Date();
   const kstDate = new Date(now.getTime() + 9 * 60 * 60 * 1000);
@@ -734,8 +857,27 @@ thumbnail: "/images/thumbnails/thumb_exercise.jpg"
             continue;
           }
 
+          // 문구 중복률 필수 자동 검수 (5-gram < 15%, H2/H3 100% 중복 0건, 반복 문단 <= 20%)
+          const dupCheck = evaluateDraftDuplication(filename, content, existingDupProfiles);
+          if (!dupCheck.passed) {
+            const reasons = [];
+            if (dupCheck.max5g >= MAX_5GRAM_CONTAINMENT) {
+              reasons.push(`5-gram 문구 중복률 ${(dupCheck.max5g * 100).toFixed(1)}% (기준 15% 미만, 유사 글: ${dupCheck.max5gFile}, 겹친 구문 예: ${dupCheck.sampleOverlaps.join(" / ")})`);
+            }
+            if (dupCheck.headingDupFile) {
+              reasons.push(`H2/H3 소제목이 기존 글(${dupCheck.headingDupFile})과 100% 중복`);
+            }
+            if (dupCheck.templateRatio > MAX_TEMPLATE_RATIO) {
+              reasons.push(`기존 글과 동일한 반복 문단 비율 ${(dupCheck.templateRatio * 100).toFixed(1)}% (기준 20% 이하)`);
+            }
+            console.warn(`⚠️ 문구 중복률 기준 초과 -> 자동 재작성 시도: ${reasons.join("; ")}`);
+            lengthFeedback = `직전 원고가 문구 중복률 기본 검수에 걸렸습니다(${reasons.join("; ")}). 상투적 안내 문구와 소제목을 모두 새로 쓰고, 해당 관절과 증상만의 고유한 표현과 임상 사례로 완전히 다시 작성하세요.`;
+            continue;
+          }
+
           const filePath = path.join(POSTS_DIR, filename);
           fs.writeFileSync(filePath, content, "utf8");
+          existingDupProfiles.push(dupCheck.profile);
 
           const meta = matter(content).data || {};
           generatedPartsThisBatch.push(chosenPartKo);
@@ -752,11 +894,14 @@ thumbnail: "/images/thumbnails/thumb_exercise.jpg"
             archetype: archetype.label,
             totalChars: checked.totalChars,
             nonSpaceChars: checked.nonSpaceChars,
+            max5g: dupCheck.max5g,
+            max5gFile: dupCheck.max5gFile,
+            templateRatio: dupCheck.templateRatio,
             images: bodyImages,
             papers: verifiedPapers
           });
 
-          console.log(`✅ 초안 생성 완료: ${filename} (공백 제외 ${checked.nonSpaceChars}자 / 전체 ${checked.totalChars}자)`);
+          console.log(`✅ 초안 생성 완료: ${filename} (공백 제외 ${checked.nonSpaceChars}자 / 전체 ${checked.totalChars}자 / 최대 5-gram ${(dupCheck.max5g * 100).toFixed(2)}%)`);
           success = true;
           break;
         } catch (err) {

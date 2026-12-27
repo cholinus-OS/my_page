@@ -249,6 +249,32 @@ def main():
     if disease_h_dup:
         errors.append(f"[G1] 질환 사전 H2/H3 3개 이상 100% 동일 쌍 {len(disease_h_dup)}건: {disease_h_dup[:3]}")
 
+    # 셀프 재활 루틴 9개 관절 페이지(out/tools/rehab-routine/*/index.html) 5-gram 유사도 검사 추가
+    rehab_out_dir = OUT_DIR / "tools/rehab-routine"
+    rehab_max_5g = (0.0, "", "")
+    if rehab_out_dir.exists():
+        rehab_pages = []
+        for sub in sorted(rehab_out_dir.iterdir()):
+            idx_f = sub / "index.html"
+            if sub.is_dir() and idx_f.exists():
+                raw_html = idx_f.read_text(encoding="utf-8", errors="replace")
+                m_main = re.search(r"<main[\s\S]*?</main>", raw_html, re.I)
+                target = m_main.group(0) if m_main else raw_html
+                cleaned = re.sub(r"<(?:script|style|svg|nav)[\s\S]*?</(?:script|style|svg|nav)>", " ", target, flags=re.I)
+                cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+                toks = tokenize(cleaned)
+                rehab_pages.append((sub.name, ngrams(toks, 5)))
+        for i in range(len(rehab_pages)):
+            for j in range(i + 1, len(rehab_pages)):
+                a_name, a_ng = rehab_pages[i]
+                b_name, b_ng = rehab_pages[j]
+                if a_ng and b_ng:
+                    c5 = len(a_ng & b_ng) / min(len(a_ng), len(b_ng))
+                    if c5 > rehab_max_5g[0]:
+                        rehab_max_5g = (c5, a_name, b_name)
+    if rehab_max_5g[0] >= MAX_5GRAM_CONTAINMENT:
+        errors.append(f"[G1] 셀프 재활 루틴 5-gram 반복률 초과: {rehab_max_5g[0]:.3f} ({rehab_max_5g[1]} <-> {rehab_max_5g[2]})")
+
     if max_5g[0] >= MAX_5GRAM_CONTAINMENT:
         errors.append(f"[G1] 5-gram 반복률 초과: {max_5g[0]:.3f} ({max_5g[1]} <-> {max_5g[2]})")
     if h_dup_pairs:
@@ -257,7 +283,7 @@ def main():
         errors.append(f"[G1] 3편 이상 반복 문단 {len(rep3)}건")
     if over_tpl:
         errors.append(f"[G1] 반복 템플릿 비율 >20% 문서 {len(over_tpl)}건: {over_tpl[:3]}")
-    print(f"  최대 5-gram={max_5g[0]:.4f} ({max_5g[1]} <-> {max_5g[2]}), H2 100%중복(블로그={len(h_dup_pairs)}, 질환={len(disease_h_dup)}), 반복문단(>=3)={len(rep3)}")
+    print(f"  최대 5-gram(블로그)={max_5g[0]:.4f} ({max_5g[1]} <-> {max_5g[2]}), 5-gram(재활루틴)={rehab_max_5g[0]:.4f} ({rehab_max_5g[1]} <-> {rehab_max_5g[2]}), H2 100%중복(블로그={len(h_dup_pairs)}, 질환={len(disease_h_dup)}), 반복문단(>=3)={len(rep3)}")
 
     # ---------------------------------------------------------
     # G2: 학술 인용 진위(PMID 실존 + 제목/연도 일치) & 외부 URL 404 검사

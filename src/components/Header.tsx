@@ -37,6 +37,12 @@ export default function Header() {
             자가진단
           </Link>
           <Link
+            href="/tools/rehab-routine/"
+            className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs lg:text-sm font-bold text-emerald-800 transition hover:bg-emerald-600 hover:text-white hover:border-emerald-600 whitespace-nowrap"
+          >
+            셀프 재활
+          </Link>
+          <Link
             href="/tools/rehab-timeline/"
             className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs lg:text-sm font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white hover:border-indigo-600 whitespace-nowrap"
           >
@@ -47,12 +53,6 @@ export default function Header() {
             className="rounded-full bg-slate-100/80 border border-slate-200/80 px-3 py-1.5 text-xs lg:text-sm font-semibold text-slate-700 transition hover:bg-teal-50 hover:text-teal-700 hover:border-teal-200 whitespace-nowrap"
           >
             사용 설명서
-          </Link>
-          <Link
-            href="/books/"
-            className="rounded-full bg-amber-50 border border-amber-300 px-3 py-1.5 text-xs lg:text-sm font-bold text-amber-800 transition hover:bg-amber-500 hover:text-slate-950 hover:border-amber-500 whitespace-nowrap"
-          >
-            센터장 저서
           </Link>
           <Link
             href="/blog/"
@@ -122,13 +122,6 @@ export default function Header() {
               className="flex items-center h-12 px-4 rounded-xl text-base font-semibold text-slate-700 bg-slate-50 hover:bg-teal-50 hover:text-teal-700 transition"
             >
               사용 설명서
-            </Link>
-            <Link 
-              href="/books/" 
-              onClick={closeMenu}
-              className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-amber-900 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition"
-            >
-              센터장 저서
             </Link>
             <Link 
               href="/blog/" 

@@ -34,7 +34,7 @@ export default function PrivacyPolicyPage() {
           개인정보처리방침
         </h1>
         <p className="mt-4 text-slate-500 text-sm leading-relaxed">
-          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 11일) <br />
+          시행일자: 2026년 6월 22일 (최종 개정: 2026년 12월 28일) <br />
           바른관절 헬프센터(이하 &apos;본 사이트&apos;)는 이용자의 개인정보를 보호하고 관련 법령을 준수하기 위해 다음과 같은 개인정보처리방침을 수립·공개합니다.
         </p>
       </div>
@@ -50,6 +50,7 @@ export default function PrivacyPolicyPage() {
           <li><strong>수집하는 개인정보 항목</strong>: 이메일 주소 (뉴스레터 구독 시)</li>
           <li><strong>자동 수집 항목</strong>: 접속 IP 정보, 쿠키(Cookie), 기기 정보 및 웹 브라우저 종류 (서비스 분석 및 광고 제공용)</li>
           <li><strong>수집 방법</strong>: 뉴스레터 구독 양식을 통한 자발적 입력 및 브라우저 로그 수집</li>
+          <li><strong>이용자 기기 내 로컬 저장소(localStorage) 안내</strong>: 통증 신호등 셀프 재활 루틴의 세트 완료 여부, 통증 신호등 체크 기록, 연속 실천 일수는 외부 서버로 전송·수집되지 않고 이용자의 웹 브라우저 로컬 저장소에만 보관되며, 화면 내 초기화 버튼이나 브라우저 캐시 삭제로 언제든 즉시 지울 수 있습니다.</li>
         </ul>
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">2. 개인정보의 수집 및 이용 목적</h2>

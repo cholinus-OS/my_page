@@ -24,6 +24,8 @@ const WITH_OUT = process.argv.includes("--with-out");
 const MIN_POST_NONSPACE_CHARS = 2000;
 const MIN_OUT_INFO_NONSPACE_CHARS = 2000;
 const MIN_HUB_NONSPACE_CHARS = 600;
+const MAX_5GRAM_CONTAINMENT = 0.15;
+const MAX_TEMPLATE_RATIO = 0.20;
 
 // 차단할 미완성 문구 패턴
 const UNDER_CONSTRUCTION_PATTERNS = [
@@ -84,7 +86,12 @@ function getValidRoutesSet() {
     "/contact/",
     "/tools/clinic-prep/",
     "/tools/rehab-timeline/",
+    "/tools/rehab-routine/",
   ]);
+
+  for (const part of ["neck", "thoracic", "shoulder", "waist", "hip", "knee", "ankle", "wrist", "machine"]) {
+    valid.add(`/tools/rehab-routine/${part}/`);
+  }
 
   if (fs.existsSync(POSTS_DIR)) {
     for (const f of fs.readdirSync(POSTS_DIR)) {
@@ -216,6 +223,152 @@ function checkPosts() {
   console.log(`✓ 게시글(posts/*.md) ${files.length}편 검사 완료`);
 }
 
+function tokenizeForDup(text) {
+  return (text || "").toLowerCase().match(/[가-힣a-z0-9]+/g) || [];
+}
+
+function buildNgram5Set(tokens) {
+  const set = new Set();
+  for (let i = 0; i <= tokens.length - 5; i++) {
+    set.add(`${tokens[i]} ${tokens[i + 1]} ${tokens[i + 2]} ${tokens[i + 3]} ${tokens[i + 4]}`);
+  }
+  return set;
+}
+
+function computeMax5Gram(items) {
+  let maxRatio = 0;
+  let pairA = "";
+  let pairB = "";
+  for (let i = 0; i < items.length; i++) {
+    for (let j = i + 1; j < items.length; j++) {
+      const a = items[i].ng5;
+      const b = items[j].ng5;
+      if (a.size === 0 || b.size === 0) continue;
+      const [small, large] = a.size <= b.size ? [a, b] : [b, a];
+      let inter = 0;
+      for (const g of small) {
+        if (large.has(g)) inter++;
+      }
+      const ratio = inter / small.size;
+      if (ratio > maxRatio) {
+        maxRatio = ratio;
+        pairA = items[i].name;
+        pairB = items[j].name;
+      }
+    }
+  }
+  return { maxRatio, pairA, pairB };
+}
+
+function checkPostDuplication() {
+  if (!fs.existsSync(POSTS_DIR)) return;
+  const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith(".md")).sort();
+  const docs = [];
+  const paraOwners = new Map();
+
+  for (const file of files) {
+    const raw = fs.readFileSync(path.join(POSTS_DIR, file), "utf8");
+    const body = matter(raw).content || "";
+    const plain = stripMarkdownToText(body);
+    const tokens = tokenizeForDup(plain);
+    const headings = new Set(
+      body
+        .split(/\r?\n/)
+        .filter((l) => /^\s*#{2,3}\s+/.test(l))
+        .map((l) => l.replace(/^\s*#{2,3}\s*/, "").toLowerCase().replace(/[^가-힣a-z0-9]/g, ""))
+        .filter((h) => h.length > 3)
+    );
+    const paras = body
+      .split(/\n\s*\n/)
+      .map((p) => stripMarkdownToText(p).replace(/\s+/g, " ").trim())
+      .filter((p) => nonSpaceLen(p) >= 40);
+
+    for (const para of new Set(paras)) {
+      if (!paraOwners.has(para)) paraOwners.set(para, []);
+      paraOwners.get(para).push(file);
+    }
+
+    docs.push({ name: file, plainLen: Math.max(1, plain.length), ng5: buildNgram5Set(tokens), headings, paras });
+  }
+
+  const { maxRatio, pairA, pairB } = computeMax5Gram(docs);
+  if (maxRatio >= MAX_5GRAM_CONTAINMENT) {
+    addError(
+      `${pairA} <-> ${pairB}`,
+      `게시글 5-gram 문구 중복률 초과 (${(maxRatio * 100).toFixed(2)}% >= 15%)`,
+      "겹치는 문구·공통 안내 표현을 각 주제에 맞는 고유 문장으로 재작성하세요."
+    );
+  }
+
+  for (let i = 0; i < docs.length; i++) {
+    for (let j = i + 1; j < docs.length; j++) {
+      const a = docs[i].headings;
+      const b = docs[j].headings;
+      if (a.size < 3 || b.size < 3) continue;
+      let inter = 0;
+      for (const h of a) {
+        if (b.has(h)) inter++;
+      }
+      if (inter >= 3 && inter === Math.min(a.size, b.size)) {
+        addError(
+          `${docs[i].name} <-> ${docs[j].name}`,
+          `H2/H3 소제목 ${inter}개 100% 중복`,
+          "두 글의 소제목 구성을 주제에 맞게 차별화하세요."
+        );
+      }
+    }
+  }
+
+  for (const doc of docs) {
+    let repChars = 0;
+    for (const para of doc.paras) {
+      if ((paraOwners.get(para) || []).length >= 2) repChars += para.length;
+    }
+    const ratio = repChars / doc.plainLen;
+    if (ratio > MAX_TEMPLATE_RATIO) {
+      addError(
+        doc.name,
+        `반복 문단 비율 초과 (${(ratio * 100).toFixed(1)}% > 20%)`,
+        "다른 글과 동일한 상투적 문단을 삭제하고 고유 설명으로 교체하세요."
+      );
+    }
+  }
+
+  console.log(`✓ 게시글 문구 중복률 검사 완료 (최대 5-gram ${(maxRatio * 100).toFixed(2)}% < 15%)`);
+}
+
+function checkRehabRoutines() {
+  const rehabFile = path.join(ROOT_DIR, "src/data/rehab-routines.ts");
+  if (!fs.existsSync(rehabFile)) return;
+  const raw = fs.readFileSync(rehabFile, "utf8");
+
+  for (const pat of FORBIDDEN_PHRASES) {
+    if (pat.regex.test(raw)) {
+      addError(
+        "src/data/rehab-routines.ts",
+        `재활 루틴 원문에 YMYL/AI 금지 표현(${pat.label}) 포함`,
+        "과장·단정 표현을 담백한 전문의 표현으로 수정하세요."
+      );
+    }
+  }
+  if (/~(?=\d|\s|[가-힣])/.test(raw)) {
+    addError(
+      "src/data/rehab-routines.ts",
+      "재활 루틴 원문에 물결표(~) 범위 표기가 남아 있습니다.",
+      "하이픈(-) 또는 '부터' 표기로 수정하세요."
+    );
+  }
+
+  const imgMatches = raw.matchAll(/"(?:image|thumbnail)":\s*"(\/images\/[^"]+)"/g);
+  for (const m of imgMatches) {
+    const abs = path.join(PUBLIC_DIR, m[1].replace(/^\//, ""));
+    if (!fs.existsSync(abs)) {
+      addError("src/data/rehab-routines.ts", `존재하지 않는 루틴 이미지: ${m[1]}`, "실제 존재하는 WebP 경로로 수정하세요.");
+    }
+  }
+  console.log("✓ 셀프 재활 루틴(rehab-routines.ts) 금지어·이미지 검사 완료");
+}
+
 function checkRequiredStaticAssets() {
   const required = ["ads.txt", "_redirects", "logo.png"];
   for (const rel of required) {
@@ -252,7 +405,7 @@ function checkOutBuild() {
   }
 
   // out/ 내 정보성 페이지 글자 수 및 noindex 오설정 검사
-  const infoFolders = ["blog", "disease", "books"];
+  const infoFolders = ["blog", "disease", "books", "tools"];
   let checkedHtml = 0;
 
   for (const folder of infoFolders) {
@@ -275,8 +428,13 @@ function checkOutBuild() {
           }
 
           const chars = extractMainNonSpaceChars(html);
-          const isHubIndex = ["/blog/", "/disease/", "/books/"].includes(relRoute);
-          const minRequired = isHubIndex ? MIN_HUB_NONSPACE_CHARS : MIN_OUT_INFO_NONSPACE_CHARS;
+          const isHubIndex = ["/blog/", "/disease/", "/books/", "/tools/rehab-routine/"].includes(relRoute);
+          const isInteractiveFormTool = relRoute === "/tools/clinic-prep/";
+          const minRequired = isHubIndex
+            ? MIN_HUB_NONSPACE_CHARS
+            : isInteractiveFormTool
+              ? 1500
+              : MIN_OUT_INFO_NONSPACE_CHARS;
           if (chars < minRequired) {
             addError(
               relRoute,
@@ -290,12 +448,44 @@ function checkOutBuild() {
     walk(dir);
   }
 
+  // out/tools/rehab-routine/*/index.html 9개 관절 페이지 5-gram 문구 중복률 검사
+  const rehabOutDir = path.join(OUT_DIR, "tools/rehab-routine");
+  if (fs.existsSync(rehabOutDir)) {
+    const routineDocs = [];
+    for (const entry of fs.readdirSync(rehabOutDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const htmlPath = path.join(rehabOutDir, entry.name, "index.html");
+      if (!fs.existsSync(htmlPath)) continue;
+      const html = fs.readFileSync(htmlPath, "utf8");
+      const mainMatch = html.match(/<main[\s\S]*?<\/main>/i);
+      const target = mainMatch ? mainMatch[0] : html;
+      const cleaned = target
+        .replace(/<(?:script|style|svg|nav)[\s\S]*?<\/(?:script|style|svg|nav)>/gi, " ")
+        .replace(/<[^>]+>/g, " ");
+      routineDocs.push({
+        name: `/tools/rehab-routine/${entry.name}/`,
+        ng5: buildNgram5Set(tokenizeForDup(cleaned)),
+      });
+    }
+    const { maxRatio, pairA, pairB } = computeMax5Gram(routineDocs);
+    if (maxRatio >= MAX_5GRAM_CONTAINMENT) {
+      addError(
+        `${pairA} <-> ${pairB}`,
+        `셀프 재활 루틴 페이지 5-gram 문구 중복률 초과 (${(maxRatio * 100).toFixed(2)}% >= 15%)`,
+        "하위 관절 페이지 간 반복 UI 문구를 줄이고 고유 동작 안내 비중을 높이세요."
+      );
+    }
+    console.log(`✓ 셀프 재활 루틴 9개 페이지 문구 중복률 검사 완료 (최대 5-gram ${(maxRatio * 100).toFixed(2)}% < 15%)`);
+  }
+
   console.log(`✓ 정적 빌드 산출물(out/) 정보성 페이지 ${checkedHtml}개 검사 완료`);
 }
 
 function main() {
   console.log("🔍 [AdSense Gate] 배포 전 글자 수 및 애드센스 품질 검증을 시작합니다...\n");
   checkPosts();
+  checkPostDuplication();
+  checkRehabRoutines();
   checkRequiredStaticAssets();
   if (WITH_OUT) {
     checkOutBuild();

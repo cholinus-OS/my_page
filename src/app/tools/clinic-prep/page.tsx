@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ChevronRight, ClipboardCheck, ShieldAlert } from "lucide-react";
 import ClinicPrepBuilder from "@/components/ClinicPrepBuilder";
+import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ShareButtons from "@/components/ShareButtons";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -190,6 +191,12 @@ export default function ClinicPrepPage() {
             </div>
           </div>
         </section>
+
+        <MedicalReferences
+          title="진료실 준비 1장 요약표"
+          category="외래 진료 준비"
+          tags={["정형외과 진료", "근골격계 문진"]}
+        />
 
         <div className="mt-8 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
           <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" aria-hidden="true" />

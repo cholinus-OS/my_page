@@ -91,6 +91,28 @@ function main() {
     }
   }
 
+  // ②-2 src/data/rehab-routines.ts 관절별 셀프 재활 루틴 추가
+  const rehabPath = path.join(process.cwd(), "src/data/rehab-routines.ts");
+  if (fs.existsSync(rehabPath)) {
+    try {
+      const tsSrc = fs.readFileSync(rehabPath, "utf8");
+      const partRegex =
+        /"slug":\s*"([^"]+)"[\s\S]*?"name":\s*"([^"]+)"[\s\S]*?"tagline":\s*"([^"]+)"[\s\S]*?"description":\s*"([^"]+)"/g;
+      let m;
+      while ((m = partRegex.exec(tsSrc)) !== null) {
+        entries.push({
+          type: "rehab-routine",
+          slug: `/tools/rehab-routine/${m[1]}/`,
+          title: m[2],
+          summary: m[3],
+          content: m[4].slice(0, 500),
+        });
+      }
+    } catch (err) {
+      console.warn("rehab-routines.ts 색인 추출 중 오류:", err.message);
+    }
+  }
+
   // ③ 결과를 public/data/search-index.json으로 저장
   const outputDir = path.join(process.cwd(), "public/data");
   if (!fs.existsSync(outputDir)) {

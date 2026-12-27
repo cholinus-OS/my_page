@@ -149,88 +149,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 4. 1분 스마트 자가진단 테스트 (인터랙티브 컴포넌트) */}
-      <SelfDiagnosis diseases={diseasesData} />
-
-      {/* 4-2. 무료 실전 재활·진료 도구 3종 배너 */}
-      <section className="bg-slate-50 py-10 border-t border-slate-100">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="mb-6 text-center">
-            <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">
-              무료 실전 재활 · 진료 도구
-            </span>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
-              진료 전후 바로 써먹는 맞춤 도구
-            </h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            <Link
-              href="/tools/rehab-routine/"
-              className="group flex flex-col justify-between gap-4 rounded-3xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-emerald-300 transition"
-            >
-              <div className="space-y-2">
-                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                  NEW · 저서 실전 따라하기
-                </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">
-                  통증 신호등 셀프 재활 루틴
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  책 속 관절별 재활 운동을 일러스트, 버티기 타이머, 초록·노랑·빨강 통증 신호등 자가 체크로 안전하게 따라 합니다.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700">
-                재활 루틴 시작하기
-                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-
-            <Link
-              href="/tools/rehab-timeline/"
-              className="group flex flex-col justify-between gap-4 rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-indigo-300 transition"
-            >
-              <div className="space-y-2">
-                <span className="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
-                  무릎 5종 · 어깨 4종 전용
-                </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">
-                  무릎·어깨 수술 후 재활 주차 계산기
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  무릎(십자인대·인공관절·연골판)과 어깨(회전근개·방카르트·유리술·인공관절) 수술 날짜를 입력하면 오늘의 경과 주차와 허용 운동·금지 동작을 자동 계산합니다.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 text-sm font-bold text-indigo-700">
-                재활 주차 계산하기
-                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-
-            <Link
-              href="/tools/clinic-prep/"
-              className="group flex flex-col justify-between gap-4 rounded-3xl border border-teal-200/80 bg-gradient-to-br from-teal-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-teal-300 transition"
-            >
-              <div className="space-y-2">
-                <span className="inline-flex items-center rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-700">
-                  외래 진료 전 1분 준비
-                </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-teal-700 transition">
-                  진료실 준비 1장 요약표
-                </h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  통증 부위·강도·복용약과 전문의 권장 진료실 필수 질문 3가지를 체크해 휴대폰 화면이나 A4 1장 인쇄본으로 정리합니다.
-                </p>
-              </div>
-              <span className="inline-flex items-center gap-1 text-sm font-bold text-teal-700">
-                1장 요약표 만들기
-                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
-              </span>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 4-3. 센터장 저서 섹터 (A안: 무료 실전 도구 바로 아래 / 대안 1 권수별 자동 전환 + 1권 안 3 적용) */}
+      {/* 3-2. 센터장 저서 섹터 (사용 설명서 찾기와 관절 자가진단 사이 배치) */}
       {featuredBook && (
         <section className="bg-gradient-to-b from-amber-50/60 via-white to-white py-14 border-t border-amber-100/80" id="author-books">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -451,6 +370,87 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* 4. 1분 스마트 자가진단 테스트 (인터랙티브 컴포넌트) */}
+      <SelfDiagnosis diseases={diseasesData} />
+
+      {/* 4-2. 무료 실전 재활·진료 도구 3종 배너 */}
+      <section className="bg-slate-50 py-10 border-t border-slate-100">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="mb-6 text-center">
+            <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-700">
+              무료 실전 재활 · 진료 도구
+            </span>
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">
+              진료 전후 바로 써먹는 맞춤 도구
+            </h2>
+          </div>
+          <div className="grid gap-5 md:grid-cols-3">
+            <Link
+              href="/tools/rehab-routine/"
+              className="group flex flex-col justify-between gap-4 rounded-3xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-emerald-300 transition"
+            >
+              <div className="space-y-2">
+                <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
+                  NEW · 저서 실전 따라하기
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">
+                  통증 신호등 셀프 재활 루틴
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  책 속 관절별 재활 운동을 일러스트, 버티기 타이머, 초록·노랑·빨강 통증 신호등 자가 체크로 안전하게 따라 합니다.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-emerald-700">
+                재활 루틴 시작하기
+                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/tools/rehab-timeline/"
+              className="group flex flex-col justify-between gap-4 rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-indigo-300 transition"
+            >
+              <div className="space-y-2">
+                <span className="inline-flex items-center rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">
+                  무릎 5종 · 어깨 4종 전용
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-indigo-700 transition">
+                  무릎·어깨 수술 후 재활 주차 계산기
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  무릎(십자인대·인공관절·연골판)과 어깨(회전근개·방카르트·유리술·인공관절) 수술 날짜를 입력하면 오늘의 경과 주차와 허용 운동·금지 동작을 자동 계산합니다.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-indigo-700">
+                재활 주차 계산하기
+                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+
+            <Link
+              href="/tools/clinic-prep/"
+              className="group flex flex-col justify-between gap-4 rounded-3xl border border-teal-200/80 bg-gradient-to-br from-teal-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-teal-300 transition"
+            >
+              <div className="space-y-2">
+                <span className="inline-flex items-center rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-bold text-teal-700">
+                  외래 진료 전 1분 준비
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-teal-700 transition">
+                  진료실 준비 1장 요약표
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  통증 부위·강도·복용약과 전문의 권장 진료실 필수 질문 3가지를 체크해 휴대폰 화면이나 A4 1장 인쇄본으로 정리합니다.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-teal-700">
+                1장 요약표 만들기
+                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* 5. 관절별 질환 사전 바로가기 (Shortcut) */}
       <section className="bg-white py-16 border-t border-slate-100">

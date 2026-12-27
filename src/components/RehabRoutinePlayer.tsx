@@ -520,7 +520,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
                   />
                 </div>
                 <span className="line-clamp-1 text-xs font-bold text-slate-800">
-                  {ex.stage}
+                  {ex.title}
                 </span>
               </button>
             );
@@ -567,7 +567,7 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
           )}
         </div>
 
-        {/* 일러스트 비주얼 영역 */}
+          {/* 일러스트 비주얼 영역 */}
         <div className="p-5 sm:p-7 space-y-6">
           {currentExercise.image ? (
             <div className="relative overflow-hidden rounded-2xl border border-amber-100 bg-[#FAF6EC]">
@@ -576,7 +576,9 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
                 <img
                   src={currentExercise.image}
                   alt={currentExercise.imageAlt}
-                  className="max-h-[380px] w-auto rounded-xl object-contain"
+                  width={currentExercise.imageWidth ?? 640}
+                  height={currentExercise.imageHeight ?? 480}
+                  className="max-h-[380px] w-auto h-auto rounded-xl object-contain"
                 />
                 <button
                   type="button"
@@ -589,8 +591,23 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
               </div>
             </div>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              이 동작은 아래 준비 자세와 실행 동작 가이드를 보며 타이머에 맞춰 천천히 따라 하는 동작입니다.
+            <div className="rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-50/70 via-white to-slate-50 p-5 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center rounded-full bg-teal-100 px-2.5 py-0.5 text-[11px] font-extrabold text-teal-800">
+                  자세 핵심 포인트 가이드
+                </span>
+                <span className="text-xs font-semibold text-slate-500">
+                  {currentExercise.stage}
+                </span>
+              </div>
+              <p className="text-sm font-bold text-slate-900">
+                {currentExercise.setup[0]}
+              </p>
+              {currentExercise.execution[0] && (
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  핵심 실행: {currentExercise.execution[0]}
+                </p>
+              )}
             </div>
           )}
 
@@ -753,10 +770,10 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-sm sm:text-base font-black text-slate-900">
-                  방금 동작, 내 몸의 통증 신호등은 어땠나요?
+                  {part.shortName} 통증 신호등 체크
                 </p>
                 <p className="text-xs text-slate-600 mt-0.5">
-                  1세트를 마친 뒤 느껴진 감각을 누르면 세트 기록과 맞춤 대처법이 바로 안내됩니다.
+                  신호 선택 시 기기 내에만 기록됩니다.
                 </p>
               </div>
               {currentLog.signal && (
@@ -948,11 +965,8 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-lg font-extrabold text-slate-900">
-              오늘의 {part.shortName} 통증 신호등 리포트
+              {part.shortName} 신호등 리포트
             </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              각 동작의 신호등을 누르면 오늘 내 관절 상태가 자동으로 정리됩니다.
-            </p>
           </div>
           {summary.checkedTotal > 0 && (
             <button
@@ -1027,39 +1041,30 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
         )}
       </section>
 
-      {/* 6. 도서 깊이 보기 안내 배너 */}
-      <section className="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50/90 via-white to-teal-50/40 p-6 sm:p-7 shadow-xs">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
-              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              정형외과 의사의 진짜 재활 처방전 · {part.bookChapter}
-            </span>
-            <h2 className="text-lg sm:text-xl font-black text-slate-900">
-              왜 이 순서로 움직여야 할까요? 책에는 더 깊은 이야기가 담겨 있습니다
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-              웹 루틴에서는 누구나 바로 따라 할 수 있도록 핵심 동작과 통증 신호등을 모두 공개했습니다.
-              다만 내 관절이 왜 자꾸 아픈지, 통증이 반복되는 해부학적 원인과 일상·스포츠 복귀까지 이어지는 전체 회복 설계는 저서 『정형외과 의사의 진짜 재활 처방전』에서 훨씬 깊이 있게 풀어냈습니다.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-2 shrink-0">
-            <Link
-              href="/books/real-rehab-prescription/"
-              className="inline-flex items-center justify-center gap-1 rounded-xl bg-amber-500 px-4 py-2.5 text-xs sm:text-sm font-extrabold text-slate-950 hover:bg-amber-400 transition"
-            >
-              책 상세 소개 보기
-              <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <a
-              href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-800 hover:bg-slate-50 transition"
-            >
-              교보문고 eBook
-            </a>
-          </div>
+      {/* 6. 도서 깊이 보기 간결 링크 */}
+      <section className="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 text-amber-800 shrink-0" aria-hidden="true" />
+          <p className="text-xs sm:text-sm font-semibold text-slate-800">
+            {part.bookChapter} · 『정형외과 의사의 진짜 재활 처방전』
+          </p>
+        </div>
+        <div className="flex items-center gap-2 shrink-0">
+          <Link
+            href="/books/real-rehab-prescription/"
+            className="inline-flex items-center gap-1 rounded-xl bg-amber-500 px-3.5 py-1.5 text-xs font-extrabold text-slate-950 hover:bg-amber-400 transition whitespace-nowrap"
+          >
+            저서 소개
+            <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+          <a
+            href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-1.5 text-xs font-bold text-slate-800 hover:bg-slate-50 transition whitespace-nowrap"
+          >
+            교보문고
+          </a>
         </div>
       </section>
 
@@ -1090,7 +1095,9 @@ export default function RehabRoutinePlayer({ part }: { part: RehabRoutinePart })
             <img
               src={currentExercise.image}
               alt={currentExercise.imageAlt}
-              className="max-h-[70dvh] w-auto object-contain rounded-xl"
+              width={currentExercise.imageWidth ?? 640}
+              height={currentExercise.imageHeight ?? 480}
+              className="max-h-[70dvh] w-auto h-auto object-contain rounded-xl"
             />
           )}
         </div>

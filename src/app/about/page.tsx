@@ -212,6 +212,7 @@ export default function AboutPage() {
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600">
             <li><Link href="/disease/" className="font-semibold text-teal-700 hover:underline">관절별 통증 사전 (30대 주요 근골격계 질환)</Link>: 척추·상지·하지·전신 30개 질환의 해부학 일러스트, 원인, 비수술 재활법 제공</li>
             <li><Link href="/diagnosis/" className="font-semibold text-teal-700 hover:underline">부위별 1분 스마트 자가진단</Link>: 9개 신체 부위별 증상 체크리스트 및 응급 경고 기준 안내</li>
+            <li><Link href="/tools/rehab-routine/" className="font-semibold text-teal-700 hover:underline">관절별 통증 신호등 셀프 재활 루틴</Link>: 저서 7장 전신 9개 영역 85개 재활 동작을 일러스트, 버티기 타이머, 초록·노랑·빨강 신호등 체크로 직접 따라 하는 공식 웹 부록</li>
             <li><Link href="/tools/rehab-timeline/" className="font-semibold text-teal-700 hover:underline">무릎·어깨 수술 후 재활 주차 계산기</Link>: 수술 9종의 경과 주차별 허용·금지 동작 자동 계산</li>
             <li><Link href="/tools/clinic-prep/" className="font-semibold text-teal-700 hover:underline">진료실 준비 1장 요약표</Link>: 외래 방문 전 통증·복용약·필수 질문 3가지를 1장으로 정리</li>
             <li><Link href="/books/" className="font-semibold text-teal-700 hover:underline">센터장 저서 서재</Link>: 조형준 정형외과 전문의가 직접 집필한 출간 도서 및 교보문고 eBook 안내</li>

@@ -8,6 +8,7 @@ import {
   ShieldAlert,
 } from "lucide-react";
 import { REHAB_ROUTINE_PARTS } from "@/data/rehab-routines";
+import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import NewsletterForm from "@/components/NewsletterForm";
 import {
@@ -63,8 +64,14 @@ export default function RehabRoutineHubPage() {
       specialty: "Orthopedic",
       lastReviewed: LATEST_MEDICAL_REVIEW_DATE,
       author: DOCTOR_PERSON_SCHEMA,
+      copyrightHolder: DOCTOR_PERSON_SCHEMA,
       reviewedBy: DOCTOR_PERSON_SCHEMA,
       publisher: ORGANIZATION_PUBLISHER_SCHEMA,
+      isBasedOn: [
+        `${SITE_URL}/books/real-rehab-prescription/`,
+        "https://www.koa.or.kr",
+        "https://pubmed.ncbi.nlm.nih.gov",
+      ],
     },
     {
       "@context": "https://schema.org",
@@ -118,7 +125,7 @@ export default function RehabRoutineHubPage() {
         </h1>
         <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
           재활 운동을 집에서 혼자 따라 할 때 가장 막막한 순간은 &ldquo;이 뻐근함이 괜찮은 자극인지, 멈춰야 하는 통증인지&rdquo; 판단이 서지 않을 때입니다.
-          저서 『정형외과 의사의 진짜 재활 처방전』의 7장 전신 관절 재활 동작을 일러스트, 내장 타이머, 초록·노랑·빨강 통증 신호등 체크 카드로 옮겼습니다.
+          저자 조형준 정형외과 전문의가 출간 도서 『정형외과 의사의 진짜 재활 처방전』의 7장 전신 관절 재활 동작을 독자 실습용으로 직접 무료 공개한 공식 웹 부록입니다.
         </p>
 
         {/* 통증 신호등 3원칙 요약 */}
@@ -190,7 +197,9 @@ export default function RehabRoutineHubPage() {
                   <img
                     src={part.thumbnail}
                     alt={`${part.name} 대표 일러스트`}
-                    className="max-h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                    width={part.thumbnailWidth}
+                    height={part.thumbnailHeight}
+                    className="max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   />
                 </div>
                 <h3 className="mt-3.5 text-lg font-black text-slate-900 group-hover:text-teal-700 transition">
@@ -212,20 +221,70 @@ export default function RehabRoutineHubPage() {
         </div>
       </section>
 
+      {/* 공통 이용 가이드 및 자주 묻는 질문 */}
+      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+        <div>
+          <h2 className="text-xl font-black text-slate-900">
+            통증 신호등 셀프 재활 루틴 이용 방법 및 자주 묻는 질문
+          </h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            모든 동작은 통증이 없는 관절 가동성 회복에서 시작해 정렬 인지, 근력 안정화 순서로 설계되었습니다. 하루에 전체 루틴을 다 끝내려 하기보다 핵심 3동작(5분)부터 시작해 몸의 반응을 확인하며 늘려 가세요.
+          </p>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm text-slate-600">
+          <div className="rounded-xl bg-slate-50 p-4">
+            <p className="font-bold text-slate-900">
+              Q. 운동 중 노란불이 계속 뜨면 어떻게 하나요?
+            </p>
+            <p className="mt-1 leading-relaxed">
+              노란불은 현재 각도나 밴드, 무게 강도가 내 관절에 조금 벅차다는 신호입니다. 안내된 대로 범위를 줄이거나 강도를 낮춘 뒤 다시 시도하고, 그래도 묵직함이 남으면 그 동작은 하루 쉬어 가는 편이 낫습니다.
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-50 p-4">
+            <p className="font-bold text-slate-900">
+              Q. 하루에 몇 번, 얼마나 꾸준히 해야 효과가 나나요?
+            </p>
+            <p className="mt-1 leading-relaxed">
+              한 번에 몰아서 무리하기보다 초록불 범위 안에서 하루 1-2회, 10-15분 안팎으로 매일 반복하는 편이 신경 조절과 근력 회복에 유리합니다. 통증 원인이 궁금하다면{" "}
+              <Link href="/diagnosis/" className="font-bold text-teal-700 hover:underline">
+                부위별 1분 자가진단
+              </Link>
+              도 함께 확인해 보세요.
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-50 p-4">
+            <p className="font-bold text-slate-900">
+              Q. 내가 체크한 통증 신호등 기록은 외부 서버에 저장되나요?
+            </p>
+            <p className="mt-1 leading-relaxed">
+              아니요. 세트 완료 여부와 통증 신호등 기록은 회원가입이나 서버 전송 없이 현재 사용 중인 기기의 브라우저 저장소(localStorage)에만 보관됩니다. 상단의 초기화 버튼으로 언제든 바로 지울 수 있습니다.
+            </p>
+          </div>
+          <div className="rounded-xl bg-slate-50 p-4">
+            <p className="font-bold text-slate-900">
+              Q. 책에 수록된 동작을 무료로 공개해도 저작권 문제가 없나요?
+            </p>
+            <p className="mt-1 leading-relaxed">
+              이 사이트와 『정형외과 의사의 진짜 재활 처방전』 모두 조형준 정형외과 전문의가 직접 집필하고 저작권을 보유하고 있습니다. 독자와 환자가 집에서 타이머를 보며 안전하게 따라 할 수 있도록 공식 웹 부록 형태로 직접 제공합니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 책 깊이 보기 안내 */}
-      <section className="mt-10 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50/90 via-white to-white p-6 sm:p-8 shadow-xs">
+      <section className="mt-8 rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-50/90 via-white to-white p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-900">
               <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-              원본 도서 안내
+              저자 직영 공식 웹 부록 · 원본 도서 안내
             </span>
             <h2 className="text-xl font-black text-slate-900">
               동작을 넘어, 통증의 뿌리와 회복 원리를 책에서 더 깊이 만나보세요
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
-              이 페이지에는 누구나 집에서 따라 할 수 있도록 책 속 재활 동작을 모두 공개합니다.
-              각 동작이 왜 필요한지, 관절이 망가지는 근본 원인과 일상·스포츠 복귀까지 이어지는 전체 처방전은 『정형외과 의사의 진짜 재활 처방전』 본문에 훨씬 풍부하게 담겨 있습니다.
+              이 페이지에는 누구나 집에서 따라 할 수 있도록 저자 본인이 책 속 7장 재활 동작을 모두 공개합니다.
+              각 동작이 왜 필요한지, 관절이 망가지는 근본 원인과 일상, 스포츠 복귀까지 이어지는 전체 처방전은 『정형외과 의사의 진짜 재활 처방전』 1-6장 본문에 자세히 담겨 있습니다.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-2 shrink-0">
@@ -247,6 +306,12 @@ export default function RehabRoutineHubPage() {
           </div>
         </div>
       </section>
+
+      <MedicalReferences
+        title="관절별 통증 신호등 셀프 재활 루틴"
+        category="재활 운동"
+        tags={["정형외과 재활", "근골격계 운동", "통증 관리"]}
+      />
 
       {/* 면책 조항 */}
       <div className="mt-8 rounded-2xl border border-amber-200/70 bg-amber-50/50 p-5 text-xs text-amber-900 leading-relaxed flex items-start gap-3">
