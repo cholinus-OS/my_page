@@ -14,10 +14,13 @@
     "2026-11-30-chapter2-guide.md",
     "2026-12-08-briefing-shoulder-abduction-brace-guide.md",
     "2026-11-30-chapter3-guide.md",
-    "2026-11-23-chapter1-guide.md"
+    "2026-11-23-chapter1-guide.md",
+    "2026-12-28-briefing-hip-pain-vs-lumbar-disc.md",
+    "2026-12-25-chapter2-neck-rehab.md",
+    "2026-12-25-chapter1-hip-rehab.md"
   ],
   "lastManualChapters": [
-    "Chapter 3",
+    "Chapter 2",
     "Chapter 1"
   ],
   "history": [
@@ -78,6 +81,18 @@
       ],
       "manualChapters": [
         "Chapter 3",
+        "Chapter 1"
+      ]
+    },
+    {
+      "sentAt": "2026-12-29",
+      "main": "2026-12-28-briefing-hip-pain-vs-lumbar-disc.md",
+      "manuals": [
+        "2026-12-25-chapter2-neck-rehab.md",
+        "2026-12-25-chapter1-hip-rehab.md"
+      ],
+      "manualChapters": [
+        "Chapter 2",
         "Chapter 1"
       ]
     }
