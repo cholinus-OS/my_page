@@ -106,3 +106,8 @@
      - 에이전트는 해당 글 배포 직후, 원장님이 바로 복사해 색인 요청을 진행할 수 있도록 **배포된 정확한 글 URL**, **구글 서치 콘솔 URL 검사 링크**, **네이버 서치어드바이저 링크**를 함께 보고하거나(원장님 요청 시 브라우저 대리 클릭 진행), 2분 내 확인 가능하도록 안내한다.
 <!-- END:post-deploy-indexing-rule -->
 
+<!-- BEGIN:obsidian-briefing-sync-rule -->
+- **Obsidian Final Archive Sync Rule (브리핑 포스팅 시 옵시디언 최종본 자동 동시 저장 - 영구 기본 설정)**:
+  - 원장님이 제공하신 브리핑 자료(`[센터장 브리핑]` 포함)를 우리 웹사이트(`src/content/posts/{slug}.md`)에 변환·포스팅·업로드할 때는, 별도 지시가 없더라도 **항상 변환된 최종 마크다운 원고를 옵시디언 `web page 최종본` 폴더(`/Users/hyungjuncho/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian/영구 노트/my_webpage/최종본/{slug}_rev.md`)에도 함께 저장하는 것을 영구 기본 설정(Default)**으로 한다.
+<!-- END:obsidian-briefing-sync-rule -->
+
