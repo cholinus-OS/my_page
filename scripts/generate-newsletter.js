@@ -18,6 +18,7 @@ try {
 // 설정
 const BASE_URL = 'https://cholinus-exerciseismedicine.com';
 const POSTS_DIR = path.join(__dirname, '../src/content/posts');
+const BOOKS_FILE = path.join(__dirname, '../src/content/books/data.json');
 const OUTPUT_FILE = path.join(__dirname, '../newsletter-output.html');
 const HISTORY_FILE = path.join(__dirname, '../src/content/newsletter-sent-history.json');
 const PENDING_FILE = path.join(__dirname, '../newsletter-pending.json');
@@ -71,6 +72,47 @@ function parsePostMatter(fileContents) {
     return matter(fileContents);
   }
   return parseFrontmatterFallback(fileContents);
+}
+
+// 최신 출간 전자책(센터장 저서) 로드
+function loadFeaturedBook() {
+  if (!fs.existsSync(BOOKS_FILE)) return null;
+  try {
+    const raw = JSON.parse(fs.readFileSync(BOOKS_FILE, 'utf8'));
+    if (!Array.isArray(raw)) return null;
+    const published = raw
+      .filter((book) => book && book.status === 'published')
+      .sort((a, b) => (b.seriesNumber || 0) - (a.seriesNumber || 0));
+    const featured = published[0] || raw[0];
+    if (!featured) return null;
+
+    const coverImage = featured.coverImage ? String(featured.coverImage).trim() : '';
+    const coverImageUrl = coverImage
+      ? coverImage.startsWith('http')
+        ? coverImage
+        : `${BASE_URL}${coverImage.startsWith('/') ? '' : '/'}${coverImage}`
+      : '';
+    const stores = Array.isArray(featured.stores) ? featured.stores : [];
+    const primaryStore = stores.find((s) => s && s.primary) || stores[0] || null;
+
+    return {
+      slug: String(featured.slug || '').trim(),
+      title: String(featured.title || '').trim(),
+      subtitle: String(featured.subtitle || '').trim(),
+      format: String(featured.format || '전자책 (eBook)').trim(),
+      hookQuestion: String(featured.hookQuestion || '').trim(),
+      shortSummary: String(featured.shortSummary || '').trim(),
+      coverAlt: String(featured.coverAlt || featured.title || '센터장 저서 표지').trim(),
+      coverImageUrl,
+      detailUrl: `${BASE_URL}/books/${String(featured.slug || '').trim()}/`,
+      storeName: primaryStore ? String(primaryStore.name || '교보문고').trim() : '',
+      storeFormatLabel: primaryStore ? String(primaryStore.formatLabel || 'eBook').trim() : '',
+      storeUrl: primaryStore ? String(primaryStore.url || '').trim() : '',
+    };
+  } catch (err) {
+    console.warn('⚠️ 도서 데이터 로드 실패 (전자책 카드 생략):', err.message);
+    return null;
+  }
 }
 
 // 발송 이력 로드
@@ -477,6 +519,62 @@ async function generateNewsletter() {
     })
     .join('');
 
+  const featuredBook = loadFeaturedBook();
+  const bookCardHtml = featuredBook
+    ? `
+              <!-- 하단 전자책(센터장 저서) 안내 -->
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; margin-top: 16px;">
+                <tr>
+                  <td style="padding: 20px;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                      <tr>
+                        <td class="book-cover-cell" width="144" valign="top" style="width: 144px; padding-right: 18px;">
+                          <a href="${featuredBook.detailUrl}" target="_blank" style="display: block; text-decoration: none;">
+                            <img src="${featuredBook.coverImageUrl}" alt="${escapeHtml(featuredBook.coverAlt)}" width="144" class="book-cover-img" style="display: block; width: 144px; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #fcd34d;" />
+                          </a>
+                        </td>
+                        <td class="book-info-cell" valign="top" style="text-align: left;">
+                          <table border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 8px;">
+                            <tr>
+                              <td style="background-color: #fef3c7; border: 1px solid #fcd34d; border-radius: 6px; padding: 3px 9px;">
+                                <span style="color: #92400e; font-size: 11px; font-weight: 700; display: block; line-height: 1.2;">
+                                  센터장 저서 &middot; ${escapeHtml(featuredBook.format)}
+                                </span>
+                              </td>
+                            </tr>
+                          </table>
+                          ${featuredBook.hookQuestion ? `<p style="margin: 0 0 4px 0; font-size: 12.5px; font-weight: 700; color: #0f766e; line-height: 1.4; word-break: keep-all;">&ldquo;${escapeHtml(featuredBook.hookQuestion)}&rdquo;</p>` : ''}
+                          <h3 style="margin: 0 0 4px 0; font-size: 16.5px; font-weight: 800; color: #0f172a; line-height: 1.35; word-break: keep-all;">
+                            <a href="${featuredBook.detailUrl}" target="_blank" style="color: #0f172a; text-decoration: none;">
+                              ${escapeHtml(featuredBook.title)}
+                            </a>
+                          </h3>
+                          ${featuredBook.subtitle ? `<p style="margin: 0 0 8px 0; font-size: 12.5px; font-weight: 600; color: #64748b; line-height: 1.4;">${escapeHtml(featuredBook.subtitle)}</p>` : ''}
+                          <p style="margin: 0 0 14px 0; font-size: 13px; color: #475569; line-height: 1.6; word-break: keep-all;">
+                            ${escapeHtml(featuredBook.shortSummary)}
+                          </p>
+                          <table border="0" cellpadding="0" cellspacing="0">
+                            <tr>
+                              ${featuredBook.storeUrl ? `<td class="book-btn-cell" style="padding-right: 8px; padding-bottom: 4px;">
+                                <a href="${featuredBook.storeUrl}" target="_blank" class="tool-btn" style="display: inline-block; padding: 9px 14px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #0f172a; border-radius: 8px; text-decoration: none;">
+                                  ${escapeHtml(featuredBook.storeName)} ${escapeHtml(featuredBook.storeFormatLabel)} 보기 &rarr;
+                                </a>
+                              </td>` : ''}
+                              <td class="book-btn-cell" style="padding-bottom: 4px;">
+                                <a href="${featuredBook.detailUrl}" target="_blank" class="tool-btn" style="display: inline-block; padding: 8px 14px; font-size: 12.5px; font-weight: 700; color: #92400e !important; background-color: #ffffff; border: 1px solid #fcd34d; border-radius: 8px; text-decoration: none;">
+                                  저서 상세 보기
+                                </a>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>`
+    : '';
+
   // 3. HTML 뉴스레터 템플릿 (100% 인라인 스타일 + 테이블 레이아웃, 네이버/지메일/아웃룩 호환)
   const htmlContent = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="ko">
@@ -489,8 +587,12 @@ async function generateNewsletter() {
       .email-container { width: 100% !important; border-radius: 0 !important; }
       .mobile-padding { padding: 22px 16px !important; }
       .mobile-btn { width: 100% !important; text-align: center !important; box-sizing: border-box !important; }
-      .tool-cell { display: block !important; width: 100% !important; padding: 5px 0 !important; }
+      .tool-cell { display: block !important; width: 100% !important; padding: 4px 0 !important; }
       .tool-btn { display: block !important; width: 100% !important; box-sizing: border-box !important; text-align: center !important; }
+      .book-cover-cell { display: block !important; width: 100% !important; padding: 0 0 14px 0 !important; text-align: center !important; }
+      .book-cover-img { width: 180px !important; max-width: 100% !important; margin: 0 auto !important; }
+      .book-info-cell { display: block !important; width: 100% !important; }
+      .book-btn-cell { display: block !important; width: 100% !important; padding: 4px 0 !important; }
     }
   </style>
 </head>
@@ -615,25 +717,32 @@ async function generateNewsletter() {
 
               ${manualCardsHtml}
 
-              <!-- 하단 실전 도구 안내 -->
+              <!-- 하단 실전 도구 3종 안내 (1+2 배치) -->
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 16px;">
                 <tr>
                   <td style="padding: 20px 20px; text-align: center;">
                     <p style="margin: 0 0 6px 0; font-size: 14px; color: #0f172a; font-weight: 800; line-height: 1.4;">
-                      진료 전후 바로 쓰는 무료 실전 도구 2종
+                      진료 전후 바로 쓰는 무료 실전 도구 3종
                     </p>
                     <p style="margin: 0 0 14px 0; font-size: 13px; color: #64748b; line-height: 1.55; word-break: keep-all;">
-                      수술 후 몇 주차 운동인지 헷갈리거나 외래 진료 전 질문을 정리할 때 활용해 보세요.
+                      집에서 혼자 따라 하는 재활 운동, 수술 후 주차 확인, 외래 진료 질문 정리에 활용해 보세요.
                     </p>
-                    <table border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 460px; margin: 0 auto;">
                       <tr>
-                        <td class="tool-cell" style="padding: 4px 6px;">
-                          <a href="${BASE_URL}/tools/rehab-timeline/" target="_blank" class="tool-btn" style="display: inline-block; padding: 9px 15px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #334155; border-radius: 8px; text-decoration: none;">
-                            무릎·어깨 재활 주차 계산기 &rarr;
+                        <td colspan="2" class="tool-cell" style="padding: 0 4px 8px 4px;">
+                          <a href="${BASE_URL}/tools/rehab-routine/" target="_blank" class="tool-btn" style="display: block; padding: 11px 16px; font-size: 13px; font-weight: 700; color: #ffffff !important; background-color: #059669; border-radius: 8px; text-decoration: none; text-align: center;">
+                            NEW &middot; 통증 신호등 셀프 재활 루틴 &rarr;
                           </a>
                         </td>
-                        <td class="tool-cell" style="padding: 4px 6px;">
-                          <a href="${BASE_URL}/tools/clinic-prep/" target="_blank" class="tool-btn" style="display: inline-block; padding: 9px 15px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #0d9488; border-radius: 8px; text-decoration: none;">
+                      </tr>
+                      <tr>
+                        <td class="tool-cell" width="50%" style="padding: 0 4px 0 4px;">
+                          <a href="${BASE_URL}/tools/rehab-timeline/" target="_blank" class="tool-btn" style="display: block; padding: 9px 10px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #334155; border-radius: 8px; text-decoration: none; text-align: center;">
+                            재활 주차 계산기 &rarr;
+                          </a>
+                        </td>
+                        <td class="tool-cell" width="50%" style="padding: 0 4px 0 4px;">
+                          <a href="${BASE_URL}/tools/clinic-prep/" target="_blank" class="tool-btn" style="display: block; padding: 9px 10px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #0d9488; border-radius: 8px; text-decoration: none; text-align: center;">
                             진료실 준비 1장 요약표 &rarr;
                           </a>
                         </td>
@@ -642,6 +751,8 @@ async function generateNewsletter() {
                   </td>
                 </tr>
               </table>
+
+              ${bookCardHtml}
 
             </td>
           </tr>
@@ -657,6 +768,8 @@ async function generateNewsletter() {
                 <a href="${BASE_URL}/knee-story/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">무릎 이야기</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${BASE_URL}/shoulder-story/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">어깨 이야기</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${BASE_URL}/books/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">센터장 저서</a>
               </p>
               <p style="margin: 0 0 8px 0; font-size: 11.5px; color: #94a3b8; line-height: 1.55; word-break: keep-all;">
                 본 메일은 바른관절 헬프센터 뉴스레터 구독자분들께 발송되는 정기 의학 정보입니다.<br />
