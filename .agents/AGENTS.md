@@ -75,6 +75,7 @@
        - 우리 몸 사용 설명서 3개 챕터: `chapter1`(스포츠 부상 예방), `chapter2`(일상 속 바른 자세), `chapter3`(생애주기별 관리)
      - 해당 주제 폴더에 아직 파일이 없는 경우에만 기존 단일 기본 썸네일(`/images/thumbnails/thumb_*.jpg`)로 안전 폴백합니다.
   3. **수동 포스팅 보호**: 원장님이 직접 작성하신 `[센터장 브리핑]` 등 수동 지정된 썸네일은 고유성을 보호하여 절대 임의 변경하지 않습니다.
+  4. **재활 운동 설명 전용 모델 (영구 기본 설정)**: 재활 운동·자세 교정·동작 비교 설명 이미지를 새로 생성할 때는 반드시 공식 전용 재활 모델 레퍼런스(`/images/rehab-model-reference.jpg`: 매끈한 흰색 근육질 마네킹, 검은색 스포츠 선글라스, 검은색 압박 반바지 착용, 맨발)를 일관되게 사용합니다.
 <!-- END:thumbnail-uniqueness-policy -->
 
 <!-- BEGIN:writing-naturalization-and-length-rule -->
