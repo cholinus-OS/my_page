@@ -81,6 +81,7 @@ thumbnail: "/images/thumbnails/shoulder/shoulder_02.jpg"
 ---
 
 ### **함께 읽으면 좋은 글**
+* [어깨 회전근개 부분파열, 파열 비율에 따라 치료가 어떻게 달라질까](/blog/2026-12-30-chapter4-rotator-cuff-partial-tear-treatment/)
 * [어깨 주사 맞아도 자꾸 재발하는 이유, 범인은 어깨가 아니라 '목과 등'입니다](/blog/2026-11-28-briefing-shoulder-triangle-alliance/)
 * [회전근개 봉합술 후 재활 가이드](/blog/2026-08-18-rotator-cuff-repair-guide/)
 
