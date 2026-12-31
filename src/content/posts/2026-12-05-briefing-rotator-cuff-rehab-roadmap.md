@@ -1,13 +1,12 @@
 ---
 title: "[센터장 브리핑] 회전근개 수술 후 안 아픈데 왜 조심해야 할까요? 0-6-12주 재활 로드맵"
+seoTitle: "회전근개 봉합술 후 0-6-12주 재활 로드맵과 운전·골프 복귀 시기"
 date: "2026-12-05"
 summary: "꿰맨 힘줄이 뼈에 뿌리를 내리기까지는 통증이 사라진 뒤에도 절대적인 시간이 필요합니다. 0-6주 보호 및 수동 운동, 6-12주 능동 회복, 12주 이후 근력 강화와 6개월 복귀 기준까지 표준 재활 로드맵을 정리해 드립니다."
 category: "브리핑"
 tags: ["어깨", "어깨통증", "어깨재활", "회전근개파열", "회전근개봉합술", "외전보조기", "도르래운동", "센터장브리핑"]
 thumbnail: "/images/thumbnails/shoulder/shoulder_02.jpg"
 ---
-
-안녕하십니까, 바른관절 헬프센터 센터장 정형외과 전문의 **조형준**입니다.
 
 회전근개 봉합술을 받고 몇 주가 지나 통증이 가라앉으면 진료실에서 가장 자주 듣는 질문이 있습니다.
 
@@ -80,7 +79,22 @@ thumbnail: "/images/thumbnails/shoulder/shoulder_02.jpg"
 
 ---
 
-### **함께 읽으면 좋은 글**
+### **6. 영상으로 보는 회전근개 봉합술 0-6-12주 로드맵과 복귀 기준**
+
+외전 보조기 착용 원칙부터 시계추 운동 시연, 운전과 골프 복귀 시기까지는 본 칼럼의 공식 유튜브 해설 영상과 구간별 타임라인으로 바로 확인하실 수 있습니다.
+
+[회전근개 봉합술 후 운전과 골프는 언제부터? 정형외과 전문의 복귀 기준](https://www.youtube.com/watch?v=XRxpcfEs0Lg)
+
+* [00:39 안 아픈 시점과 힘줄이 뼈에 붙는 시점의 시차](https://www.youtube.com/watch?v=XRxpcfEs0Lg&t=39s)
+* [02:01 1단계(0-6주) 외전 보조기와 수동 운동 원칙](https://www.youtube.com/watch?v=XRxpcfEs0Lg&t=121s)
+* [03:10 시계추 운동과 날개뼈 내리기 바른 자세 시연](https://www.youtube.com/watch?v=XRxpcfEs0Lg&t=190s)
+* [04:35 2단계(6-12주) 도르래 버티기와 능동 회복](https://www.youtube.com/watch?v=XRxpcfEs0Lg&t=275s)
+* [06:50 일상, 운전, 골프 복귀 기준 (3개월, 6개월)](https://www.youtube.com/watch?v=XRxpcfEs0Lg&t=410s)
+
+---
+
+### **함께 활용하면 좋은 도구와 칼럼**
+* **수술 주차 계산 및 루틴**: [무릎·어깨 수술 후 재활 주차 계산기](/tools/rehab-timeline/) | [어깨 통증 신호등 셀프 재활 루틴 (13동작)](/tools/rehab-routine/shoulder/) | [어깨 1분 자가진단](/diagnosis/shoulder/)
 * [어깨 회전근개 부분파열, 파열 비율에 따라 치료가 어떻게 달라질까](/blog/2026-12-30-chapter4-rotator-cuff-partial-tear-treatment/)
 * [어깨 주사 맞아도 자꾸 재발하는 이유, 범인은 어깨가 아니라 '목과 등'입니다](/blog/2026-11-28-briefing-shoulder-triangle-alliance/)
 * [회전근개 봉합술 후 재활 가이드](/blog/2026-08-18-rotator-cuff-repair-guide/)

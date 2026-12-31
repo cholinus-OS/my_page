@@ -12,6 +12,7 @@ import NewsletterForm from "@/components/NewsletterForm";
 import MedicalReferences from "@/components/MedicalReferences";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
+import { getRoutineLinkForBodyPart } from "@/data/rehab-routines";
 import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, extractTitleBadges, formatDisplayTitle, formatSeoDescription, formatSeoTitle } from "@/lib/seo";
 import React from "react";
 
@@ -119,6 +120,18 @@ function extractNodeText(children: React.ReactNode): string {
   return "";
 }
 
+const BODY_PART_META: { slug: string; name: string; hasTimeline?: boolean; hasMri?: boolean }[] = [
+  { slug: "knee", name: "무릎", hasTimeline: true, hasMri: true },
+  { slug: "shoulder", name: "어깨", hasTimeline: true, hasMri: true },
+  { slug: "waist", name: "허리", hasMri: true },
+  { slug: "neck", name: "목·경추", hasMri: true },
+  { slug: "hip", name: "고관절" },
+  { slug: "ankle", name: "발목·발" },
+  { slug: "wrist", name: "손목" },
+  { slug: "elbow", name: "팔꿈치" },
+  { slug: "systemic", name: "전신·근력" },
+];
+
 function getBodyPartIndices(text: string): Set<number> {
   const lower = text.toLowerCase();
   const matched = new Set<number>();
@@ -155,7 +168,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
     };
   }
 
-  const seoTitle = formatSeoTitle(post.title);
+  const seoTitle = formatSeoTitle(post.title, post.seoTitle);
   const seoDescription = formatSeoDescription(post.summary, `${post.category || "관절·척추"} 재활`);
 
   return {
@@ -243,6 +256,20 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
   const currentBodyParts = getBodyPartIndices(
     `${post.title} ${(post.tags || []).join(" ")} ${post.slug}`
   );
+  const primaryPartIdx =
+    currentTitleParts.size > 0
+      ? Array.from(currentTitleParts)[0]
+      : currentBodyParts.size > 0
+        ? Array.from(currentBodyParts)[0]
+        : 8;
+  const primaryPart = BODY_PART_META[primaryPartIdx] || BODY_PART_META[8];
+  const matchedRoutine =
+    primaryPart.slug === "systemic"
+      ? {
+          href: "/tools/rehab-routine/machine/",
+          shortLabel: "기본 헬스 머신 안전 루틴 (7동작)",
+        }
+      : getRoutineLinkForBodyPart(primaryPart.slug);
   const currentTagSet = new Set((post.tags || []).map((t) => t.toLowerCase()));
 
   const relatedPosts = allPosts
@@ -474,27 +501,34 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
               },
               a: ({ href, children }: { href?: string, children?: React.ReactNode }) => {
                 if (href && (href.includes("youtube.com") || href.includes("youtu.be"))) {
+                  const hasTimestamp = /[?&](?:t|start)=\d+/i.test(href);
                   let videoId = "";
-                  if (href.includes("youtu.be/")) {
-                    videoId = href.split("youtu.be/")[1].split("?")[0];
-                  } else if (href.includes("v=")) {
-                    videoId = href.split("v=")[1].split("&")[0];
-                  } else if (href.includes("embed/")) {
-                    videoId = href.split("embed/")[1].split("?")[0];
+                  if (!hasTimestamp) {
+                    if (href.includes("youtu.be/")) {
+                      videoId = href.split("youtu.be/")[1].split(/[?&]/)[0];
+                    } else if (href.includes("v=")) {
+                      videoId = href.split("v=")[1].split("&")[0];
+                    } else if (href.includes("embed/")) {
+                      videoId = href.split("embed/")[1].split(/[?&]/)[0];
+                    }
                   }
 
                   if (videoId) {
+                    const captionText = extractNodeText(children).trim();
                     return (
-                      <div className="relative pb-[56.25%] h-0 my-6 rounded-2xl overflow-hidden shadow-md border border-slate-200">
-                        <iframe
-                          className="absolute top-0 left-0 w-full h-full"
-                          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}`}
-                          title="YouTube video player"
-                          style={{ border: 0 }}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                        />
-                      </div>
+                      <span className="block my-6">
+                        <span className="block relative pb-[56.25%] h-0 rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-900">
+                          <iframe
+                            className="absolute top-0 left-0 w-full h-full"
+                            src={`https://www.youtube.com/embed/${videoId}?rel=0`}
+                            title={captionText || "바른관절 헬프센터 재활 시연 영상"}
+                            loading="lazy"
+                            style={{ border: 0 }}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                          />
+                        </span>
+                      </span>
                     );
                   }
                 }
@@ -554,6 +588,54 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
             ))}
           </div>
         )}
+
+        {/* 부위별 맞춤 자가진단 · 통증 신호등 셀프 재활 · 실전 도구 완결 동선 */}
+        <aside
+          aria-label="맞춤 자가진단 및 셀프 재활 도구"
+          className="mt-8 rounded-2xl border border-teal-200/80 bg-teal-50/50 p-5"
+        >
+          <p className="text-sm font-extrabold text-slate-900">
+            {primaryPart.name} 증상 점검부터 셀프 재활까지 바로 이어서 확인하세요
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link
+              href={`/diagnosis/${primaryPart.slug}/`}
+              className="inline-flex items-center gap-1 rounded-xl bg-teal-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-teal-700 transition"
+            >
+              {primaryPart.name} 1분 자가진단
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            <Link
+              href={matchedRoutine.href}
+              className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-emerald-700 transition"
+            >
+              {matchedRoutine.shortLabel}
+              <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+            {primaryPart.hasTimeline && (
+              <Link
+                href="/tools/rehab-timeline/"
+                className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-white px-3.5 py-2 text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition"
+              >
+                수술 후 재활 주차 계산기
+              </Link>
+            )}
+            {primaryPart.hasMri && (
+              <Link
+                href="/tools/mri-decoder/"
+                className="inline-flex items-center gap-1 rounded-xl border border-sky-200 bg-white px-3.5 py-2 text-xs font-bold text-sky-800 hover:bg-sky-50 transition"
+              >
+                MRI 판독지 쉬운 해석기
+              </Link>
+            )}
+            <Link
+              href="/disease/"
+              className="inline-flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-teal-300 hover:text-teal-700 transition"
+            >
+              관절·척추 질환 사전
+            </Link>
+          </div>
+        </aside>
 
         {/* 🩺 공통 의학적 면책 고지 (본문에 이미 면책 문구가 없을 때만 간결하게 표시) */}
         {!/(의학적\s*(안내|면책)|진단과\s*치료를\s*대신할\s*수\s*없)/.test(post.content) && (

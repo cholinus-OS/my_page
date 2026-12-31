@@ -74,6 +74,11 @@ export default async function DiseasePage({ params }: PageProps) {
 
   const finalRelatedPosts = relatedPosts.length > 0 ? relatedPosts : allPosts.slice(0, 3);
   const routineLink = getRoutineLinkForBodyPart(disease.part);
+  const ytDisease = disease as typeof disease & {
+    youtubeId?: string;
+    youtubeTitle?: string;
+    youtubeChapters?: { time: string; seconds: number; label: string }[];
+  };
   const siblingDiseases = diseasesData.filter((d) => d.part === disease.part && d.id !== disease.id);
   const crossDiseases = siblingDiseases.length > 0 ? siblingDiseases : diseasesData.filter((d) => d.id !== disease.id).slice(0, 3);
 
@@ -576,6 +581,45 @@ export default async function DiseasePage({ params }: PageProps) {
             </a>
           </div>
         </div>
+
+        {ytDisease.youtubeId && (
+          <div className="rounded-2xl border border-teal-200/80 bg-white p-4 sm:p-5 space-y-3">
+            <p className="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+              <PlayCircle className="h-4 w-4 text-red-600 shrink-0" aria-hidden="true" />
+              <span>
+                공식 유튜브 해설 영상:{" "}
+                {ytDisease.youtubeTitle || `${disease.name} 재활 시연 가이드`}
+              </span>
+            </p>
+            <div className="relative pb-[56.25%] h-0 rounded-xl overflow-hidden border border-slate-200 bg-slate-900">
+              <iframe
+                className="absolute top-0 left-0 w-full h-full"
+                src={`https://www.youtube.com/embed/${ytDisease.youtubeId}?rel=0`}
+                title={ytDisease.youtubeTitle || `${disease.name} 공식 유튜브 해설`}
+                loading="lazy"
+                style={{ border: 0 }}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+            {Array.isArray(ytDisease.youtubeChapters) && ytDisease.youtubeChapters.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {ytDisease.youtubeChapters.map((ch) => (
+                  <a
+                    key={`${ytDisease.youtubeId}-${ch.seconds}`}
+                    href={`https://www.youtube.com/watch?v=${ytDisease.youtubeId}&t=${ch.seconds}s`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] sm:text-xs font-semibold text-slate-700 hover:border-teal-400 hover:text-teal-700 transition"
+                  >
+                    <span className="font-extrabold text-teal-700">{ch.time}</span>
+                    <span>{ch.label}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
           {finalRelatedPosts.map((post) => (

@@ -1,5 +1,6 @@
 ---
 title: "[센터장 브리핑] [우리 몸 사용 설명서] Chapter 3. 90세에도 근육이 174% 자랍니다! 80대 할머니의 핑크 아령이 증명한 100세 근육 저축법"
+seoTitle: "90세 고령자 근력운동 효과(174% 증가)와 근감소증 예방 기준"
 date: "2026-11-23"
 summary: "평균 90세 요양시설 어르신의 근력을 8주 만에 174% 끌어올린 JAMA 1990 연구와 80대 할머니의 작은 핑크 아령 일화를 통해, 나이와 상관없이 안전하게 근육을 저축하는 3대 원칙을 바른관절 헬프센터 조형준 센터장이 브리핑합니다."
 category: "브리핑"
@@ -123,12 +124,24 @@ thumbnail: "/images/thumbnails/chapter3/chapter3_01.jpg"
 
 <br/>
 
-### **참고 문헌 및 함께 읽으면 좋은 글**
+### **6. 영상으로 보는 90세 근력 향상 연구와 안전한 시작 원칙**
+
+80대 할머니의 500g 아령 일화부터 JAMA 1990 연구, 탈진 없이 근육을 지키는 최신 ACSM 강도 기준까지는 아래 공식 유튜브 해설 영상으로 확인하실 수 있습니다.
+
+[90세가 넘어도 근육은 자랍니다: 탈진 없이 안전하게 근육 지키는 최신 의학 기준](https://www.youtube.com/watch?v=IHav_PIqx50)
+
+*   [00:40 90세에도 허벅지 근력이 174% 자란 JAMA 연구](https://www.youtube.com/watch?v=IHav_PIqx50&t=40s)
+*   [01:57 탈진까지 들 필요 없는 최신 ACSM 저항성 운동 지침](https://www.youtube.com/watch?v=IHav_PIqx50&t=117s)
+*   [04:49 집에서 안전하게 시작하는 3원칙과 중단 위험 신호](https://www.youtube.com/watch?v=IHav_PIqx50&t=289s)
+
+<br/>
+
+### **참고 문헌 및 함께 활용하면 좋은 가이드**
 
 *   Fiatarone MA et al. *High-intensity strength training in nonagenarians. Effects on skeletal muscle.* JAMA. 1990;263(22):3029-3034. ([PubMed: 2342214](https://pubmed.ncbi.nlm.nih.gov/2342214/))
 *   Cruz-Jentoft AJ et al. *Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2).* Age and Ageing. 2019;48(1):16-31.
 *   Fragala MS et al. *Resistance Training for Older Adults: Position Statement From the National Strength and Conditioning Association.* J Strength Cond Res. 2019;33(8):2019-2052.
-*   [근감소증(Sarcopenia) 질환 정보 및 관리 가이드](/disease/sarcopenia/)
+*   **자가진단 및 실전 루틴**: [전신·근감소증 1분 자가진단](/diagnosis/systemic/) | [근감소증 질환 사전](/disease/sarcopenia/) | [기본 헬스 머신 통증 신호등 안전 루틴 (7동작)](/tools/rehab-routine/machine/)
 *   [물 찬 무릎인데 운동하라고요? 관절발생 근육억제(AMI)와 0도 펴기의 비밀](/blog/2026-11-19-briefing-knee-ami-effusion/)
 *   [골다공증 약과 발치·임플란트 타이밍, 프롤리아 주사는 끊으면 안 됩니다](/blog/2026-11-19-chapter3-osteoporosis-dental-timing/)
 *   [축구는 운동이지만 '재활'은 아닙니다: 안 아프다고 복귀했다가 재수술하는 이유](/blog/2026-11-21-knee-exercise-vs-sports-rehab/)

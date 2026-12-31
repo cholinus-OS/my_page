@@ -3,7 +3,8 @@ export const SITE_NAME = "바른관절 헬프센터";
 export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@cholinus-EIM";
 export const NAVER_BLOG_URL = "https://blog.naver.com/cholinus";
 export const GOODSSEN_DOCTOR_URL = "https://www.goodssen.kr/#doctors";
-export const LATEST_MEDICAL_REVIEW_DATE = "2026-12-31";
+export const KYOBO_EBOOK_URL = "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758";
+export const LATEST_MEDICAL_REVIEW_DATE = "2027-01-01";
 
 const TITLE_SUFFIX = " | 바른관절 헬프센터";
 
@@ -26,14 +27,39 @@ export function extractTitleBadges(rawTitle: string): string[] {
   return badges;
 }
 
-export function formatSeoTitle(rawTitle: string): string {
+export function formatSeoTitle(rawTitle: string, customSeoTitle?: string): string {
+  if (customSeoTitle && customSeoTitle.trim()) {
+    const cleanCustom = customSeoTitle.replace(/\s+/g, " ").trim();
+    if (cleanCustom.includes(SITE_NAME)) {
+      return cleanCustom;
+    }
+    return `${cleanCustom}${TITLE_SUFFIX}`;
+  }
+
   // 검색엔진 <title>에서는 앞쪽 고정 말머리를 덜어내고 핵심 질환·증상 키워드를 맨 앞에 배치
   const clean = formatDisplayTitle(rawTitle);
 
-  const maxBase = 60 - TITLE_SUFFIX.length; // 48 chars
+  const maxBase = 55 - TITLE_SUFFIX.length; // 43 chars (전체 55자 이내 목표)
   let base = clean;
   if (base.length > maxBase) {
-    base = base.slice(0, maxBase - 1).trimEnd() + "…";
+    // 콜론(:)이나 물음표(?) 앞뒤의 완결된 구절이 적정 길이면 말줄임 없이 깔끔하게 사용
+    const splitMatch = clean.split(/\s*[:?]\s*/);
+    if (splitMatch.length >= 2) {
+      const firstPart = splitMatch[0].trim();
+      const secondPart = splitMatch[1].trim();
+      if (firstPart.length >= 16 && firstPart.length <= maxBase) {
+        base = clean.includes("?") && clean.indexOf("?") < clean.indexOf(":")
+          ? `${firstPart}?`
+          : firstPart;
+      } else if (secondPart.length >= 16 && secondPart.length <= maxBase) {
+        base = secondPart;
+      }
+    }
+    if (base.length > maxBase) {
+      const sliced = base.slice(0, maxBase - 1);
+      const lastSpace = sliced.lastIndexOf(" ");
+      base = (lastSpace >= 22 ? sliced.slice(0, lastSpace) : sliced).trimEnd() + "…";
+    }
   }
   let full = `${base}${TITLE_SUFFIX}`;
   if (full.length < 30) {

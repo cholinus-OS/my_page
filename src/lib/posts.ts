@@ -7,6 +7,7 @@ const postsDirectory = path.join(process.cwd(), "src/content/posts");
 export interface PostData {
   slug: string;
   title: string;
+  seoTitle?: string;
   date: string;
   summary: string;
   category: string;
@@ -48,6 +49,7 @@ export function getSortedPostsData(): PostData[] {
       return {
         slug,
         title: data.title || "제목 없음",
+        seoTitle: typeof data.seoTitle === "string" ? data.seoTitle : undefined,
         date: formatDate(data.date),
         summary: data.summary || "",
         category: data.category || "일반",
@@ -82,6 +84,7 @@ export function getPostData(slug: string): PostData | null {
   return {
     slug,
     title: data.title || "제목 없음",
+    seoTitle: typeof data.seoTitle === "string" ? data.seoTitle : undefined,
     date: formatDate(data.date),
     summary: data.summary || "",
     category: data.category || "일반",

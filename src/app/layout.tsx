@@ -90,7 +90,8 @@ export default function RootLayout({
       "description": "정형외과 전문의 조형준 원장이 검수하는 관절 척추 재활 가이드",
       "sameAs": [
         "https://www.youtube.com/@cholinus-EIM",
-        "https://blog.naver.com/cholinus"
+        "https://blog.naver.com/cholinus",
+        "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758"
       ]
     }
   ];
@@ -150,13 +151,38 @@ export default function RootLayout({
               본 사이트에서 제공하는 정보는 교육적 및 일반 정보 제공용입니다. 전문 의료인의 진단, 진료 및 치료를 대신할 수 없습니다.<br />
               통증이나 이상 증상이 있을 경우, 반드시 가까운 정형외과나 신경외과 등 전문 의료기관을 방문하시기 바랍니다.
             </p>
-            <nav aria-label="사이트 정책 및 안내 링크" className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
+            <nav aria-label="핵심 재활 도구 바로가기" className="mt-4 flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2 text-xs font-bold text-teal-700">
+              <Link href="/diagnosis/" className="hover:text-teal-900 transition hover:underline">
+                부위별 1분 자가진단
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link href="/tools/rehab-routine/" className="hover:text-teal-900 transition hover:underline">
+                통증 신호등 셀프 재활 루틴
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link href="/tools/rehab-timeline/" className="hover:text-teal-900 transition hover:underline">
+                수술 후 재활 주차 계산기
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link href="/tools/mri-decoder/" className="hover:text-teal-900 transition hover:underline">
+                MRI 판독지 해석기
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">·</span>
+              <Link href="/disease/" className="hover:text-teal-900 transition hover:underline">
+                관절·척추 질환 사전
+              </Link>
+            </nav>
+            <nav aria-label="사이트 정책 및 안내 링크" className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-slate-500">
               <Link href="/knee-story/" className="hover:text-teal-600 transition hover:underline">
                 무릎 이야기
               </Link>
               <span className="text-slate-300" aria-hidden="true">|</span>
               <Link href="/shoulder-story/" className="hover:text-teal-600 transition hover:underline">
                 어깨 이야기
+              </Link>
+              <span className="text-slate-300" aria-hidden="true">|</span>
+              <Link href="/books/" className="hover:text-teal-600 transition hover:underline">
+                센터장 저서
               </Link>
               <span className="text-slate-300" aria-hidden="true">|</span>
               <Link href="/about/" className="hover:text-teal-600 transition hover:underline">
@@ -179,8 +205,8 @@ export default function RootLayout({
                 문의하기
               </Link>
             </nav>
-            <p className="mt-4 text-xs text-slate-300">
-              &copy; {new Date().getFullYear()} 바른관절 헬프센터. All rights reserved.
+            <p className="mt-4 text-xs text-slate-400">
+              {`© 2026–${Math.max(2027, new Date().getFullYear())} 바른관절 헬프센터. All rights reserved.`}
             </p>
           </div>
         </footer>

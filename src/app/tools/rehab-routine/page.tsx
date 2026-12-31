@@ -20,9 +20,9 @@ import {
 
 export const metadata: Metadata = {
   title:
-    "관절별 통증 신호등 셀프 재활 루틴 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+    "통증 신호등 셀프 재활 루틴 · 부위별 홈 재활 85동작 | 바른관절 헬프센터",
   description:
-    "저서 정형외과 의사의 진짜 재활 처방전에 수록된 관절별 재활 운동을 일러스트, 버티기 타이머, 초록·노랑·빨강 통증 신호등 자가진단과 함께 무료로 따라 해 보세요.",
+    "정형외과 전문의 저서 기반 부위별 홈 재활 루틴 9개 영역 85동작을 일러스트, 버티기 타이머, 초록·노랑·빨강 통증 신호등 체크와 함께 무료로 따라 해 보세요.",
   alternates: {
     canonical: `${SITE_URL}/tools/rehab-routine/`,
   },
@@ -221,52 +221,134 @@ export default function RehabRoutineHubPage() {
         </div>
       </section>
 
-      {/* 공통 이용 가이드 및 자주 묻는 질문 */}
-      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-5">
+      {/* 9개 부위별 동작 요약표 및 자주 묻는 질문 (검색 유입 및 한눈에 비교) */}
+      <section className="mt-10 rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-6">
         <div>
           <h2 className="text-xl font-black text-slate-900">
-            통증 신호등 셀프 재활 루틴 이용 방법 및 자주 묻는 질문
+            전신 9개 부위별 홈 재활 루틴 한눈에 비교
           </h2>
           <p className="mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-            모든 동작은 통증이 없는 관절 가동성 회복에서 시작해 정렬 인지, 근력 안정화 순서로 설계되었습니다. 하루에 전체 루틴을 다 끝내려 하기보다 핵심 3동작(5분)부터 시작해 몸의 반응을 확인하며 늘려 가세요.
+            모든 부위별 홈 재활 루틴은 1단계 가동성·이완에서 시작해 2단계 정렬 인지, 3단계 근력 안정화 순서로 이어집니다. 하루에 전 동작을 다 채우려 하기보다 각 부위의 핵심 3동작(약 5분)부터 초록불 범위에서 시작해 보세요.
           </p>
         </div>
-        <div className="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm text-slate-600">
-          <div className="rounded-xl bg-slate-50 p-4">
-            <p className="font-bold text-slate-900">
-              Q. 운동 중 노란불이 계속 뜨면 어떻게 하나요?
-            </p>
-            <p className="mt-1 leading-relaxed">
-              노란불은 현재 각도나 밴드, 무게 강도가 내 관절에 조금 벅차다는 신호입니다. 안내된 대로 범위를 줄이거나 강도를 낮춘 뒤 다시 시도하고, 그래도 묵직함이 남으면 그 동작은 하루 쉬어 가는 편이 낫습니다.
-            </p>
-          </div>
-          <div className="rounded-xl bg-slate-50 p-4">
-            <p className="font-bold text-slate-900">
-              Q. 하루에 몇 번, 얼마나 꾸준히 해야 효과가 나나요?
-            </p>
-            <p className="mt-1 leading-relaxed">
-              한 번에 몰아서 무리하기보다 초록불 범위 안에서 하루 1-2회, 10-15분 안팎으로 매일 반복하는 편이 신경 조절과 근력 회복에 유리합니다. 통증 원인이 궁금하다면{" "}
-              <Link href="/diagnosis/" className="font-bold text-teal-700 hover:underline">
-                부위별 1분 자가진단
-              </Link>
-              도 함께 확인해 보세요.
-            </p>
-          </div>
-          <div className="rounded-xl bg-slate-50 p-4">
-            <p className="font-bold text-slate-900">
-              Q. 내가 체크한 통증 신호등 기록은 외부 서버에 저장되나요?
-            </p>
-            <p className="mt-1 leading-relaxed">
-              아니요. 세트 완료 여부와 통증 신호등 기록은 회원가입이나 서버 전송 없이 현재 사용 중인 기기의 브라우저 저장소(localStorage)에만 보관됩니다. 상단의 초기화 버튼으로 언제든 바로 지울 수 있습니다.
-            </p>
-          </div>
-          <div className="rounded-xl bg-slate-50 p-4">
-            <p className="font-bold text-slate-900">
-              Q. 책에 수록된 동작을 무료로 공개해도 저작권 문제가 없나요?
-            </p>
-            <p className="mt-1 leading-relaxed">
-              이 사이트와 『정형외과 의사의 진짜 재활 처방전』 모두 조형준 정형외과 전문의가 직접 집필하고 저작권을 보유하고 있습니다. 독자와 환자가 집에서 타이머를 보며 안전하게 따라 할 수 있도록 공식 웹 부록 형태로 직접 제공합니다.
-            </p>
+
+        <div
+          tabIndex={0}
+          role="region"
+          aria-labelledby="rehab-routine-summary-caption"
+          className="overflow-x-auto max-w-full rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
+        >
+          <table className="w-full min-w-[600px] text-left text-xs sm:text-sm border-separate border-spacing-0">
+            <caption id="rehab-routine-summary-caption" className="sr-only">
+              전신 9개 부위별 통증 신호등 홈 재활 루틴 동작 수, 소요 시간 및 핵심 목표 요약표
+            </caption>
+            <thead className="sticky top-0 z-10 bg-slate-50 text-slate-700">
+              <tr>
+                <th scope="col" className="p-3.5 font-bold border-b border-slate-200 whitespace-nowrap">
+                  관절·영역
+                </th>
+                <th scope="col" className="p-3.5 font-bold border-b border-slate-200 whitespace-nowrap">
+                  구성 · 시간
+                </th>
+                <th scope="col" className="p-3.5 font-bold border-b border-slate-200">
+                  핵심 재활 목표 및 순서
+                </th>
+                <th scope="col" className="p-3.5 font-bold border-b border-slate-200 whitespace-nowrap">
+                  사전 점검
+                </th>
+              </tr>
+            </thead>
+            <tbody className="text-slate-600">
+              {REHAB_ROUTINE_PARTS.map((part, idx) => (
+                <tr key={part.slug} className="hover:bg-slate-50/70 transition">
+                  <th
+                    scope="row"
+                    className="sticky left-0 z-[1] bg-white p-3.5 font-bold text-slate-900 border-b border-slate-100 whitespace-nowrap"
+                  >
+                    <Link
+                      href={`/tools/rehab-routine/${part.slug}/`}
+                      className="text-teal-700 hover:text-teal-900 hover:underline"
+                    >
+                      {idx + 1}. {part.shortName} 루틴
+                    </Link>
+                  </th>
+                  <td className="p-3.5 border-b border-slate-100 whitespace-nowrap font-semibold text-slate-700">
+                    {part.exercises.length}동작 · 약 {part.estimatedMinutes}분
+                  </td>
+                  <td className="p-3.5 border-b border-slate-100 leading-relaxed">
+                    {part.tagline}
+                  </td>
+                  <td className="p-3.5 border-b border-slate-100 whitespace-nowrap">
+                    <Link
+                      href={part.relatedDiagnosisHref}
+                      className="font-semibold text-slate-700 hover:text-teal-700 hover:underline"
+                    >
+                      1분 자가진단 →
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="space-y-3 border-t border-slate-100 pt-5">
+          <h3 className="text-base font-bold text-slate-900">
+            통증 신호등 셀프 재활 자주 묻는 질문
+          </h3>
+          <div className="grid gap-3 sm:grid-cols-2 text-xs sm:text-sm text-slate-600">
+            <div className="rounded-xl bg-slate-50 p-4">
+              <p className="font-bold text-slate-900">
+                Q. 운동 중 노란불이 계속 뜨면 어떻게 하나요?
+              </p>
+              <p className="mt-1 leading-relaxed">
+                노란불은 현재 각도나 밴드, 무게 강도가 내 관절에 조금 벅차다는 신호입니다. 안내된 대로 범위를 줄이거나 강도를 낮춘 뒤 다시 시도하고, 그래도 묵직함이 남으면 그 동작은 하루 쉬어 가는 편이 낫습니다.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <p className="font-bold text-slate-900">
+                Q. 하루에 몇 번, 얼마나 꾸준히 해야 효과가 나나요?
+              </p>
+              <p className="mt-1 leading-relaxed">
+                한 번에 몰아서 무리하기보다 초록불 범위 안에서 하루 1-2회, 10-15분 안팎으로 매일 반복하는 편이 신경 조절과 근력 회복에 유리합니다. 통증 원인이 궁금하다면{" "}
+                <Link href="/diagnosis/" className="font-bold text-teal-700 hover:underline">
+                  부위별 1분 자가진단
+                </Link>
+                도 함께 확인해 보세요.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4 sm:col-span-2">
+              <p className="font-bold text-slate-900">
+                Q. 수술 직후이거나 MRI에서 부분파열 진단을 받았는데 바로 따라 해도 되나요?
+              </p>
+              <p className="mt-1 leading-relaxed">
+                수술 직후 초기 보호기(보통 0-6주)에는 봉합 조직 보호를 위해 집도의 처방이 최우선입니다. 먼저{" "}
+                <Link href="/tools/rehab-timeline/" className="font-bold text-teal-700 hover:underline">
+                  무릎·어깨 수술 후 재활 주차 계산기
+                </Link>
+                로 현재 주차의 허용 범위를 확인하세요. 비수술 관리 중인 부분파열이나 퇴행성 통증이라면{" "}
+                <Link href="/tools/mri-decoder/" className="font-bold text-teal-700 hover:underline">
+                  MRI 판독지 쉬운 해석기
+                </Link>
+                로 내 소견을 점검한 뒤 통증이 없는 1단계 이완·등척성 동작부터 초록불 범위 안에서 시작하시기 바랍니다.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <p className="font-bold text-slate-900">
+                Q. 내가 체크한 통증 신호등 기록은 외부 서버에 저장되나요?
+              </p>
+              <p className="mt-1 leading-relaxed">
+                아니요. 세트 완료 여부와 통증 신호등 기록은 회원가입이나 서버 전송 없이 현재 사용 중인 기기의 브라우저 저장소(localStorage)에만 보관됩니다. 상단의 초기화 버튼으로 언제든 바로 지울 수 있습니다.
+              </p>
+            </div>
+            <div className="rounded-xl bg-slate-50 p-4">
+              <p className="font-bold text-slate-900">
+                Q. 책에 수록된 동작을 무료로 공개해도 저작권 문제가 없나요?
+              </p>
+              <p className="mt-1 leading-relaxed">
+                이 사이트와 『정형외과 의사의 진짜 재활 처방전』 모두 조형준 정형외과 전문의가 직접 집필하고 저작권을 보유하고 있습니다. 독자와 환자가 집에서 타이머를 보며 안전하게 따라 할 수 있도록 공식 웹 부록 형태로 직접 제공합니다.
+              </p>
+            </div>
           </div>
         </div>
       </section>
