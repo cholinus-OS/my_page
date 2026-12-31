@@ -223,9 +223,13 @@ export default function KneeStoryPage() {
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-            <h3 className="font-bold text-slate-900">무릎 수술 후 단계별 재활 관리</h3>
+            <h3 className="font-bold text-slate-900">무릎 MRI 판독 및 수술 후 단계별 재활</h3>
             <p className="mt-1 leading-relaxed">
-              전방·후방 십자인대 재건술, 반월상연골판 봉합술·절제술, 무릎 인공관절 수술은 시기별 체중 부하와 보조기 고정 기준이 서로 다릅니다. 수술 날짜에 맞춘 단계별 허용·금지 동작은{" "}
+              전방·후방 십자인대 재건술, 반월상연골판 봉합술·절제술, 무릎 인공관절 수술은 시기별 체중 부하와 보조기 고정 기준이 서로 다릅니다. 영문 결과지 풀이는{" "}
+              <Link href="/tools/mri-decoder/" className="font-bold text-teal-700 hover:underline">
+                MRI 판독지 쉬운 해석기
+              </Link>
+              에서, 수술 날짜별 허용·금지 동작은{" "}
               <Link href="/tools/rehab-timeline/" className="font-bold text-teal-700 hover:underline">
                 무릎·어깨 수술 후 재활 주차 계산기
               </Link>

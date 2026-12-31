@@ -41,14 +41,16 @@ export default function Chatbot() {
       const query = trimmed.toLowerCase();
       let answer = "안내 도우미에서 바로 찾지 못한 내용입니다. 상단 '자가진단' 또는 '질환 사전' 메뉴를 확인하시거나, cholinus@naver.com으로 문의해 주세요.";
 
-      if (query.includes("블로그") || query.includes("소개") || query.includes("누구")) {
+      if (query.includes("mri") || query.includes("판독") || query.includes("결과지") || query.includes("해석") || query.includes("영문")) {
+        answer = "상단 'MRI 해석기' 메뉴(/tools/mri-decoder/)에 병원에서 받은 무릎·어깨·척추 MRI 판독지 문장을 붙여넣으시면 정상 문맥(No tear, Intact)과 52개 핵심 용어의 쉬운 뜻, 비수술·수술 판단 기준, 진료실 추천 질문을 무료로 확인하실 수 있습니다.";
+      } else if (query.includes("블로그") || query.includes("소개") || query.includes("누구")) {
         answer = "바른관절 헬프센터는 조형준 정형외과 전문의가 최신 임상 근거를 바탕으로 척추·관절 질환 정보와 재활 운동 가이드를 정리하는 교육 플랫폼입니다.";
       } else if (query.includes("업데이트") || query.includes("주기") || query.includes("언제")) {
         answer = "매주 우리 몸 사용 설명서, 센터장 브리핑, 주간 뉴스레터가 정기 발행됩니다.";
       } else if (query.includes("루틴") || query.includes("신호등") || query.includes("셀프") || query.includes("따라") || query.includes("운동")) {
         answer = "상단 '셀프 재활' 메뉴(/tools/rehab-routine/)에서 목·흉추·어깨·허리·고관절·무릎·발목·손목·기본 헬스 머신까지 85개 재활 동작을 일러스트, 버티기 타이머, 통증 신호등 자가 체크와 함께 무료로 따라 하실 수 있습니다.";
       } else if (query.includes("정보") || query.includes("제공") || query.includes("무슨")) {
-        answer = "30가지 주요 관절·척추 질환 사전, 부위별 1분 자가진단, 관절별 통증 신호등 셀프 재활 루틴, 수술 후 재활 주차 계산기, 전문의 재활 브리핑을 제공합니다.";
+        answer = "30가지 주요 관절·척추 질환 사전, 부위별 1분 자가진단, 무릎·어깨·척추 MRI 판독지 쉬운 해석기, 관절별 통증 신호등 셀프 재활 루틴, 수술 후 재활 주차 계산기, 진료실 1장 요약표, 전문의 재활 브리핑을 제공합니다.";
       } else if (query.includes("문의") || query.includes("이메일") || query.includes("연락") || query.includes("상담")) {
         answer = "사이트 관련 문의는 공식 이메일 cholinus@naver.com으로 보내주시면 확인 후 답변드립니다. (개별 의료 진단은 가까운 정형외과 내원이 필요합니다.)";
       }

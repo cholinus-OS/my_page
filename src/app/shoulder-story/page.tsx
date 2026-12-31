@@ -222,9 +222,13 @@ export default function ShoulderStoryPage() {
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
-            <h3 className="font-bold text-slate-900">어깨 수술 후 주차별 수동·능동 전환</h3>
+            <h3 className="font-bold text-slate-900">어깨 MRI 판독 및 수술 후 수동·능동 전환</h3>
             <p className="mt-1 leading-relaxed">
-              회전근개 봉합술과 관절와순(방카르트) 봉합술은 초기 6주간 힘줄 보호를 위해 수동 운동만 허용하는 반면, 오십견 관절막 유리술은 수술 직후부터 적극적인 스트레칭이 필수입니다. 수술별 회복 일정은{" "}
+              회전근개 봉합술과 관절와순(방카르트) 봉합술은 초기 6주간 힘줄 보호를 위해 수동 운동만 허용하는 반면, 오십견 관절막 유리술은 수술 직후부터 적극적인 스트레칭이 필수입니다. 영문 판독문 풀이는{" "}
+              <Link href="/tools/mri-decoder/" className="font-bold text-orange-600 hover:underline">
+                MRI 판독지 쉬운 해석기
+              </Link>
+              에서, 수술별 회복 일정은{" "}
               <Link href="/tools/rehab-timeline/" className="font-bold text-orange-600 hover:underline">
                 무릎·어깨 수술 후 재활 주차 계산기
               </Link>

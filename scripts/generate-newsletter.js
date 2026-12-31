@@ -717,28 +717,33 @@ async function generateNewsletter() {
 
               ${manualCardsHtml}
 
-              <!-- 하단 실전 도구 3종 안내 (1+2 배치) -->
+              <!-- 하단 실전 도구 4종 안내 (2x2 대칭 인라인 테이블, 모바일 1열 자동 전환) -->
               <table border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; margin-top: 16px;">
                 <tr>
                   <td style="padding: 20px 20px; text-align: center;">
                     <p style="margin: 0 0 6px 0; font-size: 14px; color: #0f172a; font-weight: 800; line-height: 1.4;">
-                      진료 전후 바로 쓰는 무료 실전 도구 3종
+                      진료 전후 바로 쓰는 무료 실전 도구 4종
                     </p>
                     <p style="margin: 0 0 14px 0; font-size: 13px; color: #64748b; line-height: 1.55; word-break: keep-all;">
-                      집에서 혼자 따라 하는 재활 운동, 수술 후 주차 확인, 외래 진료 질문 정리에 활용해 보세요.
+                      무릎&middot;어깨&middot;척추 MRI 판독문 풀이부터 집에서 따라 하는 재활 루틴, 수술 후 주차 확인, 외래 질문 정리까지 무료로 활용해 보세요.
                     </p>
-                    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 460px; margin: 0 auto;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 480px; margin: 0 auto;">
                       <tr>
-                        <td colspan="2" class="tool-cell" style="padding: 0 4px 8px 4px;">
-                          <a href="${BASE_URL}/tools/rehab-routine/" target="_blank" class="tool-btn" style="display: block; padding: 11px 16px; font-size: 13px; font-weight: 700; color: #ffffff !important; background-color: #059669; border-radius: 8px; text-decoration: none; text-align: center;">
-                            NEW &middot; 통증 신호등 셀프 재활 루틴 &rarr;
+                        <td class="tool-cell" width="50%" style="padding: 0 4px 8px 4px;">
+                          <a href="${BASE_URL}/tools/mri-decoder/" target="_blank" class="tool-btn" style="display: block; padding: 10px 10px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #0284c7; border-radius: 8px; text-decoration: none; text-align: center;">
+                            NEW &middot; MRI 판독지 쉬운 해석기 &rarr;
+                          </a>
+                        </td>
+                        <td class="tool-cell" width="50%" style="padding: 0 4px 8px 4px;">
+                          <a href="${BASE_URL}/tools/rehab-routine/" target="_blank" class="tool-btn" style="display: block; padding: 10px 10px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #059669; border-radius: 8px; text-decoration: none; text-align: center;">
+                            통증 신호등 셀프 재활 루틴 &rarr;
                           </a>
                         </td>
                       </tr>
                       <tr>
                         <td class="tool-cell" width="50%" style="padding: 0 4px 0 4px;">
                           <a href="${BASE_URL}/tools/rehab-timeline/" target="_blank" class="tool-btn" style="display: block; padding: 9px 10px; font-size: 12.5px; font-weight: 700; color: #ffffff !important; background-color: #334155; border-radius: 8px; text-decoration: none; text-align: center;">
-                            재활 주차 계산기 &rarr;
+                            수술 후 재활 주차 계산기 &rarr;
                           </a>
                         </td>
                         <td class="tool-cell" width="50%" style="padding: 0 4px 0 4px;">
@@ -762,6 +767,8 @@ async function generateNewsletter() {
             <td align="center" style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 24px 20px; text-align: center;">
               <p style="margin: 0 0 10px 0; font-size: 12.5px; color: #475569;">
                 <a href="${BASE_URL}/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">홈페이지</a>
+                &nbsp;&middot;&nbsp;
+                <a href="${BASE_URL}/tools/mri-decoder/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">MRI 해석기</a>
                 &nbsp;&middot;&nbsp;
                 <a href="${BASE_URL}/manual/" target="_blank" style="color: #0f766e; text-decoration: none; font-weight: 600;">사용 설명서</a>
                 &nbsp;&middot;&nbsp;

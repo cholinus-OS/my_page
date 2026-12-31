@@ -1,7 +1,12 @@
 import Link from "next/link";
-import { ChevronLeft, Info, Stethoscope, HeartPulse, Mail, UserCheck, Award } from "lucide-react";
+import { ChevronLeft, Info, Stethoscope, HeartPulse, Mail, UserCheck, Award, ExternalLink, PlayCircle, BookOpen } from "lucide-react";
 import type { Metadata } from "next";
-import { DOCTOR_PERSON_SCHEMA, LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
+import {
+  DOCTOR_PERSON_SCHEMA,
+  LATEST_MEDICAL_REVIEW_DATE,
+  NAVER_BLOG_URL,
+  YOUTUBE_CHANNEL_URL,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "바른관절 헬프센터 소개 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
@@ -138,7 +143,35 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <p className="mt-6 text-sm text-slate-500 leading-relaxed text-justify border-t border-slate-100 pt-4">
+            <div className="mt-5 rounded-2xl border border-teal-100 bg-white/90 p-4 text-left">
+              <p className="text-xs font-bold text-slate-800 mb-2.5">
+                센터장(감수자)이 직접 운영하는 공식 의학 채널
+              </p>
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={NAVER_BLOG_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/70 px-3.5 py-2 text-xs font-bold text-emerald-900 hover:bg-emerald-100 transition"
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                  <span>공식 네이버 블로그 (조형준 원장 의학 칼럼)</span>
+                  <ExternalLink className="h-3 w-3 text-emerald-600 shrink-0" aria-hidden="true" />
+                </a>
+                <a
+                  href={YOUTUBE_CHANNEL_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50/70 px-3.5 py-2 text-xs font-bold text-rose-900 hover:bg-rose-100 transition"
+                >
+                  <PlayCircle className="h-3.5 w-3.5 text-rose-600 shrink-0" aria-hidden="true" />
+                  <span>공식 유튜브 바른관절 헬프센터 채널</span>
+                  <ExternalLink className="h-3 w-3 text-rose-500 shrink-0" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <p className="mt-5 text-sm text-slate-500 leading-relaxed text-justify border-t border-slate-100 pt-4">
               &ldquo;관절 환자들이 극심한 손상을 겪고 수술대에 오르기 전, 일상 속에서 자신에게 맞는 올바른 재활 스트레칭과 근력 강화 동작을 인지하고 꾸준히 실천하는 것만으로도 대부분의 척추 및 관절 만성 통증을 예방할 수 있습니다. 바른관절 헬프센터의 모든 콘텐츠는 전문 학술 문헌과 대학병원 임상 재활 프로토콜에 근거하여 환자 친화적인 언어로 정제되어 작성됩니다.&rdquo;
             </p>
           </div>
@@ -212,6 +245,7 @@ export default function AboutPage() {
           <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600">
             <li><Link href="/disease/" className="font-semibold text-teal-700 hover:underline">관절별 통증 사전 (30대 주요 근골격계 질환)</Link>: 척추·상지·하지·전신 30개 질환의 해부학 일러스트, 원인, 비수술 재활법 제공</li>
             <li><Link href="/diagnosis/" className="font-semibold text-teal-700 hover:underline">부위별 1분 스마트 자가진단</Link>: 9개 신체 부위별 증상 체크리스트 및 응급 경고 기준 안내</li>
+            <li><Link href="/tools/mri-decoder/" className="font-semibold text-teal-700 hover:underline">무릎·어깨·척추 MRI 판독지 쉬운 해석기</Link>: 영문 MRI 판독문의 정상 문맥과 주요 소견 52개 용어를 전문의 해설 및 진료실 질문으로 풀이</li>
             <li><Link href="/tools/rehab-routine/" className="font-semibold text-teal-700 hover:underline">관절별 통증 신호등 셀프 재활 루틴</Link>: 저서 7장 전신 9개 영역 85개 재활 동작을 일러스트, 버티기 타이머, 초록·노랑·빨강 신호등 체크로 직접 따라 하는 공식 웹 부록</li>
             <li><Link href="/tools/rehab-timeline/" className="font-semibold text-teal-700 hover:underline">무릎·어깨 수술 후 재활 주차 계산기</Link>: 수술 9종의 경과 주차별 허용·금지 동작 자동 계산</li>
             <li><Link href="/tools/clinic-prep/" className="font-semibold text-teal-700 hover:underline">진료실 준비 1장 요약표</Link>: 외래 방문 전 통증·복용약·필수 질문 3가지를 1장으로 정리</li>
@@ -234,6 +268,8 @@ export default function AboutPage() {
               <li><strong>대표 운영자</strong>: 조형준</li>
               <li><strong>공식 이메일</strong>: <a href="mailto:cholinus@naver.com" className="text-teal-600 font-semibold hover:underline">cholinus@naver.com</a></li>
               <li><strong>대표 도메인</strong>: <Link href="/" className="text-teal-600 font-semibold hover:underline">cholinus-exerciseismedicine.com</Link></li>
+              <li><strong>공식 네이버 블로그</strong>: <a href={NAVER_BLOG_URL} target="_blank" rel="noopener noreferrer" className="text-teal-600 font-semibold hover:underline">blog.naver.com/cholinus</a></li>
+              <li><strong>공식 유튜브 채널</strong>: <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="text-teal-600 font-semibold hover:underline">바른관절 헬프센터 (@cholinus-EIM)</a></li>
             </ul>
           </div>
         </div>

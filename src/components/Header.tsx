@@ -24,29 +24,35 @@ export default function Header() {
           <span className="inline">바른관절 <span className="text-teal-600 font-semibold">헬프센터</span></span>
         </Link>
         
-        <div className="hidden xl:block text-base font-black tracking-widest bg-gradient-to-r from-rose-500 via-purple-600 to-teal-500 bg-clip-text text-transparent select-none whitespace-nowrap">
+        <div className="hidden 2xl:block text-base font-black tracking-widest bg-gradient-to-r from-rose-500 via-purple-600 to-teal-500 bg-clip-text text-transparent select-none whitespace-nowrap">
           Exercise Is Medicine
         </div>
         
         {/* 데스크톱 네비게이션 (공간 안배를 고려한 컴팩트 버튼형 메뉴) */}
-        <nav className="hidden md:flex items-center gap-1.5 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-1.5">
           <Link
             href="/diagnosis/"
-            className="rounded-full bg-teal-50 border border-teal-200 px-3 py-1.5 text-xs lg:text-sm font-bold text-teal-700 transition hover:bg-teal-600 hover:text-white hover:border-teal-600 whitespace-nowrap"
+            className="rounded-full bg-teal-50 border border-teal-200 px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-bold text-teal-700 transition hover:bg-teal-600 hover:text-white hover:border-teal-600 whitespace-nowrap"
           >
             자가진단
           </Link>
           <Link
             href="/tools/rehab-routine/"
-            className="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-1.5 text-xs lg:text-sm font-bold text-emerald-800 transition hover:bg-emerald-600 hover:text-white hover:border-emerald-600 whitespace-nowrap"
+            className="rounded-full bg-emerald-50 border border-emerald-200 px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-bold text-emerald-800 transition hover:bg-emerald-600 hover:text-white hover:border-emerald-600 whitespace-nowrap"
           >
             셀프 재활
           </Link>
           <Link
             href="/tools/rehab-timeline/"
-            className="rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1.5 text-xs lg:text-sm font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white hover:border-indigo-600 whitespace-nowrap"
+            className="rounded-full bg-indigo-50 border border-indigo-200 px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white hover:border-indigo-600 whitespace-nowrap"
           >
             재활 계산기
+          </Link>
+          <Link
+            href="/tools/mri-decoder/"
+            className="rounded-full bg-sky-50 border border-sky-200 px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm font-bold text-sky-800 transition hover:bg-sky-600 hover:text-white hover:border-sky-600 whitespace-nowrap"
+          >
+            MRI 해석기
           </Link>
           <Link
             href="/manual/"
@@ -108,6 +114,13 @@ export default function Header() {
               className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100 transition"
             >
               무릎·어깨 재활 주차 계산기
+            </Link>
+            <Link 
+              href="/tools/mri-decoder/" 
+              onClick={closeMenu}
+              className="flex items-center h-12 px-4 rounded-xl text-base font-bold text-sky-800 bg-sky-50 border border-sky-200 hover:bg-sky-100 transition"
+            >
+              무릎·어깨·척추 MRI 판독지 해석기
             </Link>
             <Link 
               href="/tools/clinic-prep/" 

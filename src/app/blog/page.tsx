@@ -88,11 +88,15 @@ export default function BlogListPage() {
           <div className="rounded-2xl bg-slate-50 border border-slate-100 p-4">
             <h3 className="font-bold text-slate-900">3. 실전 도구 연계</h3>
             <p className="mt-1 leading-relaxed">
-              수술 날짜별 회복 단계는{" "}
+              영문 MRI 결과지 풀이는{" "}
+              <Link href="/tools/mri-decoder/" className="font-bold text-teal-700 hover:underline">
+                MRI 판독지 쉬운 해석기
+              </Link>
+              에서, 수술 날짜별 회복 단계는{" "}
               <Link href="/tools/rehab-timeline/" className="font-bold text-teal-700 hover:underline">
                 재활 주차 계산기
               </Link>
-              에서, 외래 방문 전 질문 정리는{" "}
+              에서, 외래 질문 정리는{" "}
               <Link href="/tools/clinic-prep/" className="font-bold text-teal-700 hover:underline">
                 진료실 준비 1장 요약표
               </Link>

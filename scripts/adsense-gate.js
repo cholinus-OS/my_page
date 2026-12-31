@@ -87,6 +87,7 @@ function getValidRoutesSet() {
     "/tools/clinic-prep/",
     "/tools/rehab-timeline/",
     "/tools/rehab-routine/",
+    "/tools/mri-decoder/",
   ]);
 
   for (const part of ["neck", "thoracic", "shoulder", "waist", "hip", "knee", "ankle", "wrist", "machine"]) {
@@ -369,6 +370,42 @@ function checkRehabRoutines() {
   console.log("✓ 셀프 재활 루틴(rehab-routines.ts) 금지어·이미지 검사 완료");
 }
 
+function checkMriTerms() {
+  const mriFile = path.join(ROOT_DIR, "src/data/mri-terms.ts");
+  if (!fs.existsSync(mriFile)) return;
+  const raw = fs.readFileSync(mriFile, "utf8");
+  const validRoutes = getValidRoutesSet();
+
+  for (const pat of FORBIDDEN_PHRASES) {
+    if (pat.regex.test(raw)) {
+      addError(
+        "src/data/mri-terms.ts",
+        `MRI 용어 사전 원문에 YMYL/AI 금지 표현(${pat.label}) 포함`,
+        "과장·단정 표현을 담백한 전문의 표현으로 수정하세요."
+      );
+    }
+  }
+  if (/~(?=\d|\s|[가-힣])/.test(raw)) {
+    addError(
+      "src/data/mri-terms.ts",
+      "MRI 용어 사전 원문에 물결표(~) 범위 표기가 남아 있습니다.",
+      "하이픈(-) 또는 '부터' 표기로 수정하세요."
+    );
+  }
+  const hrefMatches = raw.matchAll(/href:\s*"(\/[^"]+)"/g);
+  for (const m of hrefMatches) {
+    const href = m[1].endsWith("/") ? m[1] : `${m[1]}/`;
+    if (!validRoutes.has(href)) {
+      addError(
+        "src/data/mri-terms.ts",
+        `MRI 용어 사전에 존재하지 않는 내부 링크: ${m[1]}`,
+        "실제 존재하는 질환/게시글/도구 경로로 수정하세요."
+      );
+    }
+  }
+  console.log("✓ MRI 판독 용어 사전(mri-terms.ts) 금지어·내부링크 검사 완료");
+}
+
 function checkRequiredStaticAssets() {
   const required = ["ads.txt", "_redirects", "logo.png"];
   for (const rel of required) {
@@ -486,6 +523,7 @@ function main() {
   checkPosts();
   checkPostDuplication();
   checkRehabRoutines();
+  checkMriTerms();
   checkRequiredStaticAssets();
   if (WITH_OUT) {
     checkOutBuild();

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   ClipboardList,
@@ -87,7 +87,42 @@ export default function ClinicPrepBuilder() {
   const [generated, setGenerated] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const [prefilledFromMri, setPrefilledFromMri] = useState<boolean>(false);
   const summaryRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = window.sessionStorage.getItem("mri_decoder_clinic_prep_v1");
+      if (!raw) return;
+      window.sessionStorage.removeItem("mri_decoder_clinic_prep_v1");
+      const parsed = JSON.parse(raw) as {
+        bodyPart?: string;
+        side?: string;
+        summaryMemo?: string;
+      };
+      window.setTimeout(() => {
+        if (parsed.bodyPart && (BODY_PARTS as readonly string[]).includes(parsed.bodyPart)) {
+          setBodyPart(parsed.bodyPart);
+        }
+        if (parsed.side && (SIDES as readonly string[]).includes(parsed.side)) {
+          setSide(parsed.side);
+        }
+        setHistories((prev) =>
+          prev.includes("MRI 또는 초음파 검사 완료")
+            ? prev
+            : [...prev, "MRI 또는 초음파 검사 완료"]
+        );
+        if (parsed.summaryMemo) {
+          setMemo(parsed.summaryMemo);
+        }
+        setPrefilledFromMri(true);
+        setStatusMessage("MRI 판독지 해석기에서 부위와 판독 요약이 자동으로 입력되었습니다.");
+      }, 0);
+    } catch {
+      // ignore invalid storage payload
+    }
+  }, []);
 
   const toggleItem = (
     item: string,
@@ -144,6 +179,7 @@ export default function ClinicPrepBuilder() {
     setMeds([]);
     setMemo("");
     setGenerated(false);
+    setPrefilledFromMri(false);
     setStatusMessage("입력 내용이 초기화되었습니다.");
   };
 
@@ -237,6 +273,15 @@ export default function ClinicPrepBuilder() {
         <p className="text-xs sm:text-sm text-slate-500 mb-6">
           입력한 내용은 외부 서버로 전송·저장되지 않으며, 지금 보고 계신 기기 화면에서만 1장 요약표로 정리됩니다.
         </p>
+
+        {prefilledFromMri && (
+          <div className="mb-6 rounded-2xl border border-teal-300 bg-teal-50/70 p-4 text-xs sm:text-sm text-teal-950 flex items-start gap-2.5">
+            <CheckCircle2 className="h-4 w-4 text-teal-700 shrink-0 mt-0.5" aria-hidden="true" />
+            <p className="leading-relaxed">
+              <span className="font-bold">MRI 판독지 해석 내용 자동 연결됨:</span> 불편한 부위, 방향, &lsquo;MRI 검사 완료&rsquo; 이력과 하단 8번 전달 메모에 판독 요약 및 질문이 미리 채워졌습니다. 증상 기간과 통증 강도만 확인하고 요약표를 만들어 보세요.
+            </p>
+          </div>
+        )}
 
         <form onSubmit={handleSubmit} aria-labelledby="clinic-prep-heading" className="space-y-6">
           {/* 1. 부위 및 기간 */}

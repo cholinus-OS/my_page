@@ -113,6 +113,17 @@ function main() {
     }
   }
 
+  // ②-3 MRI 판독지 쉬운 해석기 등 실전 도구 색인 추가
+  entries.push({
+    type: "tool",
+    slug: "/tools/mri-decoder/",
+    title: "무릎·어깨·척추 MRI 판독지 쉬운 해석기",
+    summary:
+      "병원에서 받은 무릎, 어깨, 목, 허리 MRI 판독지 영어 문장을 복사해 붙여넣으면 48개 핵심 용어 뜻과 수술 및 비수술 재활 기준을 쉽게 풀어 드립니다.",
+    content:
+      "MRI 판독지 해석기 meniscus tear acl pcl effusion chondromalacia rotator cuff supraspinatus slap bankart adhesive capsulitis hnp disc protrusion extrusion spinal stenosis spondylolisthesis opll 반월상연골판 십자인대 회전근개 디스크 협착증",
+  });
+
   // ③ 결과를 public/data/search-index.json으로 저장
   const outputDir = path.join(process.cwd(), "public/data");
   if (!fs.existsSync(outputDir)) {

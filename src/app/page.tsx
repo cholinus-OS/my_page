@@ -374,7 +374,7 @@ export default function Home() {
       {/* 4. 1분 스마트 자가진단 테스트 (인터랙티브 컴포넌트) */}
       <SelfDiagnosis diseases={diseasesData} />
 
-      {/* 4-2. 무료 실전 재활·진료 도구 3종 배너 */}
+      {/* 4-2. 무료 실전 재활·진료 도구 4종 배너 */}
       <section className="bg-slate-50 py-10 border-t border-slate-100">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="mb-6 text-center">
@@ -385,14 +385,35 @@ export default function Home() {
               진료 전후 바로 써먹는 맞춤 도구
             </h2>
           </div>
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2">
+            <Link
+              href="/tools/mri-decoder/"
+              className="group flex flex-col justify-between gap-4 rounded-3xl border border-sky-200/90 bg-gradient-to-br from-sky-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-sky-300 transition"
+            >
+              <div className="space-y-2">
+                <span className="inline-flex items-center rounded-full bg-sky-100 px-2.5 py-0.5 text-[11px] font-bold text-sky-800">
+                  NEW · 무릎, 어깨, 척추 52개 용어
+                </span>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-sky-700 transition">
+                  무릎·어깨·척추 MRI 판독지 쉬운 해석기
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  어려운 영어 MRI 판독문을 복사해 붙여넣으면 정상 문맥(No tear, Intact)과 주요 소견을 구분해 쉽게 풀이하고 맞춤 재활 가이드를 연결합니다.
+                </p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-sm font-bold text-sky-700">
+                MRI 판독지 해석하기
+                <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+              </span>
+            </Link>
+
             <Link
               href="/tools/rehab-routine/"
               className="group flex flex-col justify-between gap-4 rounded-3xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/90 via-white to-white p-6 sm:p-7 shadow-sm hover:shadow-md hover:border-emerald-300 transition"
             >
               <div className="space-y-2">
                 <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800">
-                  NEW · 저서 실전 따라하기
+                  저서 실전 따라하기
                 </span>
                 <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 group-hover:text-emerald-700 transition">
                   통증 신호등 셀프 재활 루틴

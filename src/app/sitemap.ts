@@ -112,6 +112,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
+      url: `${baseUrl}/tools/mri-decoder/`,
+      lastModified: new Date("2026-12-31"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
       url: `${baseUrl}/blog/`,
       lastModified: defaultReviewDate,
       changeFrequency: "daily",
