@@ -12,7 +12,7 @@ import {
 import { Activity, ChevronRight, Stethoscope, ShieldAlert } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "부위별 1분 관절 자가진단 | 바른관절 헬프센터",
+  title: "부위별 1분 관절 자가진단 · 증상 체크리스트 | 바른관절 헬프센터",
   description: "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목, 전신 질환까지 통증 부위별 1분 자가진단 테스트를 바로 이용해 보세요.",
   alternates: {
     canonical: `${SITE_URL}/diagnosis/`,

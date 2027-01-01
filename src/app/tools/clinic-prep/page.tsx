@@ -14,14 +14,14 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "진료실 준비 1장 요약표 | 바른관절 헬프센터",
+  title: "진료실 준비 1장 요약표 · 증상 정리와 질문지 | 바른관절 헬프센터",
   description:
     "정형외과 외래 진료 전 1분만 체크하면 통증 부위·기간·강도·복용약과 전문의가 권하는 진료실 필수 질문 3가지를 A4 1장 또는 카카오톡 공유용으로 정리해 드립니다.",
   alternates: {
     canonical: `${SITE_URL}/tools/clinic-prep/`,
   },
   openGraph: {
-    title: "진료실 준비 1장 요약표 | 바른관절 헬프센터",
+    title: "진료실 준비 1장 요약표 · 증상 정리와 질문지 | 바른관절 헬프센터",
     description:
       "의사에게 증상을 빠짐없이 전달하고 진단명·자연경과·재활 시점을 놓치지 않도록 돕는 무료 진료실 문진 요약 도구입니다.",
     type: "website",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "진료실 준비 1장 요약표 | 바른관절 헬프센터",
+    title: "진료실 준비 1장 요약표 · 증상 정리와 질문지 | 바른관절 헬프센터",
     description:
       "통증 부위·강도·복용약과 진료실 필수 질문 3가지를 1장으로 정리해 드립니다.",
     images: [`${SITE_URL}/images/thumbnails/systemic/systemic_02.jpg`],

@@ -3,7 +3,7 @@ import { ChevronLeft, FileText } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "이용약관 | 바른관절 헬프센터",
+  title: "이용약관 · 서비스 이용 기준 및 저작권 안내 | 바른관절 헬프센터",
   description: "바른관절 헬프센터 웹사이트 서비스 이용 조건, 의학 정보의 교육적 활용 범위, 저작권 기준 및 면책 사항을 안내하는 공식 이용약관 페이지입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/terms/",

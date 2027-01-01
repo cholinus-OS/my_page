@@ -3,7 +3,7 @@ import { ChevronLeft, Mail, Clock, MessageSquare, ShieldCheck, ExternalLink, Ale
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "문의하기 | 바른관절 헬프센터",
+  title: "문의하기 · 콘텐츠 제보 및 오탈자 안내 | 바른관절 헬프센터",
   description: "바른관절 헬프센터 콘텐츠 정확성·오류 제보, 주간 뉴스레터 구독 및 해지, 저작권·출판·강연 협업을 위한 공식 이메일 연락처 안내 페이지입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/contact/",

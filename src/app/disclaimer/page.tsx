@@ -3,7 +3,7 @@ import { ChevronLeft, AlertTriangle, Stethoscope, ShieldAlert, PhoneCall } from 
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "의학적 면책조항 | 바른관절 헬프센터",
+  title: "의학적 면책조항 · 건강 정보 이용 기준 | 바른관절 헬프센터",
   description: "바른관절 헬프센터에서 제공하는 척추·관절 질환 정보, 자가진단, 재활 운동 가이드의 의학적 범위와 한계, 응급 내원 기준을 안내합니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/disclaimer/",

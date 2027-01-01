@@ -12,7 +12,7 @@ import {
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "자가 재활 블로그 | 바른관절 헬프센터",
+  title: "자가 재활 블로그 · 전문의 브리핑과 논문 해설 | 바른관절 헬프센터",
   description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동, 수술 후 회복 로드맵 및 통증 관리 브리핑 모음입니다.",
   alternates: {
     canonical: `${SITE_URL}/blog/`,

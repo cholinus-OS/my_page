@@ -15,14 +15,14 @@ import MedicalReferences from "@/components/MedicalReferences";
 import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "센터장 저서 | 바른관절 헬프센터",
+  title: "센터장 저서 · 정형외과 의사의 진짜 재활 처방전 | 바른관절 헬프센터",
   description:
     "정형외과 전문의 조형준 센터장이 직접 집필한 관절·척추 재활 도서와 전자책(eBook)을 한곳에서 확인하고 교보문고에서 바로 만나보세요.",
   alternates: {
     canonical: `${SITE_URL}/books/`,
   },
   openGraph: {
-    title: "센터장 저서 | 바른관절 헬프센터",
+    title: "센터장 저서 · 정형외과 의사의 진짜 재활 처방전 | 바른관절 헬프센터",
     description:
       "정형외과 전문의 조형준 센터장이 직접 쓴 재활 처방전과 출간 도서 서재입니다.",
     url: `${SITE_URL}/books/`,

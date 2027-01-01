@@ -11,7 +11,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "전문의·센터 소개 | 바른관절 헬프센터",
+  title: "전문의·센터 소개 · 정형외과 재활 정보 기준 | 바른관절 헬프센터",
   description: "정형외과 전문의 조형준 원장이 대표 에디터로 검수하는 관절·척추 재활 의학 가이드 플랫폼 바른관절 헬프센터의 운영 원칙과 전문의 약력을 안내합니다.",
   alternates: {
     canonical: `${SITE_URL}/about/`,

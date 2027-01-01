@@ -3,7 +3,7 @@ import { ChevronLeft, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "개인정보처리방침 | 바른관절 헬프센터",
+  title: "개인정보처리방침 · 쿠키 및 구독 정보 안내 | 바른관절 헬프센터",
   description: "바른관절 헬프센터의 개인정보 수집 항목, 뉴스레터 이메일 관리, Google 제3자 광고 쿠키 거부 방법 및 개인정보 보호책임자 안내 페이지입니다.",
   alternates: {
     canonical: "https://cholinus-exerciseismedicine.com/privacy/",

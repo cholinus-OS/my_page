@@ -12,7 +12,7 @@ import { ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "관절·척추 질환 사전 | 바른관절 헬프센터",
+  title: "관절·척추 질환 사전 · 30가지 증상과 재활 정보 | 바른관절 헬프센터",
   description: "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목 및 전신 질환 30종의 증상, 원인, 감별 기준과 단계별 홈 재활 가이드를 한눈에 확인하세요.",
   alternates: {
     canonical: `${SITE_URL}/disease/`,
