@@ -14,7 +14,7 @@ import {
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "진료실 준비 1장 요약표 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  title: "진료실 준비 1장 요약표 | 바른관절 헬프센터",
   description:
     "정형외과 외래 진료 전 1분만 체크하면 통증 부위·기간·강도·복용약과 전문의가 권하는 진료실 필수 질문 3가지를 A4 1장 또는 카카오톡 공유용으로 정리해 드립니다.",
   alternates: {

@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const disease = diseasesData.find((d) => d.id === id);
   if (!disease) {
     return {
-      title: "질환 정보 없음 | 재활 안내",
+      title: "질환 정보 없음 | 바른관절 헬프센터",
     };
   }
   return {

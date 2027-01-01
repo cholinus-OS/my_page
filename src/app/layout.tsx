@@ -76,7 +76,7 @@ export default function RootLayout({
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "바른관절 헬프센터",
-      "url": "https://cholinus-exerciseismedicine.com",
+      "url": "https://cholinus-exerciseismedicine.com/",
       "description": "우리 몸의 최적의 상태를 유지하기 위한 재활 운동에 대한 정보"
     },
     {

@@ -5,14 +5,16 @@ import {
   DOCTOR_PERSON_SCHEMA,
   LATEST_MEDICAL_REVIEW_DATE,
   NAVER_BLOG_URL,
+  ORGANIZATION_PUBLISHER_SCHEMA,
+  SITE_URL,
   YOUTUBE_CHANNEL_URL,
 } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "바른관절 헬프센터 소개 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  title: "전문의·센터 소개 | 바른관절 헬프센터",
   description: "정형외과 전문의 조형준 원장이 대표 에디터로 검수하는 관절·척추 재활 의학 가이드 플랫폼 바른관절 헬프센터의 운영 원칙과 전문의 약력을 안내합니다.",
   alternates: {
-    canonical: "https://cholinus-exerciseismedicine.com/about/",
+    canonical: `${SITE_URL}/about/`,
   },
 };
 
@@ -21,7 +23,8 @@ export default function AboutPage() {
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
-      "url": "https://cholinus-exerciseismedicine.com/about/",
+      "url": `${SITE_URL}/about/`,
+      "dateModified": LATEST_MEDICAL_REVIEW_DATE,
       "mainEntity": DOCTOR_PERSON_SCHEMA
     },
     {
@@ -29,14 +32,23 @@ export default function AboutPage() {
       "@type": "MedicalWebPage",
       "name": "바른관절 헬프센터 소개",
       "description": "정형외과 전문의 조형준 대표가 운영 및 감수하는 안전하고 체계적인 관절 재활 운동 가이드.",
-      "url": "https://cholinus-exerciseismedicine.com/about/",
+      "url": `${SITE_URL}/about/`,
       "lastReviewed": LATEST_MEDICAL_REVIEW_DATE,
       "reviewedBy": DOCTOR_PERSON_SCHEMA,
+      "publisher": ORGANIZATION_PUBLISHER_SCHEMA,
       "aspect": ["Rehabilitation", "Orthopedics", "Physical Therapy"],
       "audience": {
         "@type": "MedicalAudience",
         "audienceType": "Patients seeking joint rehabilitation"
       }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "홈", "item": `${SITE_URL}/` },
+        { "@type": "ListItem", "position": 2, "name": "전문의·센터 소개", "item": `${SITE_URL}/about/` }
+      ]
     }
   ];
 

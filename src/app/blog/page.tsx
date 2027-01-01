@@ -3,22 +3,52 @@ import { getSortedPostsData } from "@/lib/posts";
 import { BookOpen, ShieldAlert } from "lucide-react";
 import BlogListWithSearch from "@/components/BlogListWithSearch";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
-import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
+import {
+  DOCTOR_PERSON_SCHEMA,
+  LATEST_MEDICAL_REVIEW_DATE,
+  ORGANIZATION_PUBLISHER_SCHEMA,
+  SITE_URL,
+} from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "자가 재활 블로그 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  title: "자가 재활 블로그 | 바른관절 헬프센터",
   description: "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동, 수술 후 회복 로드맵 및 통증 관리 브리핑 모음입니다.",
   alternates: {
-    canonical: "https://cholinus-exerciseismedicine.com/blog/",
+    canonical: `${SITE_URL}/blog/`,
   },
 };
 
 export default function BlogListPage() {
   const posts = getSortedPostsData();
+  const pageUrl = `${SITE_URL}/blog/`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "자가 재활 블로그 | 바른관절 헬프센터",
+      url: pageUrl,
+      description:
+        "정형외과 전문의가 최신 임상 근거와 학회 지침을 바탕으로 정리하는 척추·관절 재활 운동, 수술 후 회복 로드맵 및 통증 관리 브리핑 모음입니다.",
+      author: DOCTOR_PERSON_SCHEMA,
+      publisher: ORGANIZATION_PUBLISHER_SCHEMA,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "자가 재활 블로그", item: pageUrl },
+      ],
+    },
+  ];
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 상단 소개 헤더 */}
       <div className="border-b border-slate-200 pb-6 mb-8">
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">

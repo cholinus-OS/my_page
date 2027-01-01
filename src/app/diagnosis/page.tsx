@@ -3,14 +3,19 @@ import type { Metadata } from "next";
 import diseasesData from "@/content/diseases/data.json";
 import { DIAGNOSIS_PARTS } from "@/lib/diagnosis";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
-import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
+import {
+  DOCTOR_PERSON_SCHEMA,
+  LATEST_MEDICAL_REVIEW_DATE,
+  ORGANIZATION_PUBLISHER_SCHEMA,
+  SITE_URL,
+} from "@/lib/seo";
 import { Activity, ChevronRight, Stethoscope, ShieldAlert } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "부위별 1분 관절 자가진단 | 바른관절 헬프센터 · 조형준 정형외과 전문의(cholinus)",
+  title: "부위별 1분 관절 자가진단 | 바른관절 헬프센터",
   description: "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목, 전신 질환까지 통증 부위별 1분 자가진단 테스트를 바로 이용해 보세요.",
   alternates: {
-    canonical: "/diagnosis/",
+    canonical: `${SITE_URL}/diagnosis/`,
   },
 };
 
@@ -20,17 +25,13 @@ export default function DiagnosisIndexPage() {
       "@context": "https://schema.org",
       "@type": "MedicalWebPage",
       "name": "부위별 1분 관절 자가진단",
-      "url": "https://cholinus-exerciseismedicine.com/diagnosis/",
+      "url": `${SITE_URL}/diagnosis/`,
       "description": "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목, 전신 질환별 1분 자가진단 안내 페이지",
       "specialty": "Orthopedic",
       "lastReviewed": LATEST_MEDICAL_REVIEW_DATE,
-      "reviewedBy": {
-        "@type": "Person",
-        "name": "조형준",
-        "alternateName": "cholinus",
-        "jobTitle": "정형외과 전문의",
-        "url": "https://cholinus-exerciseismedicine.com/about/"
-      }
+      "author": DOCTOR_PERSON_SCHEMA,
+      "reviewedBy": DOCTOR_PERSON_SCHEMA,
+      "publisher": ORGANIZATION_PUBLISHER_SCHEMA
     },
     {
       "@context": "https://schema.org",
@@ -40,13 +41,13 @@ export default function DiagnosisIndexPage() {
           "@type": "ListItem",
           "position": 1,
           "name": "홈",
-          "item": "https://cholinus-exerciseismedicine.com/"
+          "item": `${SITE_URL}/`
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "자가진단",
-          "item": "https://cholinus-exerciseismedicine.com/diagnosis/"
+          "item": `${SITE_URL}/diagnosis/`
         }
       ]
     }

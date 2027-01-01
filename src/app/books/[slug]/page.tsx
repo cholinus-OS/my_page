@@ -39,7 +39,7 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${book.title} (${book.subtitle}) | 바른관절 헬프센터 센터장 저서`,
+    title: `${book.title} (${book.subtitle}) | 바른관절 헬프센터`,
     description: book.shortSummary,
     keywords: book.keywords,
     alternates: {
