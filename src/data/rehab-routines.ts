@@ -379,7 +379,9 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": null,
         "stage": "3단계 · 근력·안정화",
         "isCore": false,
-        "image": null,
+        "image": "/images/rehab-routine/neck/neck-08.webp",
+        "imageWidth": 648,
+        "imageHeight": 432,
         "imageAlt": "목 재활 동작 8. 탄력 밴드(수건) 저항 경추 신전 안정화 운동 일러스트",
         "holdSeconds": 5,
         "holdLabel": "5초간 천천히 버티기",
@@ -618,7 +620,9 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": "월드 그레이티스트 스트레칭 변형",
         "stage": "1단계 · 이완·가동성",
         "isCore": false,
-        "image": null,
+        "image": "/images/rehab-routine/thoracic/thoracic-03.webp",
+        "imageWidth": 640,
+        "imageHeight": 852,
         "imageAlt": "흉추 재활 동작 3. 고관절·흉추·어깨 전신 통합 열기 일러스트",
         "holdSeconds": 5,
         "holdLabel": "5초간 천천히 버티기",
@@ -654,7 +658,9 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": "등 위쪽과 겨드랑이 늘리기",
         "stage": "2단계 · 정렬·조절",
         "isCore": false,
-        "image": null,
+        "image": "/images/rehab-routine/thoracic/thoracic-04.webp",
+        "imageWidth": 640,
+        "imageHeight": 521,
         "imageAlt": "흉추 재활 동작 4. 벽/의자 지지 흉추 신전 가동성 일러스트",
         "holdSeconds": 5,
         "holdLabel": "5초간 천천히 버티기",
@@ -729,7 +735,9 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": "하체 고정 몸통 돌리기",
         "stage": "2단계 · 정렬·조절",
         "isCore": false,
-        "image": null,
+        "image": "/images/rehab-routine/thoracic/thoracic-06.webp",
+        "imageWidth": 640,
+        "imageHeight": 732,
         "imageAlt": "흉추 재활 동작 6. 무릎 볼 패드 압박 흉추 회전 일러스트",
         "holdSeconds": 5,
         "holdLabel": "5초간 천천히 버티기",
@@ -766,7 +774,9 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": null,
         "stage": "3단계 · 근력·안정화",
         "isCore": false,
-        "image": null,
+        "image": "/images/rehab-routine/thoracic/thoracic-07.webp",
+        "imageWidth": 640,
+        "imageHeight": 538,
         "imageAlt": "흉추 재활 동작 7. 누워서 팔 뻗기 흉추 신전 자극 (갈비뼈 들림 방지) 일러스트",
         "holdSeconds": 5,
         "holdLabel": "5초간 천천히 버티기",
@@ -842,7 +852,9 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": "등뼈 가동성과 둔근 지지",
         "stage": "3단계 · 근력·안정화",
         "isCore": true,
-        "image": null,
+        "image": "/images/rehab-routine/thoracic/thoracic-09.webp",
+        "imageWidth": 640,
+        "imageHeight": 587,
         "imageAlt": "흉추 재활 동작 9. 폼롤러 축 힙 브릿지 흉추 신전 일러스트",
         "holdSeconds": 3,
         "holdLabel": "3초간 천천히 버티기",
@@ -1392,43 +1404,37 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "subtitle": null,
         "stage": "3단계 · 근력·안정화",
         "isCore": true,
-        "image": null,
+        "image": "/images/rehab-routine/shoulder/shoulder-12.webp",
+        "imageWidth": 640,
+        "imageHeight": 845,
         "imageAlt": "어깨 재활 동작 12. 무릎 앉아 밴드 오버헤드 사이드 전환 운동 일러스트",
-        "holdSeconds": 5,
-        "holdLabel": "5초간 천천히 버티기",
+        "holdSeconds": 3,
+        "holdLabel": "3초간 천천히 버티기",
         "recommendedSets": 3,
-        "recommendedReps": "좌우 각 5-10회, 2-3세트",
+        "recommendedReps": "5-10회 반복, 2-3세트",
         "setup": [
-          "무릎 꿇고 앉아, 견갑을 후인하강 상태를 유지합니다.",
-          "팔을 W자 모양을 한 후에 목 뒤로 밴드를 탄력을 유지할 만큼 당깁니 다. 7. [실행 동작]",
-          "탄력을 유지하면서 만세를 하고 버팁니다.",
-          "다니 W자 자세로 돌아옵니다.",
-          "팔을 좌우 옆으로 벌리면서 밴드를 당깁니다.",
-          "견갑 뒤쪽과 어깨 후면 회전근개가 단단히 조여지는 것을 인지합니다. 8. [호흡 및 템포]",
-          "숨을 내쉬며 팔을 좌우로 벌려 밴드를 3초간 버티고, 들이마시며 밴드의 탄성에 끌려가지 않게 3초간 천천히 W자로 돌아옵니다. (신장성 수축)",
-          "숨을 내쉬며 만세 동작을 하면서 밴드를 3초간 버티고, 들이마시며 밴드의 탄성에 끌려가지 않게 3초간 천천히 W자로 돌아옵니다.(신장성 수축)",
-          "권장 횟수: 5-10회 반복, 2-3세트. 9. [통증 신호등 자가진단]",
-          "초록불: 어깨 뒤쪽 근육이 뻐근해지며 자세가 꼿꼿해지는 느낌.",
-          "노란불: 밴드가 너무 강해 자세가 안나오면 밴드 강도를 낮출 것.",
-          "빨간불: 어깨 앞쪽으로 찌릿한 통증 번짐 (즉시 중단). 10.[흔한 실수 및 주의사항 (NG)]",
-          "밴드가 줄어들 때 힘을 확 놓지 마십시오. 버티면서 천천히 돌아오는 것이 진짜 운동입니다.",
-          "견갑을 후인하강 상태로 유지합니다.",
-          "어깨를 으쓱하지 않도록 주의합니다."
+          "무릎을 꿇고 앉아 견갑을 후인하강 상태로 유지합니다.",
+          "팔을 W자 모양으로 만든 뒤 목 뒤로 밴드의 탄력이 유지될 만큼 당깁니다."
         ],
         "execution": [
-          "일러스트를 참고하여 반동 없이 천천히 동작을 수행합니다."
+          "밴드 탄력을 유지하면서 만세 자세로 뻗어 버틴 뒤 다시 W자 자세로 돌아옵니다.",
+          "이어서 양팔을 좌우 옆으로 벌리면서 밴드를 당깁니다.",
+          "견갑 뒤쪽과 어깨 후면 회전근개가 단단히 조여지는 감각을 인지합니다."
         ],
         "breathingTempo": [
-          "움직일 때 숨을 내쉬고 천천히 돌아오며 들이마십니다. 권장 횟수: 좌우 각 5-10회, 2-3세트."
+          "숨을 내쉬며 팔을 좌우로 벌려 밴드를 3초간 버티고, 들이마시며 밴드 탄성에 끌려가지 않게 3초간 천천히 W자로 돌아옵니다(신장성 수축).",
+          "숨을 내쉬며 만세 동작으로 밴드를 3초간 버티고, 들이마시며 3초간 천천히 W자로 돌아옵니다(신장성 수축).",
+          "권장 횟수: 5-10회 반복, 2-3세트."
         ],
         "trafficLight": {
-          "green": "목표 근육에 적절한 자극이 들어오고 관절이 편안한 상태",
-          "yellow": "관절 주변이 묵직하거나 다른 부위에 힘이 들어감",
-          "yellowAction": "움직임 범위나 밴드·무게 강도를 한 단계 낮춰 편안한 범위 안에서만 천천히 수행하세요.",
-          "red": "찌릿하거나 날카로운 통증, 걸림, 열감 발생"
+          "green": "어깨 뒤쪽 근육이 기분 좋게 뻐근해지며 자세가 꼿꼿해지는 느낌",
+          "yellow": "밴드가 너무 강해 자세가 무너지거나 목에 힘이 들어감",
+          "yellowAction": "밴드 강도를 한 단계 낮추고 잡는 간격을 넓혀 조절할 것",
+          "red": "어깨 앞쪽으로 찌릿한 통증이 번짐 (즉시 중단)"
         },
         "commonMistakes": [
-          "반동을 쓰거나 통증을 참으며 무리하게 범위를 넘기지 마십시오."
+          "밴드가 줄어들 때 힘을 확 놓지 마십시오. 버티면서 천천히 돌아오는 과정이 핵심 운동입니다.",
+          "견갑을 후인하강 상태로 유지하고 어깨를 으쓱하지 않도록 주의합니다."
         ]
       },
       {
@@ -1442,36 +1448,33 @@ export const REHAB_ROUTINE_PARTS: RehabRoutinePart[] = [
         "imageWidth": 636,
         "imageHeight": 326,
         "imageAlt": "어깨 재활 동작 13. 반 무릎 지지 밴드 전방밀기 견갑 연동 일러스트",
-        "holdSeconds": 5,
-        "holdLabel": "5초간 천천히 버티기",
+        "holdSeconds": 3,
+        "holdLabel": "3초간 천천히 버티기",
         "recommendedSets": 3,
-        "recommendedReps": "좌우 각 5-10회, 2-3세트",
+        "recommendedReps": "5-10회 반복, 2-3세트",
         "setup": [
-          "반 무릎 런지 자세를 합니다.",
-          "밴드는 앞쪽 기둥에 시선 높이로 묶습니다. 7. [실행 동작] 밴드의 탄력으로 견갑이 전인된 상태로 팔을 뻗어 밴드를 잡습니다. 천천히 밴드를 당기면서 견갑을 후인하강으로 이동 시키면서 선서 자세까지 당깁니다. i. 팔을 밀어낼 때 견갑이 앞으로 움직이며 안정적으로 따라가는 감각 ( 견갑이 전인되는 감각을 느끼기 ) ii. 팔을 머리 뒤쪽까지 당길 때 견갑이 뒤로 움직이며 안정적으로 따라 가는 감각 ( 견갑이 후인되는 감각을 느끼기 ) 8. [호흡 및 템포]",
-          "숨을 내쉬며 밴드를 당기고, 3초 유지, 들이마시며 천천히 버티면서 제자리로 갑니다.",
-          "권장 횟수: 5-10회 반복, 2-3세트. 9. [통증 신호등 자가진단]",
-          "초록불: 등 뒤 날개뼈 안쪽에 기분 좋은 힘이 들어가는 느낌.",
-          "노란불: 목덜미 승모근이 먼저 긴장됨 (팔 높이를 눈높이까지만 낮출 것).",
-          "빨간불: 어깨 앞쪽 충돌 통증 (즉시 중단). 10.[흔한 실수 및 주의사항 (NG)]",
-          "팔만 뻗고 어깨가 뒤에 남지 않도록 주의합니다.",
-          "몸통이 흔들리거나 허리가 꺾이며 보상하지 않습니다.",
-          "목이 앞으로 빠지지 않도록 당을 당겨 고정합니다."
+          "반 무릎 런지 자세를 잡고 상체를 곧게 세웁니다.",
+          "밴드를 앞쪽 기둥에 시선 높이로 단단히 고정합니다."
         ],
         "execution": [
-          "일러스트를 참고하여 반동 없이 천천히 동작을 수행합니다."
+          "밴드의 탄력으로 견갑이 자연스럽게 앞으로 빠져나간(전인) 상태에서 팔을 뻗어 밴드를 잡습니다.",
+          "천천히 밴드를 당기면서 견갑을 뒤아래(후인하강)로 이동시키며 가슴 옆 자세까지 당깁니다.",
+          "팔을 뻗을 때 견갑이 안정적으로 따라 나가는 감각과, 당길 때 날개뼈가 뒤로 모이는 감각을 각각 구분해 느낍니다."
         ],
         "breathingTempo": [
-          "움직일 때 숨을 내쉬고 천천히 돌아오며 들이마십니다. 권장 횟수: 좌우 각 5-10회, 2-3세트."
+          "숨을 내쉬며 밴드를 당겨 3초간 유지하고, 들이마시며 탄성을 버티면서 천천히 시작 위치로 돌아갑니다.",
+          "권장 횟수: 5-10회 반복, 2-3세트."
         ],
         "trafficLight": {
-          "green": "목표 근육에 적절한 자극이 들어오고 관절이 편안한 상태",
-          "yellow": "관절 주변이 묵직하거나 다른 부위에 힘이 들어감",
-          "yellowAction": "움직임 범위나 밴드·무게 강도를 한 단계 낮춰 편안한 범위 안에서만 천천히 수행하세요.",
-          "red": "찌릿하거나 날카로운 통증, 걸림, 열감 발생"
+          "green": "등 뒤 날개뼈 안쪽에 기분 좋은 지지력이 들어가는 느낌",
+          "yellow": "목덜미 승모근이 먼저 뻣뻣하게 긴장됨",
+          "yellowAction": "밴드 고정 높이와 팔 높이를 눈높이 이하로 낮출 것",
+          "red": "어깨 앞쪽 충돌 통증이 나타남 (즉시 중단)"
         },
         "commonMistakes": [
-          "반동을 쓰거나 통증을 참으며 무리하게 범위를 넘기지 마십시오."
+          "팔만 앞으로 뻗고 날개뼈가 뒤에 남지 않도록 견갑의 움직임을 함께 연동합니다.",
+          "몸통이 흔들리거나 허리가 과하게 꺾이며 보상하지 않도록 복압을 유지합니다.",
+          "목이 앞으로 빠지지 않도록 턱을 가볍게 당겨 고정합니다."
         ]
       }
     ]
