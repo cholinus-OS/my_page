@@ -74,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const rehabRoutineUrls: MetadataRoute.Sitemap = getReadyRehabRoutineParts().map((part) => ({
     url: `${baseUrl}/tools/rehab-routine/${part.slug}/`,
-    lastModified: new Date("2026-12-26"),
+    lastModified: defaultReviewDate,
     changeFrequency: "weekly",
     priority: 0.9,
   }));
@@ -94,7 +94,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/tools/rehab-routine/`,
-      lastModified: new Date("2026-12-26"),
+      lastModified: defaultReviewDate,
       changeFrequency: "weekly",
       priority: 0.9,
     },

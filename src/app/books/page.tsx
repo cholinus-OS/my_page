@@ -12,10 +12,10 @@ import { getAllBooks, getPrimaryStore } from "@/lib/books";
 import BookStoreButton from "@/components/BookStoreButton";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
 import MedicalReferences from "@/components/MedicalReferences";
-import { DOCTOR_PERSON_SCHEMA, SITE_URL } from "@/lib/seo";
+import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "센터장 저서 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  title: "센터장 저서 | 바른관절 헬프센터",
   description:
     "정형외과 전문의 조형준 센터장이 직접 집필한 관절·척추 재활 도서와 전자책(eBook)을 한곳에서 확인하고 교보문고에서 바로 만나보세요.",
   alternates: {
@@ -45,44 +45,55 @@ export default function BooksPage() {
     ? getPrimaryStore(featuredBook)
     : undefined;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "센터장 저서 | 바른관절 헬프센터",
-    url: `${SITE_URL}/books/`,
-    description:
-      "정형외과 전문의 조형준 센터장이 직접 집필한 재활 의학 도서 목록입니다.",
-    author: DOCTOR_PERSON_SCHEMA,
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: books.map((book, index) => {
-        const primaryStore = getPrimaryStore(book);
-        return {
-          "@type": "ListItem",
-          position: index + 1,
-          item: {
-            "@type": "Book",
-            name: book.title,
-            alternateName: book.subtitle,
-            author: DOCTOR_PERSON_SCHEMA,
-            bookFormat: "https://schema.org/EBook",
-            inLanguage: "ko",
-            image: `${SITE_URL}${book.coverImage}`,
-            url: `${SITE_URL}/books/${book.slug}/`,
-            ...(primaryStore
-              ? {
-                  offers: {
-                    "@type": "Offer",
-                    url: primaryStore.url,
-                    availability: "https://schema.org/InStock",
-                  },
-                }
-              : {}),
-          },
-        };
-      }),
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "센터장 저서 | 바른관절 헬프센터",
+      url: `${SITE_URL}/books/`,
+      description:
+        "정형외과 전문의 조형준 센터장이 직접 집필한 재활 의학 도서 목록입니다.",
+      author: DOCTOR_PERSON_SCHEMA,
+      publisher: ORGANIZATION_PUBLISHER_SCHEMA,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: books.map((book, index) => {
+          const primaryStore = getPrimaryStore(book);
+          return {
+            "@type": "ListItem",
+            position: index + 1,
+            item: {
+              "@type": "Book",
+              name: book.title,
+              alternateName: book.subtitle,
+              author: DOCTOR_PERSON_SCHEMA,
+              bookFormat: "https://schema.org/EBook",
+              inLanguage: "ko",
+              image: `${SITE_URL}${book.coverImage}`,
+              url: `${SITE_URL}/books/${book.slug}/`,
+              ...(primaryStore
+                ? {
+                    offers: {
+                      "@type": "Offer",
+                      url: primaryStore.url,
+                      availability: "https://schema.org/InStock",
+                    },
+                  }
+                : {}),
+            },
+          };
+        }),
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "센터장 저서", item: `${SITE_URL}/books/` },
+      ],
+    },
+  ];
 
   return (
     <div className="bg-slate-50 min-h-screen pb-20">

@@ -2,21 +2,52 @@ import Link from "next/link";
 import diseasesData from "@/content/diseases/data.json";
 import DiseaseDictionary from "@/components/DiseaseDictionary";
 import MedicalReviewBadge from "@/components/MedicalReviewBadge";
-import { LATEST_MEDICAL_REVIEW_DATE } from "@/lib/seo";
+import {
+  DOCTOR_PERSON_SCHEMA,
+  LATEST_MEDICAL_REVIEW_DATE,
+  ORGANIZATION_PUBLISHER_SCHEMA,
+  SITE_URL,
+} from "@/lib/seo";
 import { ShieldAlert } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "질환 사전 | 바른관절 헬프센터 · 조형준 정형외과 전문의",
+  title: "관절·척추 질환 사전 | 바른관절 헬프센터",
   description: "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목 및 전신 질환 30종의 증상, 원인, 감별 기준과 단계별 홈 재활 가이드를 한눈에 확인하세요.",
   alternates: {
-    canonical: "https://cholinus-exerciseismedicine.com/disease/",
+    canonical: `${SITE_URL}/disease/`,
   },
 };
 
 export default function DiseaseDictionaryPage() {
+  const pageUrl = `${SITE_URL}/disease/`;
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "관절·척추 질환 사전 | 바른관절 헬프센터",
+      url: pageUrl,
+      description:
+        "목, 허리, 어깨, 팔꿈치, 손목, 고관절, 무릎, 발목 및 전신 질환 30종의 증상, 원인, 감별 기준과 단계별 홈 재활 가이드를 한눈에 확인하세요.",
+      author: DOCTOR_PERSON_SCHEMA,
+      publisher: ORGANIZATION_PUBLISHER_SCHEMA,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "홈", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: "질환 사전", item: pageUrl },
+      ],
+    },
+  ];
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* 1. 상단 타이틀 영역 */}
       <div className="border-b border-slate-200 pb-6 mb-8 text-center sm:text-left">
         <span className="inline-block rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-700 mb-3 border border-teal-100">

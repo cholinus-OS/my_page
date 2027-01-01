@@ -40,7 +40,7 @@ export async function generateMetadata({
 
   const pageUrl = `${SITE_URL}/tools/rehab-routine/${part.slug}/`;
   return {
-    title: `${part.name} (통증 신호등 따라하기) | 바른관절 헬프센터 · 조형준 정형외과 전문의`,
+    title: `${part.name} · 통증 신호등 따라하기 | 바른관절 헬프센터`,
     description: part.description,
     alternates: {
       canonical: pageUrl,

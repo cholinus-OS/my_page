@@ -155,7 +155,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   const { slug } = await params;
   if (slug === "placeholder") {
     return {
-      title: "문서를 찾을 수 없습니다 | 재활 안내",
+      title: "문서를 찾을 수 없습니다 | 바른관절 헬프센터",
       description: "요청하신 페이지를 찾을 수 없습니다.",
     };
   }
@@ -163,7 +163,7 @@ export async function generateMetadata({ params }: BlogDetailPageProps): Promise
   const post = getPostData(slug);
   if (!post) {
     return {
-      title: "글을 찾을 수 없습니다 | 재활 안내",
+      title: "글을 찾을 수 없습니다 | 바른관절 헬프센터",
       description: "요청하신 글이 존재하지 않습니다."
     };
   }
