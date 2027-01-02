@@ -147,9 +147,14 @@ export default function AboutPage() {
                   <li>대한슬관절학회 · 대한견주관절학회 · 대한관절경학회 · 대한고관절학회 정회원</li>
                   <li>
                     저서:{" "}
-                    <Link href="/books/real-rehab-prescription/" className="font-semibold text-teal-700 hover:underline">
-                      정형외과 의사의 진짜 재활 처방전 (교보문고 eBook)
+                    <Link href="/books/walking-knee-again/" className="font-semibold text-teal-700 hover:underline">
+                      다시 걷는 무릎
                     </Link>
+                    ,{" "}
+                    <Link href="/books/real-rehab-prescription/" className="font-semibold text-teal-700 hover:underline">
+                      정형외과 의사의 진짜 재활 처방전
+                    </Link>{" "}
+                    (교보문고 eBook)
                   </li>
                 </ul>
               </div>

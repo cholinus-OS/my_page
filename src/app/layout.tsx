@@ -91,7 +91,8 @@ export default function RootLayout({
       "sameAs": [
         "https://www.youtube.com/@cholinus-EIM",
         "https://blog.naver.com/cholinus",
-        "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758"
+        "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758",
+        "https://ebook-product.kyobobook.co.kr/ebook/E000014037612"
       ]
     }
   ];

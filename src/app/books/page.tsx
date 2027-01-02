@@ -15,20 +15,24 @@ import MedicalReferences from "@/components/MedicalReferences";
 import { DOCTOR_PERSON_SCHEMA, ORGANIZATION_PUBLISHER_SCHEMA, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "센터장 저서 · 정형외과 의사의 진짜 재활 처방전 | 바른관절 헬프센터",
+  title: "센터장 저서 · 다시 걷는 무릎 & 진짜 재활 처방전 | 바른관절 헬프센터",
   description:
-    "정형외과 전문의 조형준 센터장이 직접 집필한 관절·척추 재활 도서와 전자책(eBook)을 한곳에서 확인하고 교보문고에서 바로 만나보세요.",
+    "정형외과 전문의 조형준 센터장이 직접 집필한 무릎 수술 후 재활 안내서 《다시 걷는 무릎》과 《정형외과 의사의 진짜 재활 처방전》 전자책(eBook)을 한곳에서 확인하세요.",
   alternates: {
     canonical: `${SITE_URL}/books/`,
   },
   openGraph: {
-    title: "센터장 저서 · 정형외과 의사의 진짜 재활 처방전 | 바른관절 헬프센터",
+    title: "센터장 저서 · 다시 걷는 무릎 & 진짜 재활 처방전 | 바른관절 헬프센터",
     description:
-      "정형외과 전문의 조형준 센터장이 직접 쓴 재활 처방전과 출간 도서 서재입니다.",
+      "정형외과 전문의 조형준 센터장이 직접 집필한 관절·무릎 수술 재활 도서 서재입니다.",
     url: `${SITE_URL}/books/`,
     type: "website",
     locale: "ko_KR",
     images: [
+      {
+        url: `${SITE_URL}/images/books/walking-knee-again.jpg`,
+        alt: "다시 걷는 무릎 전자책 서점 목업 표지",
+      },
       {
         url: `${SITE_URL}/images/books/real-rehab-prescription.jpg`,
         alt: "정형외과 의사의 진짜 재활 처방전 전자책 목업 표지",
@@ -69,6 +73,15 @@ export default function BooksPage() {
               author: DOCTOR_PERSON_SCHEMA,
               bookFormat: "https://schema.org/EBook",
               inLanguage: "ko",
+              ...(book.isbn ? { isbn: book.isbn } : {}),
+              ...(book.publisher
+                ? {
+                    publisher: {
+                      "@type": "Organization",
+                      name: book.publisher,
+                    },
+                  }
+                : {}),
               image: `${SITE_URL}${book.coverImage}`,
               url: `${SITE_URL}/books/${book.slug}/`,
               ...(primaryStore
@@ -147,7 +160,8 @@ export default function BooksPage() {
                   <img
                     src={featuredBook.coverImage}
                     alt={featuredBook.coverAlt}
-                    className="h-full w-full object-cover min-h-[300px] sm:min-h-[380px]"
+                    fetchPriority="high"
+                    className="h-full w-full object-cover object-[center_62%] min-h-[300px] sm:min-h-[380px]"
                   />
                   <div className="absolute top-4 left-4">
                     <span className="inline-flex items-center rounded-full bg-slate-900/80 backdrop-blur-sm px-3 py-1 text-xs font-bold text-amber-300">
@@ -184,10 +198,10 @@ export default function BooksPage() {
                       {featuredBook.shortSummary}
                     </p>
 
-                    {/* 부위별 운동 사전 태그 */}
+                    {/* 수록 영역 태그 */}
                     <div className="mt-5">
                       <p className="text-xs font-bold text-slate-700 mb-2">
-                        7장 부위별 셀프 재활 운동 사전 수록 부위
+                        {featuredBook.bodyPartsLabel ?? "주요 수록 영역"}
                       </p>
                       <div className="flex flex-wrap gap-1.5">
                         {featuredBook.bodyParts.map((part) => (
@@ -276,7 +290,7 @@ export default function BooksPage() {
                       <img
                         src={book.coverImage}
                         alt={book.coverAlt}
-                        className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
+                        className="h-full w-full object-cover object-[center_62%] transition-transform duration-500 hover:scale-105"
                         loading="lazy"
                       />
                     </Link>
@@ -389,9 +403,9 @@ export default function BooksPage() {
           showRedFlags={false}
         />
         <MedicalReferences
-          title="정형외과 의사의 진짜 재활 처방전"
+          title="센터장 저서 · 관절·무릎 수술 후 재활 가이드"
           category="센터장 저서"
-          tags={["관절재활", "근골격계", "수술후재활"]}
+          tags={["관절재활", "무릎수술재활", "근골격계", "수술후재활"]}
         />
 
         {/* 의료 면책 안내 */}

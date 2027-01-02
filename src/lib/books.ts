@@ -13,6 +13,18 @@ export interface BookPartSection {
   items: string[];
 }
 
+export interface BookPrincipleCard {
+  badge: string;
+  description: string;
+  tone: "emerald" | "amber" | "rose" | "teal" | "indigo";
+}
+
+export interface BookCorePrinciples {
+  heading: string;
+  paragraphs: string[];
+  cards: BookPrincipleCard[];
+}
+
 export interface BookItem {
   slug: string;
   seriesNumber: number;
@@ -21,6 +33,8 @@ export interface BookItem {
   tagline: string;
   author: string;
   authorRole: string;
+  publisher?: string;
+  isbn?: string;
   format: string;
   publishedDate: string;
   status: "published" | "upcoming";
@@ -30,12 +44,18 @@ export interface BookItem {
   shortSummary: string;
   description: string[];
   partStructure: BookPartSection[];
+  bodyPartsLabel?: string;
   bodyParts: string[];
+  exerciseStepsLabel?: string;
   exerciseSteps: string[];
+  corePrinciples?: BookCorePrinciples;
   recommendedFor: string[];
   disclaimer: string;
   storyPostSlug?: string;
+  storyPostHeading?: string;
   storyPostTitle?: string;
+  recommendedToolSlug?: "rehab-routine" | "rehab-timeline" | "clinic-prep";
+  recommendedToolBadge?: string;
   stores: BookStoreLink[];
   keywords: string[];
 }

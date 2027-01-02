@@ -4,6 +4,7 @@ export const YOUTUBE_CHANNEL_URL = "https://www.youtube.com/@cholinus-EIM";
 export const NAVER_BLOG_URL = "https://blog.naver.com/cholinus";
 export const GOODSSEN_DOCTOR_URL = "https://www.goodssen.kr/#doctors";
 export const KYOBO_EBOOK_URL = "https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000013913758";
+export const KYOBO_EBOOK2_URL = "https://ebook-product.kyobobook.co.kr/ebook/E000014037612";
 export const LATEST_MEDICAL_REVIEW_DATE = "2027-01-01";
 
 const TITLE_SUFFIX = " | 바른관절 헬프센터";

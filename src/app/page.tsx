@@ -162,7 +162,15 @@ export default function Home() {
                     : `센터장 저서 · 총 ${publishedBooks.length}권 출간`}
                 </span>
                 <h2 className="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
-                  조형준 센터장이 직접 쓴 <span className="text-teal-600">재활 처방전</span>
+                  {publishedBooks.length === 1 ? (
+                    <>
+                      조형준 센터장이 직접 쓴 <span className="text-teal-600">재활 처방전</span>
+                    </>
+                  ) : (
+                    <>
+                      조형준 센터장이 직접 쓴 <span className="text-teal-600">관절·무릎 재활 저서</span>
+                    </>
+                  )}
                 </h2>
               </div>
               <Link
@@ -301,7 +309,7 @@ export default function Home() {
                   homeGridBooks.length === 2 ? "md:grid-cols-2" : "md:grid-cols-3"
                 }`}
               >
-                {homeGridBooks.map((book) => {
+                {homeGridBooks.map((book, index) => {
                   const primaryStore = getPrimaryStore(book);
                   return (
                     <article
@@ -316,11 +324,11 @@ export default function Home() {
                         <img
                           src={book.coverImage}
                           alt={book.coverAlt}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="h-full w-full object-cover object-[center_62%] transition-transform duration-500 group-hover:scale-105"
                           loading="lazy"
                         />
                         <span className="absolute top-3 left-3 inline-flex items-center rounded-full bg-slate-900/80 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
-                          제{book.seriesNumber}권 · {book.format}
+                          {index === 0 ? "NEW · " : ""}제{book.seriesNumber}권 · {book.format}
                         </span>
                       </Link>
                       <div className="flex flex-1 flex-col justify-between p-5">

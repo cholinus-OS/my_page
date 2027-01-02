@@ -67,6 +67,64 @@ export async function generateMetadata({
   };
 }
 
+const PRINCIPLE_CARD_STYLES = {
+  emerald: {
+    box: "border-emerald-200/80 bg-emerald-50/50",
+    badge: "text-emerald-800",
+  },
+  amber: {
+    box: "border-amber-200/80 bg-amber-50/50",
+    badge: "text-amber-900",
+  },
+  rose: {
+    box: "border-rose-200/80 bg-rose-50/50",
+    badge: "text-rose-800",
+  },
+  teal: {
+    box: "border-teal-200/80 bg-teal-50/50",
+    badge: "text-teal-800",
+  },
+  indigo: {
+    box: "border-indigo-200/80 bg-indigo-50/50",
+    badge: "text-indigo-800",
+  },
+} as const;
+
+const COMPANION_TOOLS = [
+  {
+    slug: "rehab-routine" as const,
+    href: "/tools/rehab-routine/",
+    title: "통증 신호등 셀프 재활 루틴",
+    description:
+      "전신 9개 영역 85개 재활 동작을 일러스트, 버티기 타이머, 초록·노랑·빨강 신호등 체크로 직접 따라 합니다.",
+    defaultBox:
+      "border-emerald-200/90 bg-emerald-50/50 hover:border-emerald-400",
+    hoverText: "group-hover:text-emerald-700",
+    badgeStyle: "bg-emerald-100 text-emerald-800",
+  },
+  {
+    slug: "rehab-timeline" as const,
+    href: "/tools/rehab-timeline/",
+    title: "무릎·어깨 수술 후 재활 주차 계산기",
+    description:
+      "수술 날짜를 입력해 현재 경과 주차와 허용·금지 동작을 한눈에 확인합니다.",
+    defaultBox:
+      "border-indigo-200/80 bg-indigo-50/40 hover:border-indigo-300",
+    hoverText: "group-hover:text-indigo-700",
+    badgeStyle: "bg-indigo-100 text-indigo-800",
+  },
+  {
+    slug: "clinic-prep" as const,
+    href: "/tools/clinic-prep/",
+    title: "진료실 준비 1장 요약표",
+    description:
+      "외래 방문 전 통증 부위와 필수 질문 3가지를 1장으로 정리합니다.",
+    defaultBox: "border-teal-200/80 bg-teal-50/40 hover:border-teal-300",
+    hoverText: "group-hover:text-teal-700",
+    badgeStyle: "bg-teal-100 text-teal-800",
+  },
+];
+
 export default async function BookDetailPage({ params }: BookDetailPageProps) {
   const { slug } = await params;
   const book = getBookBySlug(slug);
@@ -76,6 +134,11 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
   }
 
   const primaryStore = getPrimaryStore(book);
+  const orderedTools = [...COMPANION_TOOLS].sort((a, b) => {
+    if (a.slug === book.recommendedToolSlug) return -1;
+    if (b.slug === book.recommendedToolSlug) return 1;
+    return 0;
+  });
 
   const jsonLd = [
     {
@@ -87,6 +150,15 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
       bookFormat: "https://schema.org/EBook",
       datePublished: book.publishedDate,
       inLanguage: "ko",
+      ...(book.isbn ? { isbn: book.isbn } : {}),
+      ...(book.publisher
+        ? {
+            publisher: {
+              "@type": "Organization",
+              name: book.publisher,
+            },
+          }
+        : {}),
       description: book.description.join(" "),
       image: `${SITE_URL}${book.coverImage}`,
       url: `${SITE_URL}/books/${book.slug}/`,
@@ -156,7 +228,8 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
               <img
                 src={book.coverImage}
                 alt={book.coverAlt}
-                className="h-full w-full object-cover min-h-[320px]"
+                fetchPriority="high"
+                className="h-full w-full object-cover object-[center_62%] min-h-[320px]"
               />
             </div>
 
@@ -191,6 +264,14 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                       {book.publishedDate.replace(/-/g, ".")}
                     </dd>
                   </div>
+                  {book.publisher && (
+                    <div>
+                      <dt className="inline text-slate-400 mr-1.5">출판사</dt>
+                      <dd className="inline font-semibold text-slate-800">
+                        {book.publisher}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
 
                 <blockquote className="mt-5 rounded-2xl bg-amber-50/70 border-l-4 border-amber-400 px-4 py-3 text-sm sm:text-base font-bold text-slate-800">
@@ -273,11 +354,11 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
             ))}
           </div>
 
-          {/* 8개 부위 & 5단계 설명 통일 구조 */}
+          {/* 수록 영역 & 단계 구성 */}
           <div className="rounded-2xl border border-teal-100 bg-teal-50/40 p-5 space-y-4">
             <div>
               <p className="text-xs font-bold text-teal-800 mb-2">
-                7장 수록 8개 신체 부위
+                {book.bodyPartsLabel ?? "주요 수록 영역"}
               </p>
               <div className="flex flex-wrap gap-2">
                 {book.bodyParts.map((part) => (
@@ -292,7 +373,7 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
             </div>
             <div>
               <p className="text-xs font-bold text-teal-800 mb-2">
-                모든 동작 5단계 통일 구성
+                {book.exerciseStepsLabel ?? "핵심 단계 구성"}
               </p>
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-700">
                 {book.exerciseSteps.map((step, idx) => (
@@ -313,41 +394,38 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
           </div>
         </section>
 
-        {/* 핵심 의학 원리 미리보기 (통증 신호등 & 재활 3원칙 해설 보강) */}
-        <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5">
-          <h2 className="text-xl font-bold text-slate-900">
-            책에서 강조하는 진료실 밖 재활 핵심 원리
-          </h2>
-          <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
-            <p>
-              많은 환자가 수술이나 주사 치료를 마친 뒤 통증이 조금 줄어들면 곧바로 예전 스포츠 활동으로 돌아가거나, 반대로 아플까 봐 관절을 전혀 움직이지 않는 양극단에 놓입니다. 이 책은 회복 단계에 맞지 않는 조기 과부하와 과도한 장기 휴식 모두가 근력 저하와 만성 통증을 부르는 원인임을 임상 사례로 설명합니다.
-            </p>
-            <p>
-              특히 3장과 4장에서는 관절의 여력을 소비하는 경쟁적 스포츠(축구, 테니스, 장거리 산행)와 손상된 기능을 되살리는 의학적 재활 운동을 분명히 구분합니다. 운동 강도를 조절할 때는 주관적인 기분이 아니라 동작 중 통증 양상과 다음 날 아침의 붓기·뻣뻣함을 기준으로 삼는 통증 신호등 자가진단을 적용하도록 안내합니다.
-            </p>
-          </div>
+        {/* 핵심 의학 원리 미리보기 (도서별 맞춤 해설) */}
+        {book.corePrinciples && (
+          <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm space-y-5">
+            <h2 className="text-xl font-bold text-slate-900">
+              {book.corePrinciples.heading}
+            </h2>
+            <div className="space-y-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+              {book.corePrinciples.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-2xl border border-emerald-200/80 bg-emerald-50/50 p-4">
-              <p className="text-xs font-extrabold text-emerald-800">초록 신호 · 유지 및 점진 진행</p>
-              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                운동 중 가벼운 당김이나 뻐근함 정도이며, 휴식 후 수 시간 내 가라앉고 다음 날 아침 통증이 악화되지 않는 상태입니다. 현재 강도를 유지하며 천천히 횟수를 늘립니다.
-              </p>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {book.corePrinciples.cards.map((card) => {
+                const style = PRINCIPLE_CARD_STYLES[card.tone];
+                return (
+                  <div
+                    key={card.badge}
+                    className={`rounded-2xl border p-4 ${style.box}`}
+                  >
+                    <p className={`text-xs font-extrabold ${style.badge}`}>
+                      {card.badge}
+                    </p>
+                    <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                      {card.description}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
-            <div className="rounded-2xl border border-amber-200/80 bg-amber-50/50 p-4">
-              <p className="text-xs font-extrabold text-amber-900">노랑 신호 · 강도·범위 조절</p>
-              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                동작 후 뻐근함이 다음 날까지 남거나 관절이 약간 묵직하게 느껴지는 상태입니다. 가동 범위와 저항을 한 단계 낮추고 휴식 간격을 늘려 관절의 적응 속도에 맞춥니다.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-rose-200/80 bg-rose-50/50 p-4">
-              <p className="text-xs font-extrabold text-rose-800">빨강 신호 · 즉시 중단 및 진료</p>
-              <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-                관절 안쪽의 날카로운 찌름, 잠김·꺾임, 눈에 띄는 붓기와 열감, 팔·다리로 뻗치는 신경 저림이 동반되면 자가 운동을 즉시 멈추고 정형외과 진료를 받아야 합니다.
-              </p>
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* 이런 분들께 권합니다 */}
         <section className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
@@ -415,7 +493,7 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
                   센터장 브리핑 · 집필 이야기
                 </span>
                 <h2 className="mt-2 text-lg font-extrabold text-slate-900">
-                  이 책을 쓰게 된 20년 전 헬스장의 기억
+                  {book.storyPostHeading ?? "이 책의 집필 이야기"}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {book.storyPostTitle ??
@@ -439,42 +517,30 @@ export default async function BookDetailPage({ params }: BookDetailPageProps) {
             책과 함께 활용하면 좋은 무료 도구
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <Link
-              href="/tools/rehab-routine/"
-              className="group rounded-2xl border border-emerald-200/90 bg-emerald-50/50 p-5 hover:border-emerald-400 transition"
-            >
-              <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800 mb-2">
-                저서 7장 공식 웹 부록
-              </span>
-              <p className="text-sm font-extrabold text-slate-900 group-hover:text-emerald-700">
-                통증 신호등 셀프 재활 루틴
-              </p>
-              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                책에 수록된 전신 9개 영역 85개 동작을 일러스트, 버티기 타이머, 초록·노랑·빨강 신호등 체크로 직접 따라 합니다.
-              </p>
-            </Link>
-            <Link
-              href="/tools/rehab-timeline/"
-              className="group rounded-2xl border border-indigo-200/80 bg-indigo-50/40 p-5 hover:border-indigo-300 transition"
-            >
-              <p className="text-sm font-extrabold text-slate-900 group-hover:text-indigo-700">
-                무릎·어깨 수술 후 재활 주차 계산기
-              </p>
-              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                수술 날짜를 입력해 현재 경과 주차와 허용·금지 동작을 확인합니다.
-              </p>
-            </Link>
-            <Link
-              href="/tools/clinic-prep/"
-              className="group rounded-2xl border border-teal-200/80 bg-teal-50/40 p-5 hover:border-teal-300 transition"
-            >
-              <p className="text-sm font-extrabold text-slate-900 group-hover:text-teal-700">
-                진료실 준비 1장 요약표
-              </p>
-              <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                외래 방문 전 통증 부위와 필수 질문 3가지를 1장으로 정리합니다.
-              </p>
-            </Link>
+            {orderedTools.map((tool) => {
+              const isHighlighted = tool.slug === book.recommendedToolSlug;
+              return (
+                <Link
+                  key={tool.slug}
+                  href={tool.href}
+                  className={`group rounded-2xl border p-5 transition ${tool.defaultBox}`}
+                >
+                  {isHighlighted && book.recommendedToolBadge && (
+                    <span
+                      className={`inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-bold mb-2 ${tool.badgeStyle}`}
+                    >
+                      {book.recommendedToolBadge}
+                    </span>
+                  )}
+                  <p className={`text-sm font-extrabold text-slate-900 ${tool.hoverText}`}>
+                    {tool.title}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                    {tool.description}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
